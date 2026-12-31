@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-20",
+  "note": "GTT и RAM на EVO-X2 (121 ГиБ GTT/RAM unified), 2-секундные сэмплы во время DSH-прогонов; во всех сценариях активны VL, BerryLM и sd-server-image. Swap почти всё время занят (8044–8191 из 8191 MiB). Qwen4 llama.cpp/Qwen4 Gufo 32k прогнаны с остановленной Ameli; Gufo 196k — с активной Ameli.",
+  "gtt_total_bytes": 130153095168,
+  "baseline_with_ameli": {
+    "gtt_bytes": 60849442816,
+    "ram_used_mib": 64948,
+    "ram_avail_mib": 59174
+  },
+  "baseline_without_ameli": {
+    "gtt_bytes": 34806439936,
+    "ram_used_mib": 39219,
+    "ram_avail_mib": 84904
+  },
+  "peaks": {
+    "ameli_0.6_solo": {
+      "gtt_bytes": 60868976640,
+      "ram_used_mib": 66738,
+      "ram_avail_mib": 57385
+    },
+    "qwen4_llama_1.0_ameli_off": {
+      "gtt_bytes": 66281316352,
+      "ram_used_mib": 82048,
+      "ram_avail_mib": 42075
+    },
+    "qwen4_gufo_32k_1.0_ameli_off": {
+      "gtt_bytes": 74547236864,
+      "ram_used_mib": 83386,
+      "ram_avail_mib": 40737
+    },
+    "qwen4_gufo_196k_1.0_ameli_on": {
+      "gtt_bytes": 98902147072,
+      "ram_used_mib": 109974,
+      "ram_avail_mib": 14149
+    }
+  },
+  "loaded_snapshots": {
+    "qwen4_llama_ameli_on": {
+      "gtt_bytes": 92083380224,
+      "ram_used_mib": 105326,
+      "ram_avail_mib": 18797
+    },
+    "qwen4_gufo_32k_ameli_on": {
+      "gtt_bytes": 99913764864,
+      "ram_used_mib": 107719,
+      "ram_avail_mib": 16404
+    },
+    "qwen4_gufo_196k_ameli_off": {
+      "gtt_bytes": 71122956288,
+      "ram_used_mib": 74316,
+      "ram_avail_mib": 49806
+    },
+    "qwen4_gufo_196k_ameli_on": {
+      "gtt_bytes": 96681955328,
+      "ram_used_mib": 98970,
+      "ram_avail_mib": 25153
+    }
+  }
+}

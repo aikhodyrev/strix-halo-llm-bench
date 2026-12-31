@@ -1,0 +1,122 @@
+{
+ "tag": "ameli2",
+ "port": 8197,
+ "model": "ameli",
+ "answers": 12,
+ "answers_with_leak": 1,
+ "cjk_chars": 0,
+ "latin_words": 2,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.5
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 317,
+   "sec": 4.3
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.9
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 441,
+   "sec": 6.0
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 650,
+   "sec": 8.6
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC"
+   ],
+   "tokens": 400,
+   "sec": 5.0
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 598,
+   "sec": 7.6
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 576,
+   "sec": 7.5
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 476,
+   "sec": 5.8
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 530,
+   "sec": 6.5
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 536,
+   "sec": 6.5
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 626,
+   "sec": 8.1
+  }
+ ]
+}

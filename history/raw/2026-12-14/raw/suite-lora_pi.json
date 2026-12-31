@@ -1,0 +1,249 @@
+{
+ "tag": "lora_pi",
+ "port": 8197,
+ "model": "qwen4-pi",
+ "suites": {
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 29.1
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1629,
+     "sec": 26.9
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 29.3
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 5229
+  },
+  "consult": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "58320",
+     "want": "58320",
+     "tokens": 43,
+     "sec": 0.8,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "120",
+     "want": "120",
+     "tokens": 12,
+     "sec": 0.3,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "42",
+     "want": "42",
+     "tokens": 34,
+     "sec": 0.6,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "128",
+     "want": "128",
+     "tokens": 57,
+     "sec": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 14,
+     "sec": 0.4,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "54",
+     "want": "54",
+     "tokens": 23,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "2340",
+     "want": "2340",
+     "tokens": 22,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "72",
+     "want": "72",
+     "tokens": 28,
+     "sec": 0.6,
+     "trunc": false
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "got": "215",
+     "want": "215",
+     "tokens": 147,
+     "sec": 1.9,
+     "trunc": false
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "got": "4",
+     "want": "4",
+     "tokens": 22,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 11,
+     "ok": true,
+     "got": "5",
+     "want": "5",
+     "tokens": 26,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "got": "153.86",
+     "want": "153.86",
+     "tokens": 31,
+     "sec": 0.6,
+     "trunc": false
+    }
+   ],
+   "acc": 12,
+   "n": 12,
+   "tokens": 459
+  },
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 172,
+     "sec": 2.7,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 222,
+     "sec": 3.3,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 198,
+     "sec": 3.2,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 191,
+     "sec": 2.7,
+     "explained": true,
+     "cyr": 0.99,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 271,
+     "sec": 4.2,
+     "explained": true,
+     "cyr": 0.96,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 145,
+     "sec": 2.2,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 146,
+     "sec": 2.1,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 193,
+     "sec": 2.8,
+     "explained": true,
+     "cyr": 0.99,
+     "trunc": false
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 1538
+  }
+ }
+}

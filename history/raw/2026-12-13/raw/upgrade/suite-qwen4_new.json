@@ -1,0 +1,218 @@
+{
+ "tag": "qwen4_new",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 268,
+     "sec": 3.7,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 256,
+     "sec": 3.4,
+     "explained": true,
+     "cyr": 0.95,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 229,
+     "sec": 3.0,
+     "explained": true,
+     "cyr": 0.9,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 264,
+     "sec": 3.3,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 256,
+     "sec": 3.9,
+     "explained": true,
+     "cyr": 0.96,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 261,
+     "sec": 3.5,
+     "explained": true,
+     "cyr": 0.99,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 265,
+     "sec": 3.4,
+     "explained": true,
+     "cyr": 0.94,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 288,
+     "sec": 3.9,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 2087
+  },
+  "consult": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "58320",
+     "want": "58320",
+     "tokens": 42,
+     "sec": 0.8,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "120",
+     "want": "120",
+     "tokens": 35,
+     "sec": 0.7,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "42",
+     "want": "42",
+     "tokens": 26,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "128",
+     "want": "128",
+     "tokens": 63,
+     "sec": 0.9,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 29,
+     "sec": 0.6,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": false,
+     "got": "66",
+     "want": "54",
+     "tokens": 16,
+     "sec": 0.4,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "2340",
+     "want": "2340",
+     "tokens": 22,
+     "sec": 0.4,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "72",
+     "want": "72",
+     "tokens": 25,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "got": "215",
+     "want": "215",
+     "tokens": 110,
+     "sec": 1.4,
+     "trunc": false
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "got": "4",
+     "want": "4",
+     "tokens": 27,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 11,
+     "ok": true,
+     "got": "5",
+     "want": "5",
+     "tokens": 26,
+     "sec": 0.5,
+     "trunc": false
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "got": "153.86",
+     "want": "153.86",
+     "tokens": 31,
+     "sec": 0.5,
+     "trunc": false
+    }
+   ],
+   "acc": 11,
+   "n": 12,
+   "tokens": 452
+  }
+ }
+}

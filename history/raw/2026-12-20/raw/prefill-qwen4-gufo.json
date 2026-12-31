@@ -1,0 +1,25 @@
+{
+  "port": 8080,
+  "model": "qwen4-35b",
+  "calibration": {
+    "seconds": 1.48,
+    "prompt_tokens": 4359,
+    "completion_tokens": 8
+  },
+  "results": [
+    {
+      "seconds": 8.18,
+      "prompt_tokens": 29661,
+      "completion_tokens": 8,
+      "target_prompt_tokens": 30000,
+      "input_chars": 137646
+    },
+    {
+      "seconds": 11.25,
+      "prompt_tokens": 59284,
+      "completion_tokens": 8,
+      "target_prompt_tokens": 60000,
+      "input_chars": 275292
+    }
+  ]
+}

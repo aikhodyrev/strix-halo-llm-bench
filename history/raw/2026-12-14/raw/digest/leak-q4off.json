@@ -1,0 +1,123 @@
+{
+ "tag": "q4off",
+ "port": 8197,
+ "model": "q4off",
+ "answers": 12,
+ "answers_with_leak": 6,
+ "cjk_chars": 4,
+ "latin_words": 2,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 1,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 6,
+   "sec": 0.1
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 3.0
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 19,
+   "sec": 0.1
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "UNK"
+   ],
+   "tokens": 4,
+   "sec": 0.0
+  },
+  {
+   "i": 5,
+   "cjk": 1,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 6,
+   "sec": 0.0
+  },
+  {
+   "i": 6,
+   "cjk": 1,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 3.0
+  },
+  {
+   "i": 7,
+   "cjk": 1,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 6,
+   "sec": 0.0
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 8,
+   "sec": 0.0
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 3.0
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 3.0
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "UNK"
+   ],
+   "tokens": 4,
+   "sec": 0.0
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 29,
+   "sec": 0.1
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "q": "Товар после скидки 25% стоит 810 рублей. Сколько он стоил до скидки? Ответь одним числом.",
+    "want": 1080,
+    "content": "1080",
+    "reasoning": "We need answer one number. Price after 25% discount = 75% original = 810. Original = 810 / 0.75 = 1080. Need one number. Russian. Just 1080.",
+    "seconds": 8.31,
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 50,
+      "total_tokens": 110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "q": "Сколько диагоналей у правильного 12-угольника? Ответь одним числом.",
+    "want": 54,
+    "content": "54",
+    "reasoning": "We need answer one number. Number diagonals n(n-3)/2 = 12*9/2=54. Need just number. Russian asks one number.",
+    "seconds": 5.75,
+    "usage": {
+      "prompt_tokens": 52,
+      "completion_tokens": 37,
+      "total_tokens": 89,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "q": "Вклад 50 000 рублей под 8% годовых с капитализацией раз в год. Сколько будет через 2 года? Ответь одним числом.",
+    "want": 58320,
+    "content": "58320",
+    "reasoning": "We need answer one number. Need calculate compound annually: 50000*(1.08)^2 = 50000*1.1664 = 58320. Russian rubles. One number only.",
+    "seconds": 5.92,
+    "usage": {
+      "prompt_tokens": 64,
+      "completion_tokens": 46,
+      "total_tokens": 110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

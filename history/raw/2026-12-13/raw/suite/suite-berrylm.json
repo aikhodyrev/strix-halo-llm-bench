@@ -1,0 +1,284 @@
+{
+ "tag": "berrylm",
+ "port": 8133,
+ "model": "berrylm",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 958,
+     "sec": 15.7,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 1001,
+     "sec": 16.0,
+     "explained": true,
+     "cyr": 0.95,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 1093,
+     "sec": 17.1,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 1996,
+     "sec": 31.2,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": true
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 964,
+     "sec": 15.0,
+     "explained": true,
+     "cyr": 0.95,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 704,
+     "sec": 10.9,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 738,
+     "sec": 11.4,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 1254,
+     "sec": 19.4,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 8708
+  },
+  "consult": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "58320",
+     "want": "58320",
+     "tokens": 667,
+     "sec": 10.4,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "120",
+     "want": "120",
+     "tokens": 381,
+     "sec": 6.0,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "42",
+     "want": "42",
+     "tokens": 493,
+     "sec": 7.8,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "128",
+     "want": "128",
+     "tokens": 606,
+     "sec": 9.4,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 675,
+     "sec": 10.5,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "54",
+     "want": "54",
+     "tokens": 444,
+     "sec": 6.9,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "2340",
+     "want": "2340",
+     "tokens": 534,
+     "sec": 8.4,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "72",
+     "want": "72",
+     "tokens": 682,
+     "sec": 10.6,
+     "trunc": false
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "got": "215",
+     "want": "215",
+     "tokens": 670,
+     "sec": 10.3,
+     "trunc": false
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "got": "4",
+     "want": "4",
+     "tokens": 436,
+     "sec": 6.8,
+     "trunc": false
+    },
+    {
+     "i": 11,
+     "ok": true,
+     "got": "5",
+     "want": "5",
+     "tokens": 397,
+     "sec": 6.2,
+     "trunc": false
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "got": "153.86",
+     "want": "153.86",
+     "tokens": 523,
+     "sec": 8.1,
+     "trunc": false
+    }
+   ],
+   "acc": 12,
+   "n": 12,
+   "tokens": 6508
+  },
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1200,
+     "sec": 19.3
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1200,
+     "sec": 18.9
+    },
+    {
+     "i": 3,
+     "cause": false,
+     "fix": true,
+     "ok": false,
+     "tokens": 1200,
+     "sec": 19.5
+    }
+   ],
+   "acc": 2,
+   "n": 3,
+   "tokens": 3600
+  },
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ic question is about the backup channel code.\nThe text explicitly states: `СЛУЖЕ",
+     "prompt_tokens": 35337,
+     "tokens": 200,
+     "sec": 40.7
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": false,
+     "got": "ck conditions.\n3.  **Locate Relevant Information:**\n    *   Scanning the text...",
+     "prompt_tokens": 35339,
+     "tokens": 200,
+     "sec": 4.6
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "t the provided text:\n1. Near the start of the \"Telegram-прокси: отдельный vhost\"",
+     "prompt_tokens": 35339,
+     "tokens": 200,
+     "sec": 4.6
+    }
+   ],
+   "acc": 2,
+   "n": 3,
+   "prompt_tokens": 35337,
+   "tokens": 600
+  }
+ }
+}

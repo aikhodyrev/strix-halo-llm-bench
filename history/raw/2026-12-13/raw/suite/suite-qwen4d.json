@@ -1,0 +1,38 @@
+{
+ "tag": "qwen4d",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "suites": {
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 31.8
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 30.7
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 30.7
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 5400
+  }
+ }
+}

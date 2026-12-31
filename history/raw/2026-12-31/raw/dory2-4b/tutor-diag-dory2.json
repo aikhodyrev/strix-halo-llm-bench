@@ -1,0 +1,118 @@
+{
+  "tag": "dory2",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 391,
+          "sec": 25.1,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 383,
+          "sec": 24.5,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 335,
+          "sec": 21.5,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 401,
+          "sec": 25.7,
+          "explained": true,
+          "cyr": 0.89,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 370,
+          "sec": 23.6,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 471,
+          "sec": 29.9,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 2351
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1252,
+          "sec": 81.5,
+          "text_tail": "mm | sort -nr | head -n 10\n    ```\n    Скорее всего, видите, что `llama-server` занимает 90-100% памяти.\n\n#### Шаг 3. Проверка состояния сервиса\nПосле освобождения места и увеличения памяти:\n```bash\nsystemctl restart llama-server\n```\n\n### Итоговый чек-лист:\n1. [ ] **Освободить место на диске** (удалить лишние файлы/логи).\n2. [ ] **Увеличить доступную RAM** или **установить лимит памяти** для `llama-server`, чтобы он не «съел» всё.\n3. [ ] **Перезапустить сервис** `systemctl restart llama-server`."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1267,
+          "sec": 81.9,
+          "text_tail": "и исправь путь в конфиге.\n3.  **Проверь статус сервиса:**\n    ```bash\n    systemctl status llama-server\n    ```\n    Должно быть `active (running)`, а не `activating (auto-restart)`.\n4.  **Защитить от SYN flooding:**\n    Если это критичный сервер, проверь правила фаервола для порта 443.\n\n**Резюме:** Сначала исправь **порт 8130** (останови старый процесс), а затем **модель** (провери путь к файлу). После этого сервис заработает. Проблема с SYN flooding требует отдельной проверки безопасности сети."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1250,
+          "sec": 80.9,
+          "text_tail": "ли настроить `oom_score_adj` в системных настройках, чтобы система убивала «шумные» процессы (например, `rsync`), а не основной сервис.\n4.  **Мониторинг:** Настроить алерты (например, через Prometheus или Nagios), чтобы вы были уведомлены, когда `load average` превышает 10-20, а не 60.\n\n**Резюме:** Система «задумалась» из-за нехватки памяти. `rsync` «съел» все CPU, а `llama-server` «вылетел» из-за памяти. **Сейчас нужно добавить больше оперативной памяти или изменить стратегию запуска бэкапов.**"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 3769
+    }
+  }
+}

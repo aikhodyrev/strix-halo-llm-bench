@@ -1,0 +1,42 @@
+{
+ "tag": "znanieL",
+ "port": 8087,
+ "model": "znanie",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ZX-4471",
+     "prompt_tokens": 26160,
+     "tokens": 7,
+     "sec": 26.4
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "61,4.",
+     "prompt_tokens": 26160,
+     "tokens": 6,
+     "sec": 0.4
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "kestrel-9",
+     "prompt_tokens": 26160,
+     "tokens": 5,
+     "sec": 0.3
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "prompt_tokens": 26160,
+   "tokens": 18
+  }
+ }
+}

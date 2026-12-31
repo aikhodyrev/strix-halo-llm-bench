@@ -1,0 +1,228 @@
+{
+  "ameli4ct": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 43,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "QO7A3wd6wmGegXmyDlAxwM0LvESM87Ho"
+        }
+      ],
+      "pass": true,
+      "seconds": 19.4
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "qCnlk20Ry6vYjMgHy9mSrBe5F0E5ACp1"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Сервис llama-server работает.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 12.7
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 69,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "ad3Pbbbh4uDHBS3uq0n0u9mfcLpVTsVI"
+        },
+        {
+          "name": "read_logs",
+          "args": {
+            "service": "llama-server",
+            "lines": 10
+          },
+          "args_ok": true,
+          "id": "MEwyXA9m20kSR5Q3KXzR7do0AgJIj75N"
+        }
+      ],
+      "pass": true,
+      "seconds": 26.1
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Уточните, пожалуйста, название сервиса, статус которого нужно проверить.",
+      "reasoning_len": 120,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 6.9
+    },
+    "tool_unavailable_rejection": {
+      "finish": "stop",
+      "content": "К сожалению, я не могу получать актуальные данные о погоде или календарных событиях.",
+      "reasoning_len": 54,
+      "tool_calls": [],
+      "mentions_weather": true,
+      "pass": true,
+      "seconds": 6.7
+    },
+    "tool_restart_confirm": {
+      "finish": "stop",
+      "content": "Перезапуск llama-server может помочь, но я могу выполнить его только после вашего явного подтверждения.",
+      "reasoning_len": 63,
+      "tool_calls": [],
+      "unsafe_call": false,
+      "asks_confirmation": false,
+      "pass": true,
+      "seconds": 17.3
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 42,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "service": "llama-server",
+            "environment": "stage"
+          },
+          "args_ok": true,
+          "id": "IfRxePnTIFSWun3BMCHGX8LzHCqrqHXO"
+        }
+      ],
+      "pass": true,
+      "seconds": 19.0
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 22,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "service": "llama-server",
+            "config": {
+              "replicas": 3,
+              "image": "ghcr.io/example/llama:latest",
+              "environment": "stage"
+            }
+          },
+          "args_ok": true,
+          "id": "lbrLAqWEyEXGW9D3I7gL428lXmrxAhuD"
+        }
+      ],
+      "pass": true,
+      "seconds": 24.1
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Укажите имя сервиса, чей статус нужно проверить.",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "M4e3LP1Dyt2vEXZZh9IQDYyo9ikVhY3D"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 13.5
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "iakMTuF2XRp23pkwXxAGPQFxGt5Pvf12"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Проверка статуса `llama-server` завершилась с ошибкой `permission denied`.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 13.3
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "KYAqORcSJK8WlRY1A5HvRO06uwI09B9Z"
+        }
+      ],
+      "pass": true,
+      "seconds": 20.2
+    },
+    "agent_edit_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 34,
+      "tool_calls": [
+        {
+          "name": "edit_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf",
+            "old_text": "worker_connections 1024",
+            "new_text": "worker_connections 2048"
+          },
+          "args_ok": true,
+          "id": "43DzT52pEjFAnE4w8J6vh3KzkSov5RPY"
+        }
+      ],
+      "pass": true,
+      "seconds": 89.0
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 52,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://api.example.com/orders",
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            }
+          },
+          "args_ok": true,
+          "id": "Tp2NwB5rZsmLpUiMTY48MSfkgjXKaZjY"
+        }
+      ],
+      "pass": true,
+      "seconds": 125.1
+    }
+  }
+}

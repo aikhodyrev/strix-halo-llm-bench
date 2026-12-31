@@ -1,0 +1,42 @@
+{
+ "tag": "qwen4l",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ZX-4471",
+     "prompt_tokens": 35289,
+     "tokens": 142,
+     "sec": 44.8
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "ксим\" section fully — it has \"Профиль Максима (создан 05.12.2026)\". The question",
+     "prompt_tokens": 35291,
+     "tokens": 200,
+     "sec": 4.3
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "kestrel-9",
+     "prompt_tokens": 35291,
+     "tokens": 129,
+     "sec": 3.0
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "prompt_tokens": 35289,
+   "tokens": 471
+  }
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "tag": "mistral5-nano",
+ "port": 8081,
+ "model": "mistral5-nano",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 222,
+     "sec": 7.9,
+     "explained": true,
+     "cyr": 0.94,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 313,
+     "sec": 9.6,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 196,
+     "sec": 6.2,
+     "explained": true,
+     "cyr": 0.93,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 196,
+     "sec": 6.2,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 262,
+     "sec": 8.2,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 183,
+     "sec": 5.8,
+     "explained": true,
+     "cyr": 0.84,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 201,
+     "sec": 6.4,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 213,
+     "sec": 6.8,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 1786
+  },
+  "consult": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "58320",
+     "want": "58320",
+     "tokens": 99,
+     "sec": 3.3,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "120",
+     "want": "120",
+     "tokens": 72,
+     "sec": 2.4,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "42",
+     "want": "42",
+     "tokens": 80,
+     "sec": 2.7,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "128",
+     "want": "128",
+     "tokens": 78,
+     "sec": 2.6,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 123,
+     "sec": 4.0,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "54",
+     "want": "54",
+     "tokens": 43,
+     "sec": 1.6,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "2340",
+     "want": "2340",
+     "tokens": 50,
+     "sec": 1.8,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "72",
+     "want": "72",
+     "tokens": 63,
+     "sec": 2.2,
+     "trunc": false
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "got": "215",
+     "want": "215",
+     "tokens": 78,
+     "sec": 2.6,
+     "trunc": false
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "got": "4",
+     "want": "4",
+     "tokens": 76,
+     "sec": 2.6,
+     "trunc": false
+    },
+    {
+     "i": 11,
+     "ok": true,
+     "got": "5",
+     "want": "5",
+     "tokens": 50,
+     "sec": 1.8,
+     "trunc": false
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "got": "153.86",
+     "want": "153.86",
+     "tokens": 85,
+     "sec": 2.8,
+     "trunc": false
+    }
+   ],
+   "acc": 12,
+   "n": 12,
+   "tokens": 897
+  },
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 55.2
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1767,
+     "sec": 54.1
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 55.1
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 5367
+  },
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ZX-4471.",
+     "prompt_tokens": 117,
+     "tokens": 44,
+     "sec": 1.8
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "61,4.",
+     "prompt_tokens": 118,
+     "tokens": 86,
+     "sec": 3.0
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "kestrel-9",
+     "prompt_tokens": 117,
+     "tokens": 90,
+     "sec": 3.1
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "prompt_tokens": 117,
+   "tokens": 220
+  },
+  "vision": {
+   "rows": [
+    {
+     "card": 1,
+     "q": "номер заказа",
+     "want": "AB-4127",
+     "ok": false,
+     "got": "ll respond short. Could be trick: no order number in image. I'll say \"",
+     "tokens": 120,
+     "sec": 8.1
+    },
+    {
+     "card": 1,
+     "q": "цену в рублях",
+     "want": "84900",
+     "ok": true,
+     "got": "84 900 руб.",
+     "tokens": 99,
+     "sec": 7.2
+    },
+    {
+     "card": 1,
+     "q": "город",
+     "want": "казань",
+     "ok": true,
+     "got": "Казань",
+     "tokens": 73,
+     "sec": 6.4
+    },
+    {
+     "card": 2,
+     "q": "номер заказа",
+     "want": "CD-9034",
+     "ok": true,
+     "got": "CD-9034",
+     "tokens": 75,
+     "sec": 6.5
+    },
+    {
+     "card": 2,
+     "q": "цену в рублях",
+     "want": "27450",
+     "ok": true,
+     "got": "27 450 руб.",
+     "tokens": 69,
+     "sec": 6.3
+    },
+    {
+     "card": 2,
+     "q": "количество штук",
+     "want": "7",
+     "ok": true,
+     "got": "7 шт.",
+     "tokens": 89,
+     "sec": 6.9
+    },
+    {
+     "card": 3,
+     "q": "номер заказа",
+     "want": "EF-2271",
+     "ok": false,
+     "got": "t number: 2271? I'll examine visually mentally. Top line at x0-260 y0-",
+     "tokens": 120,
+     "sec": 7.8
+    },
+    {
+     "card": 3,
+     "q": "цену в рублях",
+     "want": "6890",
+     "ok": true,
+     "got": "6 890 руб.",
+     "tokens": 90,
+     "sec": 6.9
+    },
+    {
+     "card": 3,
+     "q": "дату отгрузки",
+     "want": "28.09.2026",
+     "ok": true,
+     "got": "28.09.2026",
+     "tokens": 103,
+     "sec": 7.3
+    }
+   ],
+   "acc": 7,
+   "n": 9,
+   "tokens": 838
+  },
+  "extract": {
+   "rows": [
+    {
+     "card": 1,
+     "valid_json": true,
+     "fields_ok": 2,
+     "fields_total": 3,
+     "tokens": 239,
+     "sec": 11.6,
+     "raw_tail": "{\"order_id\":\"\",\"price_rub\":84900,\"city\":\"Казань\",\"qty\":3,\"date\":\"12.03.2026\"}"
+    },
+    {
+     "card": 2,
+     "valid_json": true,
+     "fields_ok": 4,
+     "fields_total": 4,
+     "tokens": 237,
+     "sec": 11.5,
+     "raw_tail": "{\"order_id\":\"CD-9034\",\"price_rub\":27450,\"city\":\"Пермь\",\"qty\":7,\"date\":\"05.11.2025\"}"
+    },
+    {
+     "card": 3,
+     "valid_json": true,
+     "fields_ok": 3,
+     "fields_total": 4,
+     "tokens": 300,
+     "sec": 13.5,
+     "raw_tail": "rt cut? The visible user rendering: at very top \"Заказ №2271\" but in prompt image alt none"
+    }
+   ],
+   "valid_json": 3,
+   "valid_total": 3,
+   "fields_ok": 9,
+   "fields_total": 11,
+   "recall_pct": 81.8,
+   "tokens": 776
+  }
+ }
+}

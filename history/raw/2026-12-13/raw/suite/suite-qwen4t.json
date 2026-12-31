@@ -1,0 +1,103 @@
+{
+ "tag": "qwen4t",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 382,
+     "sec": 5.4,
+     "explained": true,
+     "cyr": 0.95,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 308,
+     "sec": 4.5,
+     "explained": true,
+     "cyr": 0.93,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 230,
+     "sec": 3.5,
+     "explained": true,
+     "cyr": 0.95,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 369,
+     "sec": 5.3,
+     "explained": true,
+     "cyr": 0.92,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 305,
+     "sec": 4.9,
+     "explained": true,
+     "cyr": 0.93,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 392,
+     "sec": 6.4,
+     "explained": true,
+     "cyr": 0.91,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": false,
+     "got": "16",
+     "want": "10",
+     "tokens": 231,
+     "sec": 3.8,
+     "explained": true,
+     "cyr": 0.93,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": false,
+     "got": "100",
+     "want": "680",
+     "tokens": 371,
+     "sec": 6.7,
+     "explained": true,
+     "cyr": 0.92,
+     "trunc": false
+    }
+   ],
+   "acc": 6,
+   "n": 8,
+   "explained": 8,
+   "tokens": 2588
+  }
+ }
+}

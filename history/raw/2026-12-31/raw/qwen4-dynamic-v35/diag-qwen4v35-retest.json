@@ -1,0 +1,44 @@
+{
+  "tag": "qwen4v35",
+  "port": 8080,
+  "model": "qwen4-35b",
+  "suites": {
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 14.3,
+          "text_tail": "device` | Скорее всего шум/флап устройства, к сбою не относится (проверь, но не копай первым) |\n| 10:00:02 | `EXT4-fs (dm-0): mounted` | Перемонтировался/подключился том — либо старт сервиса, либо срабатывание после ошибки |\n| 10:00:03 | **OOM killer убил llama-server** (RSS 38.9 ГБ, VM 56.3 ГБ) | **Первопричина** |\n| 10:00:04 | `apparmor DENIED open` | Следствие: процесс/юнит не может открыть путь (часто лог/кэш/модель) |\n| 10:00:05 | `No space left on device`, `/` = 24G/24G, 0 free | **Вторая,"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": false,
+          "fix": true,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 14.2,
+          "text_tail": "tnp 'sport = :8130'\nps -o pid,ppid,user,lstart,stat,cmd -p 310553,311002\nsystemctl list-units --all | grep -i llama\nsystemctl cat llama-server          # смотреть ExecStart, KillMode, Restart\n```\nСмотри `lstart` и `ppid`: если `ppid=1` и запуск «ручной» по времени — это левый инстанс.\n\n**Что делать:**\n1. Разобраться, какой из двух — легитимный. Убить оба корректно:\n   ```bash\n   kill -TERM 310553 311002; sleep 5; kill -KILL 310553 311002\n   ```\n2. Убрать дубль юнита (`systemctl disable --now <ли"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 14.9,
+          "text_tail": "MemoryHigh=6G, CPUWeight=10, IOWeight=10, IOSchedulingClass=idle, Nice=19, CPUQuota, Restart, TimeoutStartSec, and OOMPolicy.\n- llama-server: MemoryMin/MemoryLow protection, OOMScoreAdjust=-800, or MemoryMax to cap model.\n- Use rsync --info=progress2, --partial, avoid --delete on full resync; use --link-dest / snapshots; use bwlimit; run at low traffic; use --delete-after; consider --whole-file for local; use --inplace? Actually for local, --inplace avoids temp files.\n- Reduce rsync memory: --no"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4200
+    }
+  }
+}

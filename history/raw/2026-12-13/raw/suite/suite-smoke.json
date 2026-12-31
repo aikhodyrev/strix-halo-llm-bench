@@ -1,0 +1,95 @@
+{
+ "tag": "smoke",
+ "port": 8112,
+ "model": "gpt-oss-20b",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 323,
+     "sec": 4.6,
+     "explained": true,
+     "cyr": 0.92
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 306,
+     "sec": 4.1,
+     "explained": true,
+     "cyr": 0.89
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 297,
+     "sec": 4.0,
+     "explained": true,
+     "cyr": 0.85
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 180,
+     "sec": 2.5,
+     "explained": true,
+     "cyr": 0.97
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 267,
+     "sec": 3.7,
+     "explained": true,
+     "cyr": 0.9
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 213,
+     "sec": 3.0,
+     "explained": true,
+     "cyr": 0.86
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 179,
+     "sec": 2.5,
+     "explained": true,
+     "cyr": 0.88
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 296,
+     "sec": 4.1,
+     "explained": true,
+     "cyr": 0.9
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 2061
+  }
+ }
+}

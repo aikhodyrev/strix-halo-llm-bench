@@ -1,0 +1,118 @@
+{
+  "tag": "berrylm",
+  "port": 8133,
+  "model": "berrylm",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": false,
+          "got": "000",
+          "want": "155403",
+          "tokens": 1600,
+          "sec": 26.2,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": true
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 1063,
+          "sec": 16.5,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 1497,
+          "sec": 23.1,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 1370,
+          "sec": 21.1,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 1396,
+          "sec": 21.4,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": false,
+          "got": "96",
+          "want": "15",
+          "tokens": 1600,
+          "sec": 24.6,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": true
+        }
+      ],
+      "acc": 4,
+      "n": 6,
+      "explained": 6,
+      "tokens": 8526
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": false,
+          "fix": true,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 22.3,
+          "text_tail": "На основе предоставленных логов выявлены три критические причины сбоя, приводящие к остановке сервиса `llama-server`.\n\n### Причины сбоя\n\n1.  **Исчерпание оперативной памяти (OOM Kill)**\n    *   **Детали:** Строка `Out of memory: Killed process 312904 (llama-server)` указывает на то, что процесс потребил около 39 ГБ выделенной памяти (`anon-rss: 38937056kB`). Ядро Linux принудительно завершило процесс, так как система не смогла выделить новые страницы памяти.\n    *   **Последствие:**"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 21.8,
+          "text_tail": "4.  **Потенциальная сетевая атака (SYN flooding):**\n    Сообщение ядра о возможном SYN-флуде на порту 443 указывает на попытку перегрузки сети или DDoS-атаку. Хотя это не является прямой причиной сбоя `llama-server` (порт 8130), это может влиять на общую стабильность сервера и доступность сети.\n\n### Что делать\n\n**Шаг 1: Освобождение порта 8130**\nНеобходимо завершить процессы, блокирующие порт, или изменить конфигурацию сервиса.\n*   Убить процессы, занимающие порт:\n    ```bash\n    sudo fuser -k 8"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 21.7,
+          "text_tail": "e destination. If the destination is huge, it takes time. But 99% CPU suggests it's doing heavy computation or the system is starved of I/O and the process is spinning. Actually, `rsync` can be CPU bound if checking file integrity or if the filesystem is slow and it's retrying. But the main issue is RAM.\n    *   *Refining the OOM explanation:* The kernel killed `llama-server`. Why? Maybe `llama-server` has a high OOM score. Or maybe `rsync` consumed so much memory (buffering) that the kernel had"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4200
+    }
+  }
+}

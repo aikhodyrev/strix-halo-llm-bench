@@ -1,0 +1,42 @@
+{
+ "tag": "gc4L",
+ "port": 8197,
+ "model": "gigachat4",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ZX-4471",
+     "prompt_tokens": 24240,
+     "tokens": 48,
+     "sec": 93.8
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "61,4",
+     "prompt_tokens": 24240,
+     "tokens": 101,
+     "sec": 9.8
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "kestrel-9",
+     "prompt_tokens": 24241,
+     "tokens": 152,
+     "sec": 12.1
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "prompt_tokens": 24240,
+   "tokens": 301
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "tag": "znanied",
+ "port": 8087,
+ "model": "znanie",
+ "suites": {
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 247,
+     "sec": 4.4
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 322,
+     "sec": 5.5
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 116,
+     "sec": 2.0
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 685
+  }
+ }
+}

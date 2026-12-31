@@ -1,0 +1,66 @@
+[
+  {
+    "q": "Ответь по-русски одним словом: работает?",
+    "want": null,
+    "content": "Да.",
+    "reasoning": "The user asks me to respond in Russian with one word: \"работает?\" (does it work?). This is a very brief, casual question. They want a one-word answer. The most natural one-word affirmative response in Russian would be \"Да\" (yes). But the question itself is \"работает?\" — they might want a simple confirmation. The instruction says \"ответь по-русски одним словом\" — answer in Russian with one word. So I should just say \"Да\" or \"Работает\" — either works, but \"Да\" is the most natural one-word answer to \"работает?\".",
+    "seconds": 5.07,
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 38,
+      "total_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish": "stop"
+  },
+  {
+    "q": "Товар после скидки 25% стоит 810 рублей. Сколько он стоил до скидки? Ответь одним числом.",
+    "want": 1080,
+    "content": "1080",
+    "reasoning": "Let the original price be x. After a 25% discount, the price is 0.75x = 810. So x = 810 / 0.75 = 1080.",
+    "seconds": 2.15,
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 59,
+      "total_tokens": 115,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop"
+  },
+  {
+    "q": "Сколько диагоналей у правильного 12-угольника? Ответь одним числом.",
+    "want": 54,
+    "content": "54",
+    "reasoning": "The number of diagonals in an n-gon is n(n-3)/2. For n=12: 12*9/2 = 54.",
+    "seconds": 1.57,
+    "usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 45,
+      "total_tokens": 85,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop"
+  },
+  {
+    "q": "Вклад 50 000 рублей под 8% годовых с капитализацией раз в год. Сколько будет через 2 года? Ответь одним числом.",
+    "want": 58320,
+    "content": "58320",
+    "reasoning": "The question asks for the future value of a deposit of 50,000 rubles at 8% annual interest with annual compounding over 2 years.\n\nFormula: A = P × (1 + r)^n\nA = 50000 × (1.08)^2 = 50000 × 1.1664 = 58320",
+    "seconds": 3.44,
+    "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 67,
+      "total_tokens": 162,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop"
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "tag": "cascade",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 776,
+          "sec": 11.6,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 566,
+          "sec": 8.5,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 597,
+          "sec": 9.0,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 545,
+          "sec": 8.2,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 777,
+          "sec": 11.6,
+          "explained": true,
+          "cyr": 0.89,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 831,
+          "sec": 12.5,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 4092
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 21.1,
+          "text_tail": "пакетов (Debian/Ubuntu):**\n    ```bash\n    apt-get clean\n    apt-get autoremove -y\n    ```\n3.  **Очистить старые логи systemd:**\n    ```bash\n    journalctl --vacuum-time=2d\n    ```\n4.  **Проверить, не забился ли лог llama-server:**\n    ```bash\n    du -sh /var/log/llama-server.log\n    # Если файл огромный, его можно переименовать или удалить (после остановки сервиса)\n    ```\n\n#### Шаг 2: Решить проблему с памятью (OOM)\nПосле того как диск освободится, нужно вернуть сервер в строй.\n1.  **Увеличить"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 21.0,
+          "text_tail": "есть, но по другой пути:** Переместите его или создайте символическую ссылку, чтобы путь совпал.\n   *   **Если файла нет:** Вам нужно скачать модель заново и положить её по точному пути, который ожидает программа.\n   *   **Если путь изменился:** Отредактируйте конфигурационный файл или команду запуска, чтобы указать правильный путь к модели.\n\n---\n\n### 3. Предупреждение ядра: SYN Flooding на порту 443\n**Суть:** `Possible SYN flooding on port 443`\nЭто не ошибка вашего кода, а сигнал о том, что в с"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 21.0,
+          "text_tail": " Average -> Нагрузка, I/O wait -> Ожидание ввода-вывода).\n    *   Ensure the distinction between `rsync` finishing and the system crashing is clear.\n\n    *(Self-Correction)*: Wait, looking closely at `rsync: sent 914 GB, total size 1.4 TB`. This usually means it finished sending data but maybe not deleting/verifying, OR it was interrupted. However, combined with `CPU 99%` and `OOM`, it's clear the system was under extreme stress. The `backup.service: Deactivated successfully` suggests the system"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    }
+  }
+}

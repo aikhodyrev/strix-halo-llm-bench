@@ -1,0 +1,118 @@
+{
+  "tag": "minicpm",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 1560,
+          "sec": 19.8,
+          "explained": false,
+          "cyr": 0.01,
+          "trunc": true
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 360,
+          "sec": 4.7,
+          "explained": false,
+          "cyr": 0.02,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 566,
+          "sec": 7.2,
+          "explained": false,
+          "cyr": 0.05,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 611,
+          "sec": 7.8,
+          "explained": false,
+          "cyr": 0.02,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 484,
+          "sec": 6.2,
+          "explained": false,
+          "cyr": 0.02,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 792,
+          "sec": 10.0,
+          "explained": false,
+          "cyr": 0.01,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 0,
+      "tokens": 4373
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 969,
+          "sec": 12.5,
+          "text_tail": " или использование GPU:**\n   - Если модель требует >32GB RAM, рассмотрите GPU ускорение (CUDA)\n   - Или увеличьте RAM сервера\n\n### **Временное решение:**\nЕсли нужно срочно запустить llama-server:\n```bash\n# Запуск с минимальными параметрами\nllama-server --model model.gguf --ctx-size 512 --batch-size 1 --parallel 1\n```\n\n**Причина:** Скорее всего, вы пытаетесь запустить слишком большую модель (например, 70B+) на сервере с ограниченной RAM (24GB). Система убивает процесс для защиты от полного краха."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1097,
+          "sec": 14.0,
+          "text_tail": "а, запустить:\n```bash\nsudo systemctl start backup\n```\n\n## **План действий:**\n1. **Сначала** завершить процесс, занимающий порт 8130.\n2. **Затем** проверить наличие файла модели и исправить путь.\n3. **После** этого перезапустить сервис `llama-server`.\n4. **Параллельно** проверить и защитить порт 443 от SYN-атаки.\n5. **Проверить** статус сервиса `backup` и при необходимости запустить его.\n\n**Важно:** SYN-атака на порт 443 — это критичная проблема безопасности. Если это production-сервер,应立即采取防护措施。"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1075,
+          "sec": 13.7,
+          "text_tail": "алгоритмы сжатия\n\n4. **Мониторинг**:\n   - Установить `htop` или `glances` для мониторинга\n   - Настроить алерты при высокой загрузке\n\n5. **Альтернативы rsync**:\n   - Использовать `rclone` с ограничением скорости\n   - Разбить синхронизацию на части (по директориям)\n\n###Пример оптимизированной команды rsync:\n```bash\nnice -n 19 ionice -c 3 rsync --delete --bwlimit=10000 /mnt/backup/ /target/\n```\n\n**Важно:** После решения проблемы проверьте, что `llama-server` работает стабильно и нет повторных OOM."
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 3141
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+ "tag": "gc4",
+ "port": 8197,
+ "model": "gigachat4",
+ "answers": 12,
+ "answers_with_leak": 4,
+ "cjk_chars": 0,
+ "latin_words": 19,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 450,
+   "sec": 8.9
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 306,
+   "sec": 5.8
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 346,
+   "sec": 6.6
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 444,
+   "sec": 9.3
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "value",
+    "SPF"
+   ],
+   "tokens": 700,
+   "sec": 14.2
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "Direct",
+    "Current",
+    "AC",
+    "Alternating",
+    "Current"
+   ],
+   "tokens": 671,
+   "sec": 12.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 600,
+   "sec": 11.7
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.6
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 244,
+   "sec": 4.7
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "brake"
+   ],
+   "tokens": 700,
+   "sec": 13.1
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 322,
+   "sec": 5.9
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "SSD",
+    "SSD",
+    "IPS",
+    "Full",
+    "HD",
+    "USB"
+   ],
+   "tokens": 700,
+   "sec": 13.8
+  }
+ ]
+}

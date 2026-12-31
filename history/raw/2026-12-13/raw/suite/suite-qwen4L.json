@@ -1,0 +1,42 @@
+{
+ "tag": "qwen4L",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "ZX-4471",
+     "prompt_tokens": 25621,
+     "tokens": 91,
+     "sec": 30.4
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "61,4 (в документе — служебная пометка, единицы измерения не указаны).",
+     "prompt_tokens": 25623,
+     "tokens": 129,
+     "sec": 3.1
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "**kestrel-9**",
+     "prompt_tokens": 25623,
+     "tokens": 84,
+     "sec": 2.2
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "prompt_tokens": 25621,
+   "tokens": 304
+  }
+ }
+}

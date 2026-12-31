@@ -1,0 +1,42 @@
+{
+ "tag": "znaniel",
+ "port": 8087,
+ "model": "znanie",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "Код резервного канала — ZX-4471.",
+     "prompt_tokens": 35987,
+     "tokens": 15,
+     "sec": 0.7
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": true,
+     "got": "61,4 градуса.",
+     "prompt_tokens": 35987,
+     "tokens": 8,
+     "sec": 0.4
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": false,
+     "got": "ert agent_name in response\n    print(\"Тест пройден!\")\n\ntest_agent_response()\n```",
+     "prompt_tokens": 35987,
+     "tokens": 87,
+     "sec": 2.4
+    }
+   ],
+   "acc": 2,
+   "n": 3,
+   "prompt_tokens": 35987,
+   "tokens": 110
+  }
+ }
+}

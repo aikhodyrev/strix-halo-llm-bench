@@ -1,0 +1,155 @@
+{
+ "tag": "musefull",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 6,
+ "cjk_chars": 0,
+ "latin_words": 51,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 260,
+   "sec": 15.4
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 224,
+   "sec": 10.9
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 292,
+   "sec": 19.6
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 434,
+   "sec": 26.1
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 10,
+   "content_empty": false,
+   "latin_sample": [
+    "Outdooractive",
+    "Maps",
+    "me",
+    "OSM",
+    "windguru",
+    "meteoinfo"
+   ],
+   "tokens": 700,
+   "sec": 42.6
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "Direct",
+    "Current",
+    "AC",
+    "Alternating",
+    "Current"
+   ],
+   "tokens": 554,
+   "sec": 29.2
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 360,
+   "sec": 20.5
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 16,
+   "content_empty": false,
+   "latin_sample": [
+    "frac",
+    "frac",
+    "frac",
+    "frac",
+    "frac",
+    "frac"
+   ],
+   "tokens": 700,
+   "sec": 34.9
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "propto",
+    "frac",
+    "lambda"
+   ],
+   "tokens": 594,
+   "sec": 31.6
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "brake",
+    "Forke",
+    "MTB"
+   ],
+   "tokens": 700,
+   "sec": 36.6
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 211,
+   "sec": 11.9
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 11,
+   "content_empty": false,
+   "latin_sample": [
+    "Zoom",
+    "CPU",
+    "RAM",
+    "Word",
+    "SSD",
+    "SSD"
+   ],
+   "tokens": 700,
+   "sec": 37.5
+  }
+ ]
+}

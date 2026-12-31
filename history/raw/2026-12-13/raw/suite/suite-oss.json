@@ -1,0 +1,284 @@
+{
+ "tag": "oss",
+ "port": 8112,
+ "model": "gpt-oss-20b",
+ "suites": {
+  "tutor": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "87",
+     "want": "87",
+     "tokens": 219,
+     "sec": 3.3,
+     "explained": true,
+     "cyr": 0.98,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 281,
+     "sec": 4.0,
+     "explained": true,
+     "cyr": 0.9,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "84",
+     "want": "84",
+     "tokens": 229,
+     "sec": 3.3,
+     "explained": true,
+     "cyr": 0.94,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "12",
+     "want": "12",
+     "tokens": 167,
+     "sec": 2.4,
+     "explained": true,
+     "cyr": 1.0,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "6",
+     "want": "6",
+     "tokens": 227,
+     "sec": 3.3,
+     "explained": true,
+     "cyr": 0.92,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "60",
+     "want": "60",
+     "tokens": 255,
+     "sec": 3.6,
+     "explained": true,
+     "cyr": 0.86,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 177,
+     "sec": 2.6,
+     "explained": true,
+     "cyr": 0.93,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "680",
+     "want": "680",
+     "tokens": 189,
+     "sec": 2.7,
+     "explained": true,
+     "cyr": 0.88,
+     "trunc": false
+    }
+   ],
+   "acc": 8,
+   "n": 8,
+   "explained": 8,
+   "tokens": 1744
+  },
+  "consult": {
+   "rows": [
+    {
+     "i": 1,
+     "ok": true,
+     "got": "58320",
+     "want": "58320",
+     "tokens": 152,
+     "sec": 2.4,
+     "trunc": false
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "got": "120",
+     "want": "120",
+     "tokens": 92,
+     "sec": 1.4,
+     "trunc": false
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "got": "42",
+     "want": "42",
+     "tokens": 159,
+     "sec": 2.4,
+     "trunc": false
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "got": "128",
+     "want": "128",
+     "tokens": 220,
+     "sec": 3.2,
+     "trunc": false
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "got": "10",
+     "want": "10",
+     "tokens": 159,
+     "sec": 2.4,
+     "trunc": false
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "got": "54",
+     "want": "54",
+     "tokens": 118,
+     "sec": 1.8,
+     "trunc": false
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "got": "2340",
+     "want": "2340",
+     "tokens": 121,
+     "sec": 1.8,
+     "trunc": false
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "got": "72",
+     "want": "72",
+     "tokens": 76,
+     "sec": 1.2,
+     "trunc": false
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "got": "215",
+     "want": "215",
+     "tokens": 185,
+     "sec": 2.7,
+     "trunc": false
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "got": "4",
+     "want": "4",
+     "tokens": 79,
+     "sec": 1.2,
+     "trunc": false
+    },
+    {
+     "i": 11,
+     "ok": true,
+     "got": "5",
+     "want": "5",
+     "tokens": 95,
+     "sec": 1.4,
+     "trunc": false
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "got": "153.86",
+     "want": "153.86",
+     "tokens": 141,
+     "sec": 2.1,
+     "trunc": false
+    }
+   ],
+   "acc": 12,
+   "n": 12,
+   "tokens": 1597
+  },
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1200,
+     "sec": 17.6
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1200,
+     "sec": 17.0
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1200,
+     "sec": 17.1
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 3600
+  },
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": false,
+     "got": "л | Доступ | Учётка | Текущие права | Проверено |\n|---|------|--------|--------|",
+     "prompt_tokens": 31957,
+     "tokens": 200,
+     "sec": 27.5
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4 градуса",
+     "ok": false,
+     "got": "61,4 °C.",
+     "prompt_tokens": 31958,
+     "tokens": 149,
+     "sec": 3.1
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": false,
+     "got": "В документе не приводится код тестового стенда.",
+     "prompt_tokens": 31957,
+     "tokens": 156,
+     "sec": 3.2
+    }
+   ],
+   "acc": 0,
+   "n": 3,
+   "prompt_tokens": 31957,
+   "tokens": 505
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+  "tag": "qwen4-gufo",
+  "port": 8080,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 434,
+          "sec": 3.2,
+          "explained": true,
+          "cyr": 0.86,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 204,
+          "sec": 1.6,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 357,
+          "sec": 3.1,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 304,
+          "sec": 2.6,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 367,
+          "sec": 3.1,
+          "explained": true,
+          "cyr": 0.89,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 441,
+          "sec": 4.1,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 2107
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 15.4,
+          "text_tail": " smaller context (--ctx-size), fewer parallel slots, --no-mmap off... actually --mmap helps\n- Move model to separate disk/partition, mount separate /var/log or /var\n- Set up monitoring/alerting at 80% disk\n- Log rotation limits\n\nAlso: the USB device — check `lsusb`, `journalctl -k | grep usb`. Could be a red herring or a device flapping. If it's a Proxmox VM, USB passthrough is unusual — suspicious. Could indicate someone plugged in a device or a faulty port causing resets. Low priority but note"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 15.1,
+          "text_tail": "/... ` or a wrapper that validates the model and fails fast with a clear message.\n\nRestart loop:\n- `Restart=on-failure`, `RestartSec=10`, `StartLimitIntervalSec=60`, `StartLimitBurst=3`.\n- Note: \"activating (auto-restart)\" — if Type=notify, ensure TimeoutStartSec is sane; if the process never notifies, systemd kills it after timeout → loop. Consider Type=simple + a health check, or Type=exec.\n\nSYN flood on 443:\n- Determine what listens on 443 (nginx? traefik? caddy?).\n- Check Recv-Q vs Send-Q.\n-"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 14.5,
+          "text_tail": "ble. llama-server model probably ~100 GB (e.g., a big MoE model). Plus rsync. Plus page cache.\n\nKey point: page cache is reclaimable and shows in \"available\" normally. available 0 means the kernel couldn't reclaim — either anon memory (llama-server model resident) or heavy fragmentation/hugepages. If llama-server uses mmap for the model, those pages are file-backed and reclaimable → available wouldn't be 0. So likely the model is fully resident in RAM (or --mlock / no-mmap), leaving no headroom."
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "= 12.03.2026，Город（城市）= Казань（喀山）。底部还有一行文字“Оплата по счёту, самовывоз",
+          "tokens": 120,
+          "sec": 1.8
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 55,
+          "sec": 0.9
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 56,
+          "sec": 0.9
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 65,
+          "sec": 1.3
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 69,
+          "sec": 1.0
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 43,
+          "sec": 0.8
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 58,
+          "sec": 1.2
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890",
+          "tokens": 76,
+          "sec": 1.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 56,
+          "sec": 0.9
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 598
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-ocr-2",
+  "question": "номер заказа, цена, город",
+  "seconds": 1.84,
+  "content": "Заказ АВ-4127ТоварНоутбукЦена, руб84 900Количество, шт3Дата отгрузки12.03.2026ГородКазаньОплата по счёту, самовывоз со склада на Ленина 14",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 570,
+    "total_tokens": 635,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish": "stop"
+}

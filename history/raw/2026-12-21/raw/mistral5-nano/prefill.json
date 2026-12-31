@@ -1,0 +1,25 @@
+{
+  "port": 8081,
+  "model": "mistral5-nano",
+  "calibration": {
+    "seconds": 8.98,
+    "prompt_tokens": 4607,
+    "completion_tokens": 8
+  },
+  "results": [
+    {
+      "seconds": 52.84,
+      "prompt_tokens": 29708,
+      "completion_tokens": 8,
+      "target_prompt_tokens": 30000,
+      "input_chars": 130236
+    },
+    {
+      "seconds": 74.83,
+      "prompt_tokens": 59383,
+      "completion_tokens": 8,
+      "target_prompt_tokens": 60000,
+      "input_chars": 260473
+    }
+  ]
+}

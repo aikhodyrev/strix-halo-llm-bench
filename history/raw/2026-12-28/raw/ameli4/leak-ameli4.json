@@ -1,0 +1,131 @@
+{
+ "tag": "ameli4",
+ "port": 8142,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 2,
+ "cjk_chars": 0,
+ "latin_words": 20,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 209,
+   "sec": 7.2
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 154,
+   "sec": 5.7
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 231,
+   "sec": 9.4
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 343,
+   "sec": 10.8
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 23.7
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC",
+    "DC",
+    "AC"
+   ],
+   "tokens": 591,
+   "sec": 19.8
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 354,
+   "sec": 12.7
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 613,
+   "sec": 22.0
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 273,
+   "sec": 10.4
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 635,
+   "sec": 20.3
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 198,
+   "sec": 7.3
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 16,
+   "content_empty": false,
+   "latin_sample": [
+    "Intel",
+    "Core",
+    "AMD",
+    "Ryzen",
+    "Ryzen",
+    "FHD"
+   ],
+   "tokens": 700,
+   "sec": 24.6
+  }
+ ]
+}

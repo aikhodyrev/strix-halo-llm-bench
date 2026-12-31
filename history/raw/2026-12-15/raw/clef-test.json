@@ -1,0 +1,146 @@
+[
+ {
+  "name": "photo_card",
+  "agree": "4/4",
+  "route_conf": 0.8060108894311289,
+  "got": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": false
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": false
+  },
+  "sec": 1.03
+ },
+ {
+  "name": "public_article",
+  "agree": "4/4",
+  "route_conf": 0.04687465739777963,
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "sec": 0.38
+ },
+ {
+  "name": "incident_log",
+  "agree": "3/4",
+  "route_conf": 0.00034135578736993466,
+  "got": {
+   "sensitive": true,
+   "route": "local",
+   "task": "incident",
+   "tools": false
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "incident",
+   "tools": true
+  },
+  "sec": 0.4
+ },
+ {
+  "name": "math_simple",
+  "agree": "3/4",
+  "route_conf": 0.1939319800933006,
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "other",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "sec": 0.38
+ },
+ {
+  "name": "kid_math",
+  "agree": "2/4",
+  "route_conf": 0.13513856762349263,
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "other",
+   "tools": false
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "sec": 0.38
+ },
+ {
+  "name": "translate",
+  "agree": "3/4",
+  "route_conf": 0.25241173703113695,
+  "got": {
+   "sensitive": false,
+   "route": "cloud",
+   "task": "translation",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "translation",
+   "tools": false
+  },
+  "sec": 0.38
+ },
+ {
+  "name": "doc_check",
+  "agree": "2/4",
+  "route_conf": 0.3905939650334833,
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "extraction",
+   "tools": false
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": true
+  },
+  "sec": 0.38
+ },
+ {
+  "name": "compare",
+  "agree": "2/4",
+  "route_conf": 0.15457569818555839,
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "extraction",
+   "tools": true
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "sec": 0.38
+ }
+]

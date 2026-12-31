@@ -9,6 +9,14 @@ that are usually missing from pure speed leaderboards.
 This is a **snapshot of an internal test harness**, not a standardized
 leaderboard. Scores are only comparable inside the same test version.
 
+The main results table highlights the most recent consistent suite. The full
+history of available JSON outputs from 13–31 December 2026 (210 files,
+including Ameli, GigaChat4, DeepSeek V4/V4.1, Ling, Mistral 5 Nano/NemoChonk,
+gpt-oss, MiniCPM, Inkling, Qwen3-VL, OCR and router experiments) is under
+`history/raw/`. Those older runs used different dates, harness versions,
+prompts and engines; they are kept for provenance and exploration, not mixed
+into one comparable ranking. See `history/README.md`.
+
 ## Hardware and software
 
 - 128 GB unified memory (121 GiB usable), Ryzen AI Max+ 395, Radeon 8060S.
@@ -82,6 +90,8 @@ included as a representative result.
   vision test.
 - `results/` — raw JSON output per model/suite.
 - `reports/` — longer notes and failure analysis for individual runs.
+- `history/raw/` — all available historical JSON outputs (not logs, no
+  weights); broader model coverage, less comparability.
 
 ## Caveats
 

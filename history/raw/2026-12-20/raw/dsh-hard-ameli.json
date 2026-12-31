@@ -1,0 +1,769 @@
+{
+  "experiment": "hard-ameli",
+  "target": "ameli",
+  "runs": 3,
+  "tasks": [
+    "repo_fix",
+    "incident_report",
+    "data_audit"
+  ],
+  "timeout_s": 600,
+  "records": [
+    {
+      "task": "repo_fix",
+      "target": "ameli",
+      "run": 1,
+      "started_at": "2026-12-19T23:57:53",
+      "duration_s": 26.3,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Исправления:\n- `orders/tiers.py`: пороги скидки `>=` вместо `>`, добавлен бонус `vip` (+10 %).\n- `orders/pricing.py`: налог округляется `ROUND_HALF_UP` вместо `ROUND_DOWN`.\n- `orders/pricing.py`: доставка считается от `discounted` (после скидки), а не от `sub`.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 18,
+      "tool_names": {
+        "read": 10,
+        "glob": 1,
+        "bash": 3,
+        "edit": 4
+      },
+      "bash_commands": [
+        "python3 -m unittest discover -s tests -v 2>&1",
+        "python3 -m unittest discover -s tests -v 2>&1",
+        "python3 -m unittest discover -s tests -v 2>&1"
+      ],
+      "usage": [
+        {
+          "inputTokens": 277,
+          "outputTokens": 211,
+          "totalTokens": 6395,
+          "cacheReadTokens": 5907
+        },
+        {
+          "inputTokens": 725,
+          "outputTokens": 43,
+          "totalTokens": 7162,
+          "cacheReadTokens": 6394
+        },
+        {
+          "inputTokens": 43,
+          "outputTokens": 106,
+          "totalTokens": 7311,
+          "cacheReadTokens": 7162
+        },
+        {
+          "inputTokens": 1360,
+          "outputTokens": 71,
+          "totalTokens": 8742,
+          "cacheReadTokens": 7311
+        },
+        {
+          "inputTokens": 875,
+          "outputTokens": 141,
+          "totalTokens": 9757,
+          "cacheReadTokens": 8741
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 120,
+          "totalTokens": 9928,
+          "cacheReadTokens": 9756
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 84,
+          "totalTokens": 10063,
+          "cacheReadTokens": 9927
+        },
+        {
+          "inputTokens": 138,
+          "outputTokens": 72,
+          "totalTokens": 10185,
+          "cacheReadTokens": 9975
+        },
+        {
+          "inputTokens": 309,
+          "outputTokens": 120,
+          "totalTokens": 10614,
+          "cacheReadTokens": 10185
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 66,
+          "totalTokens": 10731,
+          "cacheReadTokens": 10613
+        },
+        {
+          "inputTokens": 157,
+          "outputTokens": 99,
+          "totalTokens": 10986,
+          "cacheReadTokens": 10730
+        }
+      ],
+      "errors": [
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}",
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}",
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}",
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}"
+      ],
+      "session_id": "session-0d17cc3b-512d-405f-9d20-01edea432139",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r1/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r1/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r1/workspace",
+      "test_exit_code": 0,
+      "test_output_tail": "test_discount_thresholds (test_pricing.PricingTests.test_discount_thresholds) ... ok\ntest_gold_order_total (test_pricing.PricingTests.test_gold_order_total) ... ok\ntest_line_total_rounds_half_up (test_pricing.PricingTests.test_line_total_rounds_half_up) ... ok\ntest_shipping_after_discount (test_pricing.PricingTests.test_shipping_after_discount) ... ok\ntest_tax_rounding_half_up (test_pricing.PricingTests.test_tax_rounding_half_up) ... ok\ntest_tier_bonus (test_pricing.PricingTests.test_tier_bonus) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "repo_fix",
+      "target": "ameli",
+      "run": 2,
+      "started_at": "2026-12-19T23:58:19",
+      "duration_s": 32.2,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Исправления в `orders/`:\n- `orders/pricing.py`: налог считается с округлением `ROUND_HALF_UP` (было `ROUND_DOWN`); доставка проверяется от `discounted` (после скидки), а не от `sub`.\n- `orders/tiers.py`: пороги базовой скидки сделаны `>= 200` и `>= 100` (было `>`); добавлена надбавка `+10 %` для уровня `vip`.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 14,
+      "tool_names": {
+        "read": 3,
+        "bash": 4,
+        "apply_patch": 1,
+        "edit": 6
+      },
+      "bash_commands": [
+        "python3 -m unittest discover -s tests -v 2>&1",
+        "python3 -m unittest discover -s tests -v 2>&1",
+        "python3 -m unittest discover -s tests -v 2>&1",
+        "python3 -m unittest discover -s tests -v 2>&1"
+      ],
+      "usage": [
+        {
+          "inputTokens": 204,
+          "outputTokens": 41,
+          "totalTokens": 6225,
+          "cacheReadTokens": 5980
+        },
+        {
+          "inputTokens": 300,
+          "outputTokens": 72,
+          "totalTokens": 6596,
+          "cacheReadTokens": 6224
+        },
+        {
+          "inputTokens": 875,
+          "outputTokens": 45,
+          "totalTokens": 7515,
+          "cacheReadTokens": 6595
+        },
+        {
+          "inputTokens": 527,
+          "outputTokens": 148,
+          "totalTokens": 8189,
+          "cacheReadTokens": 7514
+        },
+        {
+          "inputTokens": 30,
+          "outputTokens": 71,
+          "totalTokens": 8290,
+          "cacheReadTokens": 8189
+        },
+        {
+          "inputTokens": 67,
+          "outputTokens": 90,
+          "totalTokens": 8446,
+          "cacheReadTokens": 8289
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 83,
+          "totalTokens": 8580,
+          "cacheReadTokens": 8445
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 73,
+          "totalTokens": 8704,
+          "cacheReadTokens": 8580
+        },
+        {
+          "inputTokens": 732,
+          "outputTokens": 48,
+          "totalTokens": 9483,
+          "cacheReadTokens": 8703
+        },
+        {
+          "inputTokens": 221,
+          "outputTokens": 93,
+          "totalTokens": 9796,
+          "cacheReadTokens": 9482
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 97,
+          "totalTokens": 9944,
+          "cacheReadTokens": 9795
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 76,
+          "totalTokens": 10071,
+          "cacheReadTokens": 9944
+        },
+        {
+          "inputTokens": 310,
+          "outputTokens": 104,
+          "totalTokens": 10484,
+          "cacheReadTokens": 10070
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 77,
+          "totalTokens": 10612,
+          "cacheReadTokens": 10483
+        },
+        {
+          "inputTokens": 157,
+          "outputTokens": 124,
+          "totalTokens": 10892,
+          "cacheReadTokens": 10611
+        }
+      ],
+      "errors": [
+        "tool_result error: {'name': 'PatchToolError', 'code': 'PATCH_SYNTAX'}",
+        "tool_result error: {'name': 'FsError', 'code': 'FS_AMBIGUOUS_EDIT'}"
+      ],
+      "session_id": "session-6238f2b4-def0-4aff-b502-1addf485d68c",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r2/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r2/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r2/workspace",
+      "test_exit_code": 0,
+      "test_output_tail": "test_discount_thresholds (test_pricing.PricingTests.test_discount_thresholds) ... ok\ntest_gold_order_total (test_pricing.PricingTests.test_gold_order_total) ... ok\ntest_line_total_rounds_half_up (test_pricing.PricingTests.test_line_total_rounds_half_up) ... ok\ntest_shipping_after_discount (test_pricing.PricingTests.test_shipping_after_discount) ... ok\ntest_tax_rounding_half_up (test_pricing.PricingTests.test_tax_rounding_half_up) ... ok\ntest_tier_bonus (test_pricing.PricingTests.test_tier_bonus) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "repo_fix",
+      "target": "ameli",
+      "run": 3,
+      "started_at": "2026-12-19T23:58:51",
+      "duration_s": 37.9,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Все тесты прошли (`python3 -m unittest discover -s tests -v` → OK).\n\nИсправления:\n- `orders/pricing.py`: заменил `ROUND_DOWN` на `ROUND_HALF_UP` в `tax_for`; передаю в `shipping_for` уже дисконтированную сумму (`discounted`) вместо `sub`.\n- `orders/tiers.py`: изменил пороги скидок с `>` на `>=`; добавил бонус +10 % для уровня `vip`.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 19,
+      "tool_names": {
+        "read": 8,
+        "glob": 1,
+        "apply_patch": 2,
+        "edit": 6,
+        "bash": 2
+      },
+      "bash_commands": [
+        "python3 -m unittest discover -s tests -v",
+        "python3 -m unittest discover -s tests -v"
+      ],
+      "usage": [
+        {
+          "inputTokens": 204,
+          "outputTokens": 65,
+          "totalTokens": 6249,
+          "cacheReadTokens": 5980
+        },
+        {
+          "inputTokens": 333,
+          "outputTokens": 126,
+          "totalTokens": 6707,
+          "cacheReadTokens": 6248
+        },
+        {
+          "inputTokens": 1547,
+          "outputTokens": 370,
+          "totalTokens": 8624,
+          "cacheReadTokens": 6707
+        },
+        {
+          "inputTokens": 223,
+          "outputTokens": 76,
+          "totalTokens": 8922,
+          "cacheReadTokens": 8623
+        },
+        {
+          "inputTokens": 737,
+          "outputTokens": 339,
+          "totalTokens": 9997,
+          "cacheReadTokens": 8921
+        },
+        {
+          "inputTokens": 223,
+          "outputTokens": 85,
+          "totalTokens": 10304,
+          "cacheReadTokens": 9996
+        },
+        {
+          "inputTokens": 52,
+          "outputTokens": 69,
+          "totalTokens": 10424,
+          "cacheReadTokens": 10303
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 89,
+          "totalTokens": 10564,
+          "cacheReadTokens": 10424
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 86,
+          "totalTokens": 10701,
+          "cacheReadTokens": 10564
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 67,
+          "totalTokens": 10819,
+          "cacheReadTokens": 10701
+        },
+        {
+          "inputTokens": 453,
+          "outputTokens": 50,
+          "totalTokens": 11322,
+          "cacheReadTokens": 10819
+        },
+        {
+          "inputTokens": 221,
+          "outputTokens": 118,
+          "totalTokens": 11660,
+          "cacheReadTokens": 11321
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 79,
+          "totalTokens": 11790,
+          "cacheReadTokens": 11660
+        },
+        {
+          "inputTokens": 51,
+          "outputTokens": 62,
+          "totalTokens": 11903,
+          "cacheReadTokens": 11790
+        },
+        {
+          "inputTokens": 161,
+          "outputTokens": 121,
+          "totalTokens": 12184,
+          "cacheReadTokens": 11902
+        }
+      ],
+      "errors": [
+        "tool_result error: {'name': 'FsError', 'code': 'FS_PATCH_MISMATCH'}",
+        "tool_result error: {'name': 'FsError', 'code': 'FS_PATCH_MISMATCH'}"
+      ],
+      "session_id": "session-92168b67-524a-4340-aa95-29e7677148b2",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r3/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r3/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-repo_fix-r3/workspace",
+      "test_exit_code": 0,
+      "test_output_tail": "test_discount_thresholds (test_pricing.PricingTests.test_discount_thresholds) ... ok\ntest_gold_order_total (test_pricing.PricingTests.test_gold_order_total) ... ok\ntest_line_total_rounds_half_up (test_pricing.PricingTests.test_line_total_rounds_half_up) ... ok\ntest_shipping_after_discount (test_pricing.PricingTests.test_shipping_after_discount) ... ok\ntest_tax_rounding_half_up (test_pricing.PricingTests.test_tax_rounding_half_up) ... ok\ntest_tier_bonus (test_pricing.PricingTests.test_tier_bonus) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "incident_report",
+      "target": "ameli",
+      "run": 1,
+      "started_at": "2026-12-19T23:59:29",
+      "duration_s": 19.4,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Инцидент задокументирован в `incident.json`: главная причина — неверный путь к `EnvironmentFile` в юните, доказательства и исправление указаны, ложные следы отделены.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 12,
+      "tool_names": {
+        "read": 8,
+        "glob": 1,
+        "write": 1,
+        "bash": 2
+      },
+      "bash_commands": [
+        "git -C .tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r1/workspace diff --stat 2>/dev/null || true",
+        "python3 -c \"import json; json.load(open('incident.json'))\""
+      ],
+      "usage": [
+        {
+          "inputTokens": 289,
+          "outputTokens": 36,
+          "totalTokens": 6232,
+          "cacheReadTokens": 5907
+        },
+        {
+          "inputTokens": 376,
+          "outputTokens": 126,
+          "totalTokens": 6733,
+          "cacheReadTokens": 6231
+        },
+        {
+          "inputTokens": 465,
+          "outputTokens": 49,
+          "totalTokens": 7246,
+          "cacheReadTokens": 6732
+        },
+        {
+          "inputTokens": 28,
+          "outputTokens": 68,
+          "totalTokens": 7342,
+          "cacheReadTokens": 7246
+        },
+        {
+          "inputTokens": 550,
+          "outputTokens": 283,
+          "totalTokens": 8174,
+          "cacheReadTokens": 7341
+        },
+        {
+          "inputTokens": 67,
+          "outputTokens": 98,
+          "totalTokens": 8338,
+          "cacheReadTokens": 8173
+        },
+        {
+          "inputTokens": 18,
+          "outputTokens": 50,
+          "totalTokens": 8406,
+          "cacheReadTokens": 8338
+        },
+        {
+          "inputTokens": 356,
+          "outputTokens": 65,
+          "totalTokens": 8826,
+          "cacheReadTokens": 8405
+        },
+        {
+          "inputTokens": 19,
+          "outputTokens": 50,
+          "totalTokens": 8894,
+          "cacheReadTokens": 8825
+        }
+      ],
+      "errors": [
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}"
+      ],
+      "session_id": "session-4de7d34b-1fa2-435b-8565-1d36d09e4f88",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r1/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r1/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r1/workspace",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "incident_report",
+      "target": "ameli",
+      "run": 2,
+      "started_at": "2026-12-19T23:59:49",
+      "duration_s": 16.4,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Создан `incident.json` по схеме из README. Главная причина — несовпадение пути `EnvironmentFile` в юните и реального расположения `payments.env`. Улики и исправление записаны, ложные следы отделены.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 7,
+      "tool_names": {
+        "read": 5,
+        "write": 1,
+        "bash": 1
+      },
+      "bash_commands": [
+        "git -C .tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r2/workspace diff --stat 2>/dev/null || true"
+      ],
+      "usage": [
+        {
+          "inputTokens": 204,
+          "outputTokens": 38,
+          "totalTokens": 6234,
+          "cacheReadTokens": 5992
+        },
+        {
+          "inputTokens": 376,
+          "outputTokens": 126,
+          "totalTokens": 6735,
+          "cacheReadTokens": 6233
+        },
+        {
+          "inputTokens": 779,
+          "outputTokens": 332,
+          "totalTokens": 7846,
+          "cacheReadTokens": 6735
+        },
+        {
+          "inputTokens": 66,
+          "outputTokens": 95,
+          "totalTokens": 8007,
+          "cacheReadTokens": 7846
+        },
+        {
+          "inputTokens": 19,
+          "outputTokens": 64,
+          "totalTokens": 8089,
+          "cacheReadTokens": 8006
+        }
+      ],
+      "errors": [],
+      "session_id": "session-0a713cf4-d1b5-4b70-821f-e9268c1ae338",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r2/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r2/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r2/workspace",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "incident_report",
+      "target": "ameli",
+      "run": 3,
+      "started_at": "2026-12-20T00:00:05",
+      "duration_s": 12.9,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Создан `incident.json`: главная причина — неверный путь `EnvironmentFile` в юните, улики из лога и конфига, исправление — подправить юнит. Ложные следы (порт orders и мифический `/etc/...`) вынесены отдельно.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 7,
+      "tool_names": {
+        "read": 5,
+        "glob": 1,
+        "write": 1
+      },
+      "bash_commands": [],
+      "usage": [
+        {
+          "inputTokens": 204,
+          "outputTokens": 131,
+          "totalTokens": 6327,
+          "cacheReadTokens": 5992
+        },
+        {
+          "inputTokens": 707,
+          "outputTokens": 47,
+          "totalTokens": 7080,
+          "cacheReadTokens": 6326
+        },
+        {
+          "inputTokens": 29,
+          "outputTokens": 42,
+          "totalTokens": 7150,
+          "cacheReadTokens": 7079
+        },
+        {
+          "inputTokens": 367,
+          "outputTokens": 327,
+          "totalTokens": 7843,
+          "cacheReadTokens": 7149
+        },
+        {
+          "inputTokens": 67,
+          "outputTokens": 77,
+          "totalTokens": 7986,
+          "cacheReadTokens": 7842
+        }
+      ],
+      "errors": [
+        "tool_result error: {'name': 'FsError', 'code': 'FS_NOT_FOUND'}"
+      ],
+      "session_id": "session-3341f59f-265d-4d8f-823a-0f7edc0edd1f",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r3/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r3/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-incident_report-r3/workspace",
+      "success": true,
+      "notes": []
+    },
+    {
+      "task": "data_audit",
+      "target": "ameli",
+      "run": 1,
+      "started_at": "2026-12-20T00:00:18",
+      "duration_s": 8.5,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Сформирован `report.json` по правилам README.md.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 5,
+      "tool_names": {
+        "read": 4,
+        "write": 1
+      },
+      "bash_commands": [],
+      "usage": [
+        {
+          "inputTokens": 266,
+          "outputTokens": 36,
+          "totalTokens": 6209,
+          "cacheReadTokens": 5907
+        },
+        {
+          "inputTokens": 657,
+          "outputTokens": 39,
+          "totalTokens": 6904,
+          "cacheReadTokens": 6208
+        },
+        {
+          "inputTokens": 268,
+          "outputTokens": 67,
+          "totalTokens": 7238,
+          "cacheReadTokens": 6903
+        },
+        {
+          "inputTokens": 358,
+          "outputTokens": 205,
+          "totalTokens": 7800,
+          "cacheReadTokens": 7237
+        },
+        {
+          "inputTokens": 65,
+          "outputTokens": 21,
+          "totalTokens": 7885,
+          "cacheReadTokens": 7799
+        }
+      ],
+      "errors": [],
+      "session_id": "session-d2a176ee-33ca-4f32-9d57-e64a93cc4e2d",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r1/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r1/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r1/workspace",
+      "success": false,
+      "notes": [
+        "paid_orders: got 3, expected 4",
+        "gross_rub: got 1875.50, expected 9925.50",
+        "refunds_rub: got 302.75, expected 1625.25",
+        "net_rub: got 1572.75, expected 8300.25",
+        "duplicates: got 1, expected 2",
+        "net_by_customer[ACME]: got 1658.00, expected 4700.25",
+        "net_by_customer[Beta]: got -127.50, expected 3500.00"
+      ]
+    },
+    {
+      "task": "data_audit",
+      "target": "ameli",
+      "run": 2,
+      "started_at": "2026-12-20T00:00:27",
+      "duration_s": 8.1,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Сформирован `report.json` по правилам README.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 5,
+      "tool_names": {
+        "read": 4,
+        "write": 1
+      },
+      "bash_commands": [],
+      "usage": [
+        {
+          "inputTokens": 202,
+          "outputTokens": 45,
+          "totalTokens": 6218,
+          "cacheReadTokens": 5971
+        },
+        {
+          "inputTokens": 657,
+          "outputTokens": 107,
+          "totalTokens": 6981,
+          "cacheReadTokens": 6217
+        },
+        {
+          "inputTokens": 615,
+          "outputTokens": 212,
+          "totalTokens": 7807,
+          "cacheReadTokens": 6980
+        },
+        {
+          "inputTokens": 65,
+          "outputTokens": 20,
+          "totalTokens": 7891,
+          "cacheReadTokens": 7806
+        }
+      ],
+      "errors": [],
+      "session_id": "session-2e0d4e5a-e065-4082-8017-5a601c8b3044",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r2/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r2/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r2/workspace",
+      "success": false,
+      "notes": [
+        "paid_orders: got 3, expected 4",
+        "gross_rub: got 16555.00, expected 9925.50",
+        "refunds_rub: got 2937.75, expected 1625.25",
+        "net_rub: got 13617.25, expected 8300.25",
+        "net_by_customer[ACME]: got 15650.00, expected 4700.25"
+      ]
+    },
+    {
+      "task": "data_audit",
+      "target": "ameli",
+      "run": 3,
+      "started_at": "2026-12-20T00:00:35",
+      "duration_s": 16.2,
+      "exit_code": 0,
+      "timed_out": false,
+      "final_answer": "Сформирован `report.json` по правилам README.",
+      "final_reason": {
+        "kind": "completed"
+      },
+      "tool_calls": 5,
+      "tool_names": {
+        "read": 4,
+        "write": 1
+      },
+      "bash_commands": [],
+      "usage": [
+        {
+          "inputTokens": 202,
+          "outputTokens": 45,
+          "totalTokens": 6218,
+          "cacheReadTokens": 5971
+        },
+        {
+          "inputTokens": 657,
+          "outputTokens": 103,
+          "totalTokens": 6977,
+          "cacheReadTokens": 6217
+        },
+        {
+          "inputTokens": 615,
+          "outputTokens": 698,
+          "totalTokens": 8289,
+          "cacheReadTokens": 6976
+        },
+        {
+          "inputTokens": 64,
+          "outputTokens": 20,
+          "totalTokens": 8373,
+          "cacheReadTokens": 8289
+        }
+      ],
+      "errors": [],
+      "session_id": "session-a631cb49-22a7-4788-bab1-9343f0f89e6e",
+      "events_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r3/events.jsonl",
+      "stderr_path": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r3/stderr.log",
+      "workspace": ".tmp/dsh-hard-suite/runs/hard-ameli-prod/ameli-data_audit-r3/workspace",
+      "success": false,
+      "notes": [
+        "gross_rub: got 9825.50, expected 9925.50",
+        "net_rub: got 8200.25, expected 8300.25"
+      ]
+    }
+  ]
+}

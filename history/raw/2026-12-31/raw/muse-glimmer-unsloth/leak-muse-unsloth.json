@@ -1,0 +1,142 @@
+{
+ "tag": "museunsloth",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 4,
+ "cjk_chars": 0,
+ "latin_words": 32,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 230,
+   "sec": 12.7
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 243,
+   "sec": 10.0
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 316,
+   "sec": 18.1
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 401,
+   "sec": 19.3
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.5
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "Direct",
+    "Current",
+    "AC",
+    "Alternating",
+    "Current"
+   ],
+   "tokens": 440,
+   "sec": 18.8
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 374,
+   "sec": 18.2
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 11,
+   "content_empty": false,
+   "latin_sample": [
+    "frac",
+    "cdot",
+    "frac",
+    "frac",
+    "frac",
+    "frac"
+   ],
+   "tokens": 700,
+   "sec": 30.5
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 630,
+   "sec": 27.7
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "brake"
+   ],
+   "tokens": 700,
+   "sec": 32.4
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 206,
+   "sec": 10.1
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 14,
+   "content_empty": false,
+   "latin_sample": [
+    "Word",
+    "Zoom",
+    "CPU",
+    "Word",
+    "RAM",
+    "SSD"
+   ],
+   "tokens": 700,
+   "sec": 31.0
+  }
+ ]
+}

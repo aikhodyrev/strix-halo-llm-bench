@@ -1,0 +1,162 @@
+{
+ "tag": "post",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 11,
+ "cjk_chars": 0,
+ "latin_words": 1398,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 12.6
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "continues"
+   ],
+   "tokens": 575,
+   "sec": 9.4
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 348,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "Tell"
+   ],
+   "tokens": 700,
+   "sec": 13.9
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "regularly"
+   ],
+   "tokens": 700,
+   "sec": 12.3
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 3,
+   "latin_sample": [
+    "Wikiloc",
+    "AllTrails",
+    "GIS"
+   ],
+   "tokens": 700,
+   "sec": 12.1
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 102,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "Explain"
+   ],
+   "tokens": 700,
+   "sec": 12.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "CD"
+   ],
+   "tokens": 700,
+   "sec": 12.1
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 172,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "for"
+   ],
+   "tokens": 700,
+   "sec": 11.0
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 6,
+   "latin_sample": [
+    "sunlight",
+    "propto",
+    "frac",
+    "lambda",
+    "left",
+    "frac"
+   ],
+   "tokens": 700,
+   "sec": 11.6
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 370,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "Describe"
+   ],
+   "tokens": 700,
+   "sec": 13.6
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 2,
+   "latin_sample": [
+    "specializ",
+    "CO"
+   ],
+   "tokens": 510,
+   "sec": 8.6
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 392,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "Explain"
+   ],
+   "tokens": 700,
+   "sec": 12.2
+  }
+ ]
+}

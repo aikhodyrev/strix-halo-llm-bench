@@ -1,0 +1,118 @@
+{
+  "tag": "qwen3-vl",
+  "port": 8082,
+  "model": "qwen3-vl",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 477,
+          "sec": 5.7,
+          "explained": true,
+          "cyr": 0.88,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 366,
+          "sec": 4.4,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 286,
+          "sec": 3.4,
+          "explained": true,
+          "cyr": 0.83,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 243,
+          "sec": 3.0,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 399,
+          "sec": 4.8,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 512,
+          "sec": 6.2,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 2283
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 17.8,
+          "text_tail": " **Увеличить RAM или перенести нагрузку**\n- **Если сервер имеет мало RAM (например, 32 ГБ)** — **не хватает для запуска LLM**.\n- **Решение**:  \n  - Увеличить RAM (если возможно).  \n  - Запускать `llama-server` на **более мощном сервере**.  \n  - Использовать **меньшую модель** (например, `llama-2-7b` вместо `llama-2-70b`).  \n  - Уменьшить параметры:\n    ```bash\n    --n-gpu-layers 20  # только 20 слоёв на GPU\n    --n_ctx 2048       # контекст 2048, а не 8192\n    --n_batch 512      # батч 512, а не"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 17.2,
+          "text_tail": "зможные атаки или подозрительный трафик на порту 443 (HTTPS). Это может быть связано с попытками подключения к серверу, но не с `llama-server`.\n\n#### ✅ Что делать:\n- Обычно это не требует вмешательства.\n- Если это не ваш сервер, проверьте, не подвергается ли он атаке.\n- Можно отключить предупреждения, если они не несут ценности (через `sysctl` или `dmesg`).\n\n---\n\n### ✅ **Итоговый план действий:**\n\n1. **Остановить текущий `llama-server`:**\n   ```bash\n   sudo systemctl stop llama-server\n   ```\n\n2."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 16.8,
+          "text_tail": "т **захватить всю память**, если не ограничен.\n\n---\n\n### ✅ **Что делать?**\n\n#### 🔧 **1. Срочные действия (восстановление системы)**\n\n1. **Проверить, запущен ли `llama-server`**\n   ```bash\n   systemctl status llama-server\n   ```\n   - Если нет — **запустить**:\n     ```bash\n     systemctl start llama-server\n     ```\n\n2. **Проверить, работает ли `rsync`**\n   ```bash\n   ps aux | grep rsync\n   ```\n   - Если `rsync` **висит** — **остановить его**:\n     ```bash\n     pkill rsync\n     ```\n   - Или **перез"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    }
+  }
+}

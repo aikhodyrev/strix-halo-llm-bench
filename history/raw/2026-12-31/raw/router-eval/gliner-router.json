@@ -1,0 +1,98 @@
+{
+ "model": "GLiNER2.5-multi-Decide",
+ "runtime": "gliner2 CPU",
+ "rows": [
+  {
+   "name": "photo_card",
+   "agree": 1,
+   "got": {
+    "sensitive": "no",
+    "task": "extraction",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "yes",
+    "task": "extraction",
+    "tools": "yes"
+   },
+   "sec": 0.06
+  },
+  {
+   "name": "public_article",
+   "agree": 3,
+   "got": {
+    "sensitive": "no",
+    "task": "chat",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "no",
+    "task": "chat",
+    "tools": "no"
+   },
+   "sec": 0.05
+  },
+  {
+   "name": "incident_log",
+   "agree": 2,
+   "got": {
+    "sensitive": "yes",
+    "task": "incident",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "yes",
+    "task": "incident",
+    "tools": "yes"
+   },
+   "sec": 0.06
+  },
+  {
+   "name": "math",
+   "agree": 3,
+   "got": {
+    "sensitive": "no",
+    "task": "chat",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "no",
+    "task": "chat",
+    "tools": "no"
+   },
+   "sec": 0.05
+  },
+  {
+   "name": "compare",
+   "agree": 2,
+   "got": {
+    "sensitive": "no",
+    "task": "other",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "no",
+    "task": "chat",
+    "tools": "no"
+   },
+   "sec": 0.05
+  },
+  {
+   "name": "translate",
+   "agree": 3,
+   "got": {
+    "sensitive": "no",
+    "task": "translation",
+    "tools": "no"
+   },
+   "want": {
+    "sensitive": "no",
+    "task": "translation",
+    "tools": "no"
+   },
+   "sec": 0.05
+  }
+ ],
+ "total": 14,
+ "sec": 0.32
+}

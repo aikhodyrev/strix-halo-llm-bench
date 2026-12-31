@@ -1,0 +1,234 @@
+{
+ "tag": "q8",
+ "accuracy": "26/28",
+ "acc_pct": 92.9,
+ "tokens_total": 2012,
+ "tokens_per_task": 71.9,
+ "sec_total": 27.1,
+ "rows": [
+  {
+   "i": 1,
+   "ok": true,
+   "got": "720",
+   "want": "720",
+   "sec": 0.9,
+   "tokens": 79
+  },
+  {
+   "i": 2,
+   "ok": true,
+   "got": "45 км",
+   "want": "45",
+   "sec": 0.7,
+   "tokens": 62
+  },
+  {
+   "i": 3,
+   "ok": true,
+   "got": "36",
+   "want": "36",
+   "sec": 0.6,
+   "tokens": 45
+  },
+  {
+   "i": 4,
+   "ok": true,
+   "got": "42",
+   "want": "42",
+   "sec": 0.6,
+   "tokens": 36
+  },
+  {
+   "i": 5,
+   "ok": true,
+   "got": "77",
+   "want": "77",
+   "sec": 1.6,
+   "tokens": 159
+  },
+  {
+   "i": 6,
+   "ok": true,
+   "got": "4 дня",
+   "want": "4",
+   "sec": 0.8,
+   "tokens": 60
+  },
+  {
+   "i": 7,
+   "ok": true,
+   "got": "512",
+   "want": "512",
+   "sec": 0.7,
+   "tokens": 63
+  },
+  {
+   "i": 8,
+   "ok": true,
+   "got": "22",
+   "want": "22",
+   "sec": 0.6,
+   "tokens": 46
+  },
+  {
+   "i": 9,
+   "ok": true,
+   "got": "20 м/с",
+   "want": "20",
+   "sec": 0.6,
+   "tokens": 65
+  },
+  {
+   "i": 10,
+   "ok": true,
+   "got": "0.1",
+   "want": "0.1",
+   "sec": 0.5,
+   "tokens": 38
+  },
+  {
+   "i": 11,
+   "ok": true,
+   "got": "fedcba\".",
+   "want": "fedcba",
+   "sec": 0.5,
+   "tokens": 31
+  },
+  {
+   "i": 12,
+   "ok": true,
+   "got": "3",
+   "want": "3",
+   "sec": 0.5,
+   "tokens": 35
+  },
+  {
+   "i": 13,
+   "ok": true,
+   "got": "9,5,2,1",
+   "want": "9,5,2,1",
+   "sec": 0.5,
+   "tokens": 42
+  },
+  {
+   "i": 14,
+   "ok": true,
+   "got": "42",
+   "want": "42",
+   "sec": 1.8,
+   "tokens": 151
+  },
+  {
+   "i": 15,
+   "ok": true,
+   "got": "38\".",
+   "want": "38",
+   "sec": 1.3,
+   "tokens": 118
+  },
+  {
+   "i": 16,
+   "ok": true,
+   "got": "четверг",
+   "want": "четверг",
+   "sec": 1.4,
+   "tokens": 106
+  },
+  {
+   "i": 17,
+   "ok": true,
+   "got": "3",
+   "want": "3",
+   "sec": 0.9,
+   "tokens": 55
+  },
+  {
+   "i": 18,
+   "ok": true,
+   "got": "[0, 1, 4, 9]",
+   "want": "[0, 1, 4, 9]",
+   "sec": 0.8,
+   "tokens": 59
+  },
+  {
+   "i": 19,
+   "ok": true,
+   "got": "4.",
+   "want": "4",
+   "sec": 1.0,
+   "tokens": 80
+  },
+  {
+   "i": 20,
+   "ok": true,
+   "got": "3",
+   "want": "3",
+   "sec": 0.8,
+   "tokens": 65
+  },
+  {
+   "i": 21,
+   "ok": false,
+   "got": "<ответ>\". Short, no explanation in that line.",
+   "want": "канберра",
+   "sec": 0.7,
+   "tokens": 36
+  },
+  {
+   "i": 22,
+   "ok": true,
+   "got": "Au",
+   "want": "au",
+   "sec": 0.6,
+   "tokens": 27
+  },
+  {
+   "i": 23,
+   "ok": false,
+   "got": "<ответ>\".",
+   "want": "843",
+   "sec": 3.2,
+   "tokens": 204
+  },
+  {
+   "i": 24,
+   "ok": true,
+   "got": "206",
+   "want": "206",
+   "sec": 1.3,
+   "tokens": 80
+  },
+  {
+   "i": 25,
+   "ok": true,
+   "got": "2",
+   "want": "2",
+   "sec": 1.0,
+   "tokens": 68
+  },
+  {
+   "i": 26,
+   "ok": true,
+   "got": "'54321'. Last line must be \"ANSWER: 54321\".",
+   "want": "54321",
+   "sec": 1.1,
+   "tokens": 89
+  },
+  {
+   "i": 27,
+   "ok": true,
+   "got": "90°",
+   "want": "90",
+   "sec": 1.0,
+   "tokens": 62
+  },
+  {
+   "i": 28,
+   "ok": true,
+   "got": "657",
+   "want": "657",
+   "sec": 0.7,
+   "tokens": 51
+  }
+ ]
+}

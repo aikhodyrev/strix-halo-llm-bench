@@ -1,0 +1,38 @@
+{
+ "tag": "ossd",
+ "port": 8112,
+ "model": "gpt-oss-20b",
+ "suites": {
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1533,
+     "sec": 21.5
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1297,
+     "sec": 17.7
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1633,
+     "sec": 22.4
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 4463
+  }
+ }
+}

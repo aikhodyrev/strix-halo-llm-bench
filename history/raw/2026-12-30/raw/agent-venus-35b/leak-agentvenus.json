@@ -1,0 +1,159 @@
+{
+ "tag": "agentvenus",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 9,
+ "cjk_chars": 7,
+ "latin_words": 36,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "rho",
+    "eta",
+    "eta",
+    "construction"
+   ],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 2,
+   "cjk": 5,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "directement"
+   ],
+   "tokens": 646,
+   "sec": 12.4
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "Bryachislav",
+    "consolid",
+    "Besar",
+    "prestige"
+   ],
+   "tokens": 700,
+   "sec": 13.4
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "economy"
+   ],
+   "tokens": 700,
+   "sec": 13.4
+  },
+  {
+   "i": 5,
+   "cjk": 2,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "OpenStreetMap",
+    "Topo",
+    "long",
+    "walks"
+   ],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 7,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC",
+    "Hz",
+    "Hz",
+    "Hz",
+    "Very"
+   ],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "relatively",
+    "one",
+    "te"
+   ],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "sunlight",
+    "much"
+   ],
+   "tokens": 700,
+   "sec": 13.4
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.4
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 10,
+   "content_empty": false,
+   "latin_sample": [
+    "CAD",
+    "CPU",
+    "RAM",
+    "webcam",
+    "Wi",
+    "Fi"
+   ],
+   "tokens": 700,
+   "sec": 13.5
+  }
+ ]
+}

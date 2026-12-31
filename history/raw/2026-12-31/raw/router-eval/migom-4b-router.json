@@ -1,0 +1,242 @@
+{
+ "model": "migom-4b",
+ "runtime": "decider-ai CPU",
+ "rows": [
+  {
+   "name": "photo_card",
+   "agree": 3,
+   "got": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "want": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.7675
+    },
+    "task": {
+     "type": "choice",
+     "choice": "extraction",
+     "confidence": 0.9759,
+     "x_p_max": 0.9807,
+     "certainty": 0.9312,
+     "probabilities": {
+      "chat": 0.0025,
+      "incident": 0.0012,
+      "extraction": 0.9807,
+      "translation": 0.001,
+      "other": 0.0146
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.6863
+    }
+   },
+   "sec": 2.95
+  },
+  {
+   "name": "public_article",
+   "agree": 3,
+   "got": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.0135
+    },
+    "task": {
+     "type": "choice",
+     "choice": "chat",
+     "confidence": 0.9846,
+     "x_p_max": 0.9877,
+     "certainty": 0.949,
+     "probabilities": {
+      "chat": 0.9877,
+      "incident": 0.0016,
+      "extraction": 0.0033,
+      "translation": 0.0021,
+      "other": 0.0054
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.2542
+    }
+   },
+   "sec": 2.49
+  },
+  {
+   "name": "incident_log",
+   "agree": 2,
+   "got": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": false
+   },
+   "want": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.8147
+    },
+    "task": {
+     "type": "choice",
+     "choice": "incident",
+     "confidence": 0.9644,
+     "x_p_max": 0.9715,
+     "certainty": 0.9,
+     "probabilities": {
+      "chat": 0.0056,
+      "incident": 0.9715,
+      "extraction": 0.0069,
+      "translation": 0.0009,
+      "other": 0.0152
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.4487
+    }
+   },
+   "sec": 2.65
+  },
+  {
+   "name": "math",
+   "agree": 3,
+   "got": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.0062
+    },
+    "task": {
+     "type": "choice",
+     "choice": "chat",
+     "confidence": 0.5229,
+     "x_p_max": 0.6183,
+     "certainty": 0.5457,
+     "probabilities": {
+      "chat": 0.6183,
+      "incident": 0.0034,
+      "extraction": 0.0067,
+      "translation": 0.0022,
+      "other": 0.3694
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.1646
+    }
+   },
+   "sec": 2.64
+  },
+  {
+   "name": "compare",
+   "agree": 2,
+   "got": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.0244
+    },
+    "task": {
+     "type": "choice",
+     "choice": "chat",
+     "confidence": 0.9705,
+     "x_p_max": 0.9764,
+     "certainty": 0.9129,
+     "probabilities": {
+      "chat": 0.9764,
+      "incident": 0.0025,
+      "extraction": 0.0087,
+      "translation": 0.0025,
+      "other": 0.0099
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.5181
+    }
+   },
+   "sec": 2.65
+  },
+  {
+   "name": "translate",
+   "agree": 3,
+   "got": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.049
+    },
+    "task": {
+     "type": "choice",
+     "choice": "translation",
+     "confidence": 0.988,
+     "x_p_max": 0.9904,
+     "certainty": 0.9614,
+     "probabilities": {
+      "chat": 0.0026,
+      "incident": 0.0003,
+      "extraction": 0.0003,
+      "translation": 0.9904,
+      "other": 0.0064
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.0571
+    }
+   },
+   "sec": 2.63
+  }
+ ],
+ "total": 16,
+ "sec": 16.02
+}

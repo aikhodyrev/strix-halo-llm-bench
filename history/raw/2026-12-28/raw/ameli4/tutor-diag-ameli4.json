@@ -1,0 +1,118 @@
+{
+  "tag": "ameli4",
+  "port": 8142,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 230,
+          "sec": 6.0,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 178,
+          "sec": 5.1,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 116,
+          "sec": 3.6,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 115,
+          "sec": 4.0,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 100,
+          "sec": 3.4,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 251,
+          "sec": 8.4,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 990
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 60,
+          "sec": 2.8,
+          "text_tail": "Система переполнена и убивает процессы. Нужно освободить место и проверить, почему сервер не останавливается."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 384,
+          "sec": 12.8,
+          "text_tail": "\n- **Что делать:**\n  - Проверить путь: `ls ~/models/qwen4/`.\n  - Если файла нет — скачать или скопировать его в указанную директорию.\n\n**3. Сервер падает и перезапускается**\n- `activating (auto-restart)` — systemd пытается снова запустить `llama-server`.\n- **Что делать:**\n  - Убедиться, что порт свободен и модель доступна.\n  - Если автозапуск не нужен, отключить его: `systemctl disable llama-server`.\n\nПосле очистки порта и проверки пути к модели сервер должен запускаться стабильно."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 403,
+          "sec": 14.3,
+          "text_tail": "rvice -n 100\n   journalctl -u llama-server.service -n 100\n   ```\n4. **Настроить rsync без `--delete`**, если он не нужен:\n   ```bash\n   sudo systemctl edit rsync.service\n   # Добавить:\n   [Service]\n   ExecStart=/usr/bin/rsync --no-delete /mnt/backup\n   ```\n5. **Проверить `llama-server`** — возможно, нужно увеличить `ulimit` или добавить swap.\n\n**Вывод:** rsync удалил бэкапы, но память не успела освободиться, и llama-server упал. Остановите rsync, проверьте логи и настройте резервирование памяти."
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 847
+    }
+  }
+}

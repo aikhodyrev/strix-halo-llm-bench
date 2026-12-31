@@ -1,0 +1,44 @@
+{
+ "tag": "granite_rot",
+ "port": 8196,
+ "model": "granite",
+ "suites": {
+  "extract": {
+   "rows": [
+    {
+     "card": 1,
+     "valid_json": true,
+     "fields_ok": 2,
+     "fields_total": 3,
+     "tokens": 45,
+     "sec": 2.4,
+     "raw_tail": "r_id\": \"AB-4127\", \"price_rub\": null, \"city\": \"Казань\", \"qty\": 84900, \"date\": \"12.03.2026\"}"
+    },
+    {
+     "card": 2,
+     "valid_json": true,
+     "fields_ok": 2,
+     "fields_total": 4,
+     "tokens": 44,
+     "sec": 2.2,
+     "raw_tail": "er_id\": \"CD-9034\", \"price_rub\": null, \"city\": \"Пермь\", \"qty\": 27450, \"date\": \"05.11.2025\"}"
+    },
+    {
+     "card": 3,
+     "valid_json": true,
+     "fields_ok": 2,
+     "fields_total": 4,
+     "tokens": 45,
+     "sec": 2.2,
+     "raw_tail": "rder_id\": \"ЕГ-2271\", \"price_rub\": null, \"city\": \"Тула\", \"qty\": 6890, \"date\": \"28.09.2026\"}"
+    }
+   ],
+   "valid_json": 3,
+   "valid_total": 3,
+   "fields_ok": 6,
+   "fields_total": 11,
+   "recall_pct": 54.5,
+   "tokens": 134
+  }
+ }
+}

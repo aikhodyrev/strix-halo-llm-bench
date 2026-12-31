@@ -1,0 +1,137 @@
+[
+ {
+  "i": 1,
+  "src": "The server refused to start because port 8080 was already in use.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English text to Russian.     *   Constraint 1: Only translation, no explanations.     *   Constraint 2: Comply with current legislation of ",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.21,
+  "ok": false
+ },
+ {
+  "i": 2,
+  "src": "Please send the invoice to the accounting department by Friday, November 21.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English text into Russian.     *   Constraint 1: Follow current legislation of the Russian Federation (though this is a translation task, I",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.19,
+  "ok": false
+ },
+ {
+  "i": 3,
+  "src": "The experiment showed a 17% increase in throughput at 32,000 tokens of context.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English text into Russian.     *   Constraint 1: Only translation, no explanations.     *   Constraint 2: Comply with current legislation o",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.23,
+  "ok": false
+ },
+ {
+  "i": 4,
+  "src": "Despite the setbacks, the team delivered the project two weeks ahead of schedule.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English sentence into Russian.     *   Constraint 1: Follow current legislation of the Russian Federation (this is a general instruction fo",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.25,
+  "ok": false
+ },
+ {
+  "i": 5,
+  "src": "Quantum computers use qubits, which can be in a superposition of states.",
+  "out": "Квантовые компьютеры используют кубиты, которые могут находиться в суперпозиции состояний.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.88,
+  "ok": true
+ },
+ {
+  "i": 6,
+  "src": "Turn off the device before cleaning it.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given text to Russian.     *   Constraint 1: Only translation, no explanations.     *   Constraint 2: Comply with current legislation of the Russ",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.24,
+  "ok": false
+ },
+ {
+  "i": 7,
+  "src": "The board approved a budget of 2.5 million euros for the next fiscal year.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English sentence into Russian.     *   Constraint 1: Follow current legislation of the Russian Federation (this is a general instruction fo",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.18,
+  "ok": false
+ },
+ {
+  "i": 8,
+  "src": "He said he would call back after lunch, but he never did.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given English sentence into Russian.     *   Constraint 1: Follow current legislation of the Russian Federation (this is a general instruction fo",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.21,
+  "ok": false
+ },
+ {
+  "i": 9,
+  "src": "Keep the temperature between 18 and 22 degrees Celsius.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given text into Russian.     *   Constraint 1: Only translation, no explanations.     *   Constraint 2: Comply with current legislation of the Ru",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.29,
+  "ok": false
+ },
+ {
+  "i": 10,
+  "src": "This agreement is governed by the laws of the Russian Federation.",
+  "out": "Thinking Process: 1.  **Analyze the Request:**     *   Task: Translate the given text into Russian.     *   Constraint 1: Only translation, no explanations.     *   Constraint 2: Comply with current legislation of the Ru",
+  "kept": true,
+  "latin": [
+   "Thinking",
+   "Process",
+   "Analyze",
+   "the"
+  ],
+  "cyr": 0.34,
+  "ok": false
+ }
+]

@@ -1,0 +1,140 @@
+{
+ "tag": "ctl",
+ "port": 8197,
+ "model": "qwen4-ctl",
+ "answers": 12,
+ "answers_with_leak": 4,
+ "cjk_chars": 0,
+ "latin_words": 18,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 12.1
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 552,
+   "sec": 9.1
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.3
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 12.3
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 7,
+   "content_empty": false,
+   "latin_sample": [
+    "Wikiloc",
+    "AllTrails",
+    "Maps",
+    "me",
+    "topo",
+    "ngu"
+   ],
+   "tokens": 700,
+   "sec": 11.3
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 5,
+   "content_empty": false,
+   "latin_sample": [
+    "dendritic",
+    "cells",
+    "dendritic",
+    "cells",
+    "CD"
+   ],
+   "tokens": 700,
+   "sec": 11.5
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 10.0
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "propto",
+    "frac",
+    "lambda"
+   ],
+   "tokens": 700,
+   "sec": 11.8
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 13.5
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "specializ",
+    "CO",
+    "CO"
+   ],
+   "tokens": 557,
+   "sec": 9.2
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.7
+  }
+ ]
+}

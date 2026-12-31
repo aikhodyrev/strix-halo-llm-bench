@@ -1,0 +1,150 @@
+{
+ "tag": "base",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 11,
+ "cjk_chars": 0,
+ "latin_words": 563,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 5,
+   "latin_sample": [
+    "turb",
+    "induce",
+    "pumped",
+    "storage",
+    "CO"
+   ],
+   "tokens": 624,
+   "sec": 16.6
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "water"
+   ],
+   "tokens": 546,
+   "sec": 11.4
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 16.3
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 2,
+   "latin_sample": [
+    "flation",
+    "secretly"
+   ],
+   "tokens": 700,
+   "sec": 14.6
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 3,
+   "latin_sample": [
+    "Wikiloc",
+    "AllTrails",
+    "topo"
+   ],
+   "tokens": 700,
+   "sec": 20.2
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "DC"
+   ],
+   "tokens": 700,
+   "sec": 18.8
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 2,
+   "latin_sample": [
+    "Natural",
+    "killer"
+   ],
+   "tokens": 700,
+   "sec": 18.3
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 154,
+   "latin_sample": [
+    "The",
+    "user",
+    "asks",
+    "in",
+    "Russian",
+    "for"
+   ],
+   "tokens": 700,
+   "sec": 12.2
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 1,
+   "latin_sample": [
+    "scattering"
+   ],
+   "tokens": 700,
+   "sec": 14.1
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 389,
+   "latin_sample": [
+    "The",
+    "user",
+    "is",
+    "asking",
+    "in",
+    "Russian"
+   ],
+   "tokens": 700,
+   "sec": 15.6
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 3,
+   "latin_sample": [
+    "oplast",
+    "CO",
+    "CO"
+   ],
+   "tokens": 567,
+   "sec": 11.3
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 2,
+   "latin_sample": [
+    "RAM",
+    "SSD"
+   ],
+   "tokens": 700,
+   "sec": 14.5
+  }
+ ]
+}

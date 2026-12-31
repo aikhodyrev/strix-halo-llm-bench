@@ -1,0 +1,142 @@
+{
+ "tag": "minicpm",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 4,
+ "cjk_chars": 0,
+ "latin_words": 23,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 416,
+   "sec": 5.3
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 369,
+   "sec": 4.7
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 375,
+   "sec": 4.8
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "workers"
+   ],
+   "tokens": 629,
+   "sec": 8.0
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.9
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC",
+    "DC",
+    "Direct",
+    "Current",
+    "AC"
+   ],
+   "tokens": 700,
+   "sec": 8.9
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 451,
+   "sec": 5.7
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.9
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "leigh",
+    "Rayleigh",
+    "scattering",
+    "leigh",
+    "propto",
+    "lambda"
+   ],
+   "tokens": 700,
+   "sec": 8.9
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.8
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 337,
+   "sec": 4.3
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "CPU",
+    "RAM",
+    "SSD",
+    "SSD",
+    "HDD",
+    "Full"
+   ],
+   "tokens": 700,
+   "sec": 8.9
+  }
+ ]
+}

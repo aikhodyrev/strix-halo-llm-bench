@@ -1,0 +1,42 @@
+{
+ "tag": "berrylmL",
+ "port": 8133,
+ "model": "berrylm",
+ "suites": {
+  "long": {
+   "rows": [
+    {
+     "q": "код резервного канала",
+     "want": "ZX-4471",
+     "ok": true,
+     "got": "g info from a provided text, so no violation there).\nThe instruction says \"Отвеч",
+     "prompt_tokens": 25659,
+     "tokens": 200,
+     "sec": 28.7
+    },
+    {
+     "q": "предельная температура стойки",
+     "want": "61,4",
+     "ok": false,
+     "got": " the section \"### Что улучшено 13.12.2026\":\n        *   Text: \"СЛУЖЕБНАЯ ПОМЕТКА",
+     "prompt_tokens": 25661,
+     "tokens": 200,
+     "sec": 4.3
+    },
+    {
+     "q": "код тестового стенда",
+     "want": "kestrel-9",
+     "ok": true,
+     "got": "Код тестового стенда: kestrel-9.",
+     "prompt_tokens": 25661,
+     "tokens": 156,
+     "sec": 3.5
+    }
+   ],
+   "acc": 2,
+   "n": 3,
+   "prompt_tokens": 25659,
+   "tokens": 556
+  }
+ }
+}

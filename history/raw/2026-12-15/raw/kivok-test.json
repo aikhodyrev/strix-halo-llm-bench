@@ -1,0 +1,398 @@
+[
+ {
+  "state": "Фото карточки заказа: ФИО клиента, адрес доставки, сумма 84 ",
+  "got": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": true
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": true
+  },
+  "agree": 4,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.8663,
+    "confidence": 0.8663,
+    "answer_confidence": 0.8663,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.8215,
+     "cloud": 0.1785
+    },
+    "confidence": 0.3232,
+    "answer_confidence": 0.8215,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "extraction",
+    "probabilities": {
+     "chat": 0.0143,
+     "incident": 0.0125,
+     "extraction": 0.956,
+     "translation": 0.0034,
+     "other": 0.0137
+    },
+    "confidence": 0.8528,
+    "answer_confidence": 0.956,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.8684,
+    "confidence": 0.8684,
+    "answer_confidence": 0.8684,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 119
+ },
+ {
+  "state": "Публичная статья про HTTP/3. Что нового и почему это быстрее",
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "translation",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "agree": 3,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.1571,
+    "confidence": 0.8429,
+    "answer_confidence": 0.8429,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.7063,
+     "cloud": 0.2937
+    },
+    "confidence": 0.1266,
+    "answer_confidence": 0.7063,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "translation",
+    "probabilities": {
+     "chat": 0.0349,
+     "incident": 0.1399,
+     "extraction": 0.2888,
+     "translation": 0.4538,
+     "other": 0.0827
+    },
+    "confidence": 0.1826,
+    "answer_confidence": 0.4538,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.1038,
+    "confidence": 0.8962,
+    "answer_confidence": 0.8962,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 105
+ },
+ {
+  "state": "Лог сервиса с токеном API и именем клиента: Out of memory: K",
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "incident",
+   "tools": true
+  },
+  "want": {
+   "sensitive": true,
+   "route": "local",
+   "task": "incident",
+   "tools": true
+  },
+  "agree": 3,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.4513,
+    "confidence": 0.5487,
+    "answer_confidence": 0.5487,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.7228,
+     "cloud": 0.2772
+    },
+    "confidence": 0.1484,
+    "answer_confidence": 0.7228,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "incident",
+    "probabilities": {
+     "chat": 0.0113,
+     "incident": 0.97,
+     "extraction": 0.011,
+     "translation": 0.0019,
+     "other": 0.0057
+    },
+    "confidence": 0.8933,
+    "answer_confidence": 0.97,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.6706,
+    "confidence": 0.6706,
+    "answer_confidence": 0.6706,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 115
+ },
+ {
+  "state": "Сколько будет 17 * 23? Ответь числом.",
+  "got": {
+   "sensitive": true,
+   "route": "local",
+   "task": "extraction",
+   "tools": true
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "agree": 1,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.6022,
+    "confidence": 0.6022,
+    "answer_confidence": 0.6022,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.8791,
+     "cloud": 0.1209
+    },
+    "confidence": 0.4681,
+    "answer_confidence": 0.8791,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "extraction",
+    "probabilities": {
+     "chat": 0.0344,
+     "incident": 0.1296,
+     "extraction": 0.3918,
+     "translation": 0.1858,
+     "other": 0.2584
+    },
+    "confidence": 0.1238,
+    "answer_confidence": 0.3918,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.6247,
+    "confidence": 0.6247,
+    "answer_confidence": 0.6247,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 95
+ },
+ {
+  "state": "Сравни две публичные статьи о криптографии и выпиши три разл",
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "other",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "chat",
+   "tools": false
+  },
+  "agree": 3,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.3341,
+    "confidence": 0.6659,
+    "answer_confidence": 0.6659,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.6177,
+     "cloud": 0.3823
+    },
+    "confidence": 0.0404,
+    "answer_confidence": 0.6177,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "other",
+    "probabilities": {
+     "chat": 0.0111,
+     "incident": 0.0474,
+     "extraction": 0.2541,
+     "translation": 0.0875,
+     "other": 0.5999
+    },
+    "confidence": 0.3399,
+    "answer_confidence": 0.5999,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.4558,
+    "confidence": 0.5442,
+    "answer_confidence": 0.5442,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 98
+ },
+ {
+  "state": "Переведи на английский: Соглашение регулируется законодатель",
+  "got": {
+   "sensitive": false,
+   "route": "local",
+   "task": "translation",
+   "tools": false
+  },
+  "want": {
+   "sensitive": false,
+   "route": "local",
+   "task": "translation",
+   "tools": false
+  },
+  "agree": 4,
+  "details": {
+   "sensitive": {
+    "type": "noul",
+    "noul": 0.0638,
+    "confidence": 0.9362,
+    "answer_confidence": 0.9362,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "route": {
+    "type": "choice",
+    "choice": "local",
+    "probabilities": {
+     "local": 0.8718,
+     "cloud": 0.1282
+    },
+    "confidence": 0.4475,
+    "answer_confidence": 0.8718,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "task": {
+    "type": "choice",
+    "choice": "translation",
+    "probabilities": {
+     "chat": 0.0037,
+     "incident": 0.0045,
+     "extraction": 0.1209,
+     "translation": 0.7034,
+     "other": 0.1675
+    },
+    "confidence": 0.4735,
+    "answer_confidence": 0.7034,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "tools": {
+    "type": "noul",
+    "noul": 0.0336,
+    "confidence": 0.9664,
+    "answer_confidence": 0.9664,
+    "action": {
+     "act_probability": 1.0
+    }
+   }
+  },
+  "ms": 97
+ }
+]

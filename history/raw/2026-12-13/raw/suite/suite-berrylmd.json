@@ -1,0 +1,38 @@
+{
+ "tag": "berrylmd",
+ "port": 8133,
+ "model": "berrylm",
+ "suites": {
+  "diag": {
+   "rows": [
+    {
+     "i": 1,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1800,
+     "sec": 29.0
+    },
+    {
+     "i": 2,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1719,
+     "sec": 26.6
+    },
+    {
+     "i": 3,
+     "cause": true,
+     "fix": true,
+     "ok": true,
+     "tokens": 1734,
+     "sec": 26.8
+    }
+   ],
+   "acc": 3,
+   "n": 3,
+   "tokens": 5253
+  }
+ }
+}

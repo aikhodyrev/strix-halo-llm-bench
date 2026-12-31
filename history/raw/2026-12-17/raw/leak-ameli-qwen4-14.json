@@ -1,0 +1,146 @@
+{
+ "tag": "ameli-qwen4-14",
+ "port": 8142,
+ "model": "ameli-qwen4-14",
+ "answers": 12,
+ "answers_with_leak": 7,
+ "cjk_chars": 0,
+ "latin_words": 29,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 313,
+   "sec": 8.2
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 286,
+   "sec": 6.3
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "customary",
+    "vendettu"
+   ],
+   "tokens": 332,
+   "sec": 8.6
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 522,
+   "sec": 12.3
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "GPS"
+   ],
+   "tokens": 700,
+   "sec": 16.2
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 5,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC",
+    "DC",
+    "action",
+    "DC"
+   ],
+   "tokens": 466,
+   "sec": 10.7
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 357,
+   "sec": 9.0
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 14.9
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "propto",
+    "frac",
+    "lambda"
+   ],
+   "tokens": 372,
+   "sec": 8.6
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "brake",
+    "DOT"
+   ],
+   "tokens": 700,
+   "sec": 15.7
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "CO"
+   ],
+   "tokens": 228,
+   "sec": 5.4
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 15,
+   "content_empty": false,
+   "latin_sample": [
+    "Zoom",
+    "CPU",
+    "Intel",
+    "Core",
+    "AMD",
+    "Ryzen"
+   ],
+   "tokens": 700,
+   "sec": 16.2
+  }
+ ]
+}

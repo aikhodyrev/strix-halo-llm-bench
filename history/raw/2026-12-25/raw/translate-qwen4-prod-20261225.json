@@ -1,0 +1,92 @@
+[
+ {
+  "i": 1,
+  "src": "The server refused to start because port 8080 was already in use.",
+  "out": "Сервер отказался запускаться, потому что порт 8080 уже был занят.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.77,
+  "ok": true
+ },
+ {
+  "i": 2,
+  "src": "Please send the invoice to the accounting department by Friday, November 21.",
+  "out": "Пожалуйста, отправьте счёт в бухгалтерию до пятницы, 21 ноября.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.79,
+  "ok": true
+ },
+ {
+  "i": 3,
+  "src": "The experiment showed a 17% increase in throughput at 32,000 tokens of context.",
+  "out": "Эксперимент показал рост пропускной способности на 17% при контексте в 32 000 токенов.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.76,
+  "ok": true
+ },
+ {
+  "i": 4,
+  "src": "Despite the setbacks, the team delivered the project two weeks ahead of schedule.",
+  "out": "Несмотря на неудачи, команда сдала проект на две недели раньше срока.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.83,
+  "ok": true
+ },
+ {
+  "i": 5,
+  "src": "Quantum computers use qubits, which can be in a superposition of states.",
+  "out": "Квантовые компьютеры используют кубиты, которые могут находиться в суперпозиции состояний.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.88,
+  "ok": true
+ },
+ {
+  "i": 6,
+  "src": "Turn off the device before cleaning it.",
+  "out": "Выключите устройство перед чисткой.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.89,
+  "ok": true
+ },
+ {
+  "i": 7,
+  "src": "The board approved a budget of 2.5 million euros for the next fiscal year.",
+  "out": "Правление утвердило бюджет в размере 2,5 миллиона евро на следующий финансовый год.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.82,
+  "ok": true
+ },
+ {
+  "i": 8,
+  "src": "He said he would call back after lunch, but he never did.",
+  "out": "Он сказал, что перезвонит после обеда, но так и не перезвонил.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.79,
+  "ok": true
+ },
+ {
+  "i": 9,
+  "src": "Keep the temperature between 18 and 22 degrees Celsius.",
+  "out": "Поддерживайте температуру в диапазоне от 18 до 22 градусов Цельсия.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.79,
+  "ok": true
+ },
+ {
+  "i": 10,
+  "src": "This agreement is governed by the laws of the Russian Federation.",
+  "out": "Настоящее соглашение регулируется законодательством Российской Федерации.",
+  "kept": true,
+  "latin": [],
+  "cyr": 0.92,
+  "ok": true
+ }
+]

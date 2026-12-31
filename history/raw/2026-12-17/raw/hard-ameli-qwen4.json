@@ -1,0 +1,95 @@
+{
+ "tag": "ameli-qwen4",
+ "port": 8142,
+ "model": "ameli-qwen4",
+ "coding": [
+  {
+   "name": "merge_intervals",
+   "ok": true,
+   "sec": 1.7,
+   "tokens": 114,
+   "tail": "ALL_TESTS_PASSED\n"
+  },
+  {
+   "name": "min_coins",
+   "ok": true,
+   "sec": 1.6,
+   "tokens": 118,
+   "tail": "ALL_TESTS_PASSED\n"
+  },
+  {
+   "name": "longest_unique_substring",
+   "ok": true,
+   "sec": 1.3,
+   "tokens": 89,
+   "tail": "ALL_TESTS_PASSED\n"
+  }
+ ],
+ "tools": [
+  {
+   "name": "weather_call",
+   "ok": true,
+   "names": [
+    "get_weather"
+   ],
+   "args": [
+    {
+     "city": "Berlin",
+     "unit": "celsius"
+    }
+   ],
+   "sec": 1.3,
+   "finish": "tool_calls"
+  },
+  {
+   "name": "file_call",
+   "ok": true,
+   "names": [
+    "read_file"
+   ],
+   "args": [
+    {
+     "path": "notes.txt"
+    }
+   ],
+   "sec": 0.7,
+   "finish": "tool_calls"
+  },
+  {
+   "name": "no_tool_needed",
+   "ok": true,
+   "names": [],
+   "args": [],
+   "sec": 0.2,
+   "finish": "stop"
+  }
+ ],
+ "json": [
+  {
+   "name": "order",
+   "ok": true,
+   "valid_json": true,
+   "fallback_no_schema": false,
+   "data": {
+    "order_id": "AB-4127",
+    "price_rub": 84900,
+    "city": "Казань"
+   },
+   "sec": 0.8
+  },
+  {
+   "name": "sentiment",
+   "ok": true,
+   "valid_json": true,
+   "fallback_no_schema": false,
+   "data": {
+    "sentiment": "negative",
+    "confidence": 0.92
+   },
+   "sec": 0.7
+  }
+ ],
+ "coding_ok": 3,
+ "tools_ok": 3,
+ "json_ok": 2
+}
