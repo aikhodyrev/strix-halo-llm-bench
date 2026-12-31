@@ -1,5 +1,7 @@
 # Strix Halo 128 GB local LLM benchmark — December 2026 snapshot
 
+[Русская версия](README.ru.md)
+
 Community benchmark notes from a single **128 GB Strix Halo** machine
 (AMD Ryzen AI Max+ 395 / Radeon 8060S, Vulkan/ROCm, Linux). The goal was not
 only tokens/s: it covers Russian-language agent tools, multi-step diagnostic
