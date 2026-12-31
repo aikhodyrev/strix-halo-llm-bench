@@ -1,0 +1,99 @@
+# Strix Halo 128 GB local LLM benchmark — December 2026 snapshot
+
+Community benchmark notes from a single **128 GB Strix Halo** machine
+(AMD Ryzen AI Max+ 395 / Radeon 8060S, Vulkan/ROCm, Linux). The goal was not
+only tokens/s: it covers Russian-language agent tools, multi-step diagnostic
+tasks, vision extraction, language-leak checks, and model/engine comparisons
+that are usually missing from pure speed leaderboards.
+
+This is a **snapshot of an internal test harness**, not a standardized
+leaderboard. Scores are only comparable inside the same test version.
+
+## Hardware and software
+
+- 128 GB unified memory (121 GiB usable), Ryzen AI Max+ 395, Radeon 8060S.
+- `llama.cpp` 1.2.0-dev (December 2026, Vulkan), Gufo 0.45.0 (for the
+  Qwen4 production baseline), CPU PyTorch/ONNX for small router candidates.
+- Models are **not** redistributed here. Links point to the public model
+  repositories used at the time; licenses remain with their authors.
+- Tests are synthetic; no private chat, customer data, or credentials are
+  included.
+
+## What was measured
+
+- `light` — 20 short agent/tool-use scenarios (tool choice, arguments,
+  multi-turn, JSON/code, clarification, style).
+- `hard` — 20 multi-step mini-DSH scenarios (diagnosis, file edits, dependent
+  IDs, safety/confirmation, follow-ups).
+- `tutor` — 6 explanations; `diag` — 3 noisy/two-cause diagnoses;
+  `vision` — 9 order-card images (number extraction).
+- `leak` — 12 Russian prompts; counts answers containing Latin/CJK, Latin
+  words, and CJK characters.
+- Router evaluation — 6 Russian text scenarios, 3 typed decisions
+  (`sensitive`, `task`, `tools`), 18 points; text-only models, CPU.
+
+## Results
+
+| Model | Engine / quant | light | hard | tutor | diag | vision | leak |
+|---|---|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B (production baseline) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
+| Qwen4-35B-A3B Dynamic v3.5 | Unsloth UD-Q4_K_XL new shard, Gufo | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 Latin, **4 CJK** |
+| Qwen3.8-Flash-Next 125B (base) | UD-Q4_K_XL, llama.cpp | 19/20 (eff. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 Latin, 0 CJK |
+| Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 Latin, 0 CJK |
+| Agent-Venus-35BA3B | Q4_K_M, llama.cpp | 17/20 (eff. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 Latin, 7 CJK |
+| Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | 14/20 (no-think 8/20) | 16/20 (eff. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 Latin |
+| Dory2.0-4B | BF16, llama.cpp fork, loop 2 | 17/20 | 13/20 (eff. 14/20) | 6/6 | 3/3 | N/A | 11/12, 79 Latin, 20 CJK |
+| Muse Glimmer 1.5 30B | Unsloth UD-Q4_K_XL + DFlash2, llama.cpp | **20/20** | **20/20** | 6/6 | 3/3 | 7/9 | 4/12, 32 Latin, 0 CJK |
+
+Notes:
+- `eff.` marks a result where the failure was a harness false-negative.
+- Qwen4 Dynamic v3.5 was **rolled back** after `diag 1/3` and CJK leakage;
+  the production baseline remains the previous Unsloth shard.
+- Qwen4 baseline is 27.7 s light / 42.5 s hard; Qwen3.8 base 145.8 / 379.8 s;
+  Muse Unsloth 115.3 / 209.5 s. These are from the same harness but different
+  dates/engines; see the reports.
+- N/A vision means the model has no projector/vision path.
+
+### Router candidates (text-only, CPU, same 6 Russian scenarios)
+
+| Model | Size | Score | sensitive | task | tools | CPU/request |
+|---|---:|---:|---:|---:|---:|---:|
+| Migom 4B | 4B, 8.4 GB | **16/18** | **6/6** | **6/6** | 4/6 | ~2.6 s |
+| Clef Flash (reference) | 9B, 9.7 GB | 15/18 | 6/6 | 4/6 | 5/6 | 0.3–0.4 s GPU |
+| MiniCPM5-2B | 2B | 15/18 | 5/6 | 4/6 | 6/6 | ~0.6 s |
+| GLiNER2.5-multi-Decide | 287M | 14/18 | 5/6 | 5/6 | 4/6 | ~0.05 s |
+| Migom 2B | 2B | 14/18 | 5/6 | 5/6 | 4/6 | ~1.0 s |
+| Decision-1.0-Nox-4B | 4B | 13/18 | 5/6 | 4/6 | 4/6 | ~4.6 s |
+| FRIDA-Decisions | 823M | 11/18 | 5/6 | 4/6 | 2/6 | ~0.14 s |
+| microjev-agent-0.5b | 490M | 2/18 | — | — | — | ~1.3 s |
+
+All router candidates were text-only. Migom 4B was the best text-only
+result but missed two `tools` calls; none was adopted as a production router.
+The 128 GB **DeepSeek-V4.1-Flash-1214** test was still pending at snapshot
+time; the earlier Magnitude IQ2_XXS run on 128 GB was 6–9 tok/s and is not
+included as a representative result.
+
+## Repository layout
+
+- `harness/` — Python scripts used for the tests; set `BENCH_HOST` (default
+  `127.0.0.1`) to the OpenAI-compatible endpoint host. `model_suite.py` is a
+  helper imported by `model_suite_hard.py`.
+- `vision_hard/` under `harness/` — synthetic order-card images used by the
+  vision test.
+- `results/` — raw JSON output per model/suite.
+- `reports/` — longer notes and failure analysis for individual runs.
+
+## Caveats
+
+- Single machine, single operator, synthetic Russian tests; not a scientific
+  benchmark. Scores are sensitive to prompt wording, token budgets, engine
+  versions, quantizations, and whether thinking is enabled.
+- "max decode" vs "median decode" and reasoning-vs-answer measurements differ
+  across engines; we report harness-level pass/fail, not standardized KL.
+- No model files are included. Do not interpret a missing row as a quality
+  claim about a model; it means it was not run under this harness.
+
+## License
+
+Code, tests and result files in this repository: MIT (see `LICENSE`).
+Model weights and their licenses remain with their respective authors.

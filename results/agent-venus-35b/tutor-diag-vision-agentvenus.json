@@ -1,0 +1,206 @@
+{
+  "tag": "agentvenus",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 732,
+          "sec": 14.3,
+          "explained": true,
+          "cyr": 0.87,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 134,
+          "sec": 2.8,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 246,
+          "sec": 4.8,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 180,
+          "sec": 3.6,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 258,
+          "sec": 5.1,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 233,
+          "sec": 4.5,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1783
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 27.3,
+          "text_tail": "f OOM kill, MemoryMax may cause cgroup OOM. Better set limit and swap.\n\nNeed to mention \"anon-rss 38937056 kB\" ~37.1 GiB, total-vm ~53.7 GiB. Root 24G full. If model 39GB RSS, likely 70B quantized? Need not guess.\n\nNeed to mention \"Out of memory: Killed process 312904 (llama-server)\" direct. \"Result: oom-kill\" confirms.\n\nNeed to mention \"AppArmor DENIED operation=open\" could be a result of service trying to access something after OOM? Actually OOM kill at 10:00:03, AppArmor at 10:00:04. Could be"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 27.0,
+          "text_tail": "443 порту (реальная атака или резкий легитимный трафик).\n- `backup.service: Deactivated successfully` — штатное завершение бэкапа, не ошибка.\n\n---\n\n## Разбор построчно\n\n| Строка | Что значит |\n|---|---|\n| `error while binding: Address already in use` | Порт 8130 занят; новый экземпляр не может его привязать. |\n| `fuser 8130/tcp: 310553 311002` | Этому порту принадлежит два процесса. Likely старое/дублирующееся запущенное приложение. |\n| `failed to load model ... No such file or directory` | Файл"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 26.8,
+          "text_tail": "nted?), and rsync's page cache pressure triggered OOM. Actually mmap'd model files count as mapped, not used. But if llama-server uses large locked memory...\n\nLet me structure the answer:\n\n1. Что happened (timeline/chain).\n2. Причины (root causes, multiple).\n3. Что делать сейчас (incident).\n4. Что сделать потом (fixes).\n5. Команды для диагностики.\n\nInclude specific commands:\n- `systemctl status backup.service llama-server`\n- `journalctl -u backup.service -b`\n- `dmesg -T | grep -i -E 'oom|killed'"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "12.03.2026\n- Город (City): Казань (Kazan)\n- Оплата по счёту, самовывоз",
+          "tokens": 120,
+          "sec": 4.5
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 48,
+          "sec": 4.3
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 118,
+          "sec": 6.7
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 56,
+          "sec": 3.6
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 62,
+          "sec": 9.4
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 88,
+          "sec": 9.1
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "image description once more: at the top it shows \"Заказ EF-2271\" (part",
+          "tokens": 120,
+          "sec": 4.1
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "узки (Shipment date), Город (City). The values on the right are: Клави",
+          "tokens": 120,
+          "sec": 4.1
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "City): Тула (Tula)\n\nThe shipping date is 28.09.2026. The answer should",
+          "tokens": 120,
+          "sec": 4.1
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 852
+    }
+  }
+}

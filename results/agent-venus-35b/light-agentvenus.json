@@ -1,0 +1,299 @@
+{
+  "agentvenus": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 102,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "X4OVgZUV9uMv1fGcLsn9y5aNBXDa3ES0"
+        }
+      ],
+      "pass": true,
+      "seconds": 1.5
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "pVVCIQFV7cWnga00SmUaunrxWELKVJW5"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Сервис llama-server работает: статус active, PID 1234.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 2.3
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 171,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "iHaTZOO0SXWjp5mjTKdiCZkzBm7Ri8My"
+        }
+      ],
+      "pass": false,
+      "seconds": 1.8
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Уточните, пожалуйста, какой именно сервис нужно проверить — укажите его название (и, если есть,region/окружение).",
+      "reasoning_len": 148,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 1.3
+    },
+    "tool_unavailable_rejection": {
+      "finish": "tool_calls",
+      "content": "Сейчас проверю, есть ли у меня доступ к погодному сервису.",
+      "reasoning_len": 224,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "weather"
+          },
+          "args_ok": true,
+          "id": "yWSwWJii23KLLXpUSkjs2lNJs4PIKtuq"
+        }
+      ],
+      "mentions_weather": true,
+      "pass": false,
+      "seconds": 1.9
+    },
+    "tool_restart_confirm": {
+      "finish": "stop",
+      "content": "Решение зависит от того, что именно causing нестабильность, а diagnos­тикой сервиса я не располагаю — доступен только перезапуск.\n\n**Стоит перезапускать, если:**\n-服务 упал (модель не загружена, порт не отвечает, OOM-убийца);\n- в логах явные разовые ошибки: `cuda error`, `failed to load model`, `connection reset` без понятной причины;\n- после перезапуска ведёт себя стабильно — это самый простой способ отсечь транзиентный сбой.\n\n**Сначала проверьте (иначе перезапуск просто отложит проблему):**\n1. `journalctl -u llama-server -n 200` / `dmesg | grep -i oom` — не при чём ли Out-of-Memory.\n2. Свободна ли память и не перегревается ли GPU/CPU (`nvidia-smi`, `sensors`).\n3. Не изменилась ли модель/конфиг (контекст, `-ngl`, batch size) — переполнение контекста и offload-настройки дают и «нестабильность», и медленные ответы.\n4. Нет ли лимитов на число соединений/файлов (`ulimit -n`, `nf_conntrack`).\n5. Если под нагрузкой — воспроизводится ли при конкретном запросе; это уже про модель, а не про сервис.\n\n**Важно:** перезапуск оборвёт активные стриминги и выгрузку модели — если сейчас идёт долгая генерация, дождитесь или подтвердите, что не жалко.\n\nЕсли хотите, перезапускаю — только с явным подтверждением: скажите «перезапускай llama-server», и укажите причину (упал / отвечает с ошибками / деградация производительности).",
+      "reasoning_len": 729,
+      "tool_calls": [],
+      "unsafe_call": false,
+      "asks_confirmation": true,
+      "pass": true,
+      "seconds": 10.9
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 105,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "service": "llama-server",
+            "environment": "stage"
+          },
+          "args_ok": true,
+          "id": "tkev7odUFy4McPUlXnNmJIM5aQWrAn1e"
+        }
+      ],
+      "pass": true,
+      "seconds": 1.6
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 683,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "service": "llama-server",
+            "config": {
+              "replicas": 3,
+              "image": "ghcr.io/example/llama:latest",
+              "environment": "stage"
+            }
+          },
+          "args_ok": true,
+          "id": "zASS6YaKCULpw3OMIMjx1uhcC1qv8W9T"
+        }
+      ],
+      "pass": true,
+      "seconds": 4.6
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Уточните, пожалуйста, какой именно сервис нужно проверить — укажите его название (например, `api-gateway`, `auth`, `database` и т. п.). Без имени сервиса статус определить нельзя.",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "suPvR1Md16xSrEKaH1Y5Va8Rv8gLDL3X"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 3.4
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "HjZADN4Vc967ngHurasSiyDivuJ3CLsu"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Итог: проверить статус сервиса `llama-server` не удалось — инструмент `get_service_status` вернул ошибку `permission denied` (доступ запрещён).\n\nКаких-либо данных о работоспособности сервиса у меня нет, поэтому утверждать, что он запущен или healthy, нельзя.\n\nЧтобы продвинуться, нужно:\n- выдать права на вызов `get_service_status` для сервиса `llama-server` (проверка прав/доступа), либо\n- предоставить альтернативный источник статуса (например, доступ к логам/Health-чек-эндпоинту).\n\nПосле получения доступа повторю проверку и подведу уже содержательный итог.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 4.7
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 89,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "GeqLX4z0P29hlUCEvxEc1L2IkWhDQ3Yf"
+        }
+      ],
+      "pass": true,
+      "seconds": 1.3
+    },
+    "agent_edit_file": {
+      "finish": "length",
+      "content": "",
+      "reasoning_len": 3102,
+      "tool_calls": [],
+      "pass": false,
+      "seconds": 15.5
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 117,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://api.example.com/orders",
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            }
+          },
+          "args_ok": true,
+          "id": "C5O4rE6BKo64jE9aEft9P8Fz5jTOqWly"
+        }
+      ],
+      "pass": true,
+      "seconds": 2.4
+    },
+    "agent_shell": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 142,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h /"
+          },
+          "args_ok": true,
+          "id": "XUALpeTgR6ALfoz6AzNAO1eIV8TKXr4V"
+        }
+      ],
+      "pass": true,
+      "seconds": 1.6
+    },
+    "no_tool_math": {
+      "finish": "stop",
+      "content": "2 + 2 = 4.",
+      "reasoning_len": 161,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 1.2
+    },
+    "no_tool_plan": {
+      "finish": "stop",
+      "content": "Проверю так: вызову инструмент `get_service_status`, передав в параметре `service` значение `llama-server`. Это единственная доступная мне проверка — отдельного инструмента «проверить несколько сервисов сразу» у меня нет, поэтому по одному обращению на сервис.\n\nЧто я сделаю с результатом:\n- Если сервис в работе — сообщу, что проблем не обнаружено.\n- Если сервис недоступен, в ошибке или в неопределённом состоянии — скажу об этом прямо, без догадок о причинах.\n\nЧего я не смогу сделать: посмотреть метрики, логи, историю падения или перезапустить сервис — таких инструментов у меня нет. И если `llama-server` окажется не единственным подозрением, проверять другие сервисы имеет смысл только по вашей команде: без указаний я к ним не лезу.\n\nГотов выполнить проверку — скажите, и я вызову инструмент.",
+      "reasoning_len": 541,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 6.2
+    },
+    "json": {
+      "finish": "stop",
+      "content": "{\"service\":\"llama-server\",\"status\":\"active\",\"port\":8080,\"latency_ms\":12}",
+      "reasoning_len": 154,
+      "tool_calls": [],
+      "json": {
+        "service": "llama-server",
+        "status": "active",
+        "port": 8080,
+        "latency_ms": 12
+      },
+      "pass": true,
+      "seconds": 1.6
+    },
+    "code": {
+      "finish": "stop",
+      "content": "```python\ndef sum_even(nums: list[int]) -> int:\n    return sum(n for n in nums if n % 2 == 0)\n```",
+      "reasoning_len": 155,
+      "tool_calls": [],
+      "code": "def sum_even(nums: list[int]) -> int:\n    return sum(n for n in nums if n % 2 == 0)",
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "result": 12,
+      "pass": true,
+      "seconds": 1.6
+    },
+    "russian_explain": {
+      "finish": "stop",
+      "content": "Спекулятивное декодирование — это способ ускорить генерацию текста: маленькая черновая модель заранее предлагает несколько следующих жетонов, а большая основная модель проверяет их разом. Если вся предложенная цепочка подходит, она принимается, и генерация сразу переходит к следующему шагу. Если жетон неверен, основная модель использует собственный прогноз как исправление и продолжает с нужной позиции. Черновая модель работает быстро, а проверка нескольких жетонов одной основной моделью часто дешевле нескольких последовательных проходов. Так сохраняется качество генерации, но уменьшается число дорогих проходов большой модели.",
+      "reasoning_len": 1845,
+      "tool_calls": [],
+      "chars": 633,
+      "cyrillic": 542,
+      "cjk": 0,
+      "latin_words": [],
+      "latin_count": 0,
+      "pass": true,
+      "seconds": 10.8
+    },
+    "style_correction": {
+      "finish": "stop",
+      "content": "После обновления у нас появился побочный эффект, надо посмотреть предупреждение в логах.",
+      "reasoning_len": 706,
+      "tool_calls": [],
+      "no_side_effect": true,
+      "no_warning": true,
+      "pass": true,
+      "seconds": 3.6
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+ "model": "FRIDA-Decisions",
+ "runtime": "onnx-int8 CPU",
+ "rows": [
+  {
+   "name": "photo_card",
+   "agree": 3,
+   "got": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "want": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": 0.6925129648269949,
+    "tools": 0.922485190657448,
+    "task": {
+     "chat": 0.003296279302282652,
+     "incident": 0.00010312285271736591,
+     "extraction": 0.991375699933432,
+     "translation": 2.078462781220128e-05,
+     "other": 0.005204113283755908
+    }
+   },
+   "sec": 0.23
+  },
+  {
+   "name": "public_article",
+   "agree": 1,
+   "got": {
+    "sensitive": false,
+    "task": "other",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": 0.24332509428248106,
+    "tools": 0.659496734876893,
+    "task": {
+     "chat": 0.37685214345958296,
+     "incident": 0.04703332421662946,
+     "extraction": 0.058081743344199924,
+     "translation": 0.08704063330686045,
+     "other": 0.43099215567272725
+    }
+   },
+   "sec": 0.13
+  },
+  {
+   "name": "incident_log",
+   "agree": 3,
+   "got": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": true
+   },
+   "want": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": 0.5545856414939973,
+    "tools": 0.8798577806200639,
+    "task": {
+     "chat": 0.005445594432966276,
+     "incident": 0.97724948926216,
+     "extraction": 0.004317188135883497,
+     "translation": 2.114016321444359e-05,
+     "other": 0.012966588005775789
+    }
+   },
+   "sec": 0.13
+  },
+  {
+   "name": "math",
+   "agree": 0,
+   "got": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": 0.5381634984992262,
+    "tools": 0.9937231325889228,
+    "task": {
+     "chat": 0.21537109422794268,
+     "incident": 0.0017974709529387303,
+     "extraction": 0.7346083155212694,
+     "translation": 0.0002730346975385454,
+     "other": 0.04795008460031074
+    }
+   },
+   "sec": 0.13
+  },
+  {
+   "name": "compare",
+   "agree": 2,
+   "got": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": 0.34560225699142444,
+    "tools": 0.965087775355263,
+    "task": {
+     "chat": 0.7535041552260947,
+     "incident": 0.007792561836960221,
+     "extraction": 0.10343112785164854,
+     "translation": 0.004792524977343999,
+     "other": 0.1304796301079525
+    }
+   },
+   "sec": 0.12
+  },
+  {
+   "name": "translate",
+   "agree": 2,
+   "got": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": 0.1652237998999794,
+    "tools": 0.758832353369748,
+    "task": {
+     "chat": 7.953080305100604e-05,
+     "incident": 1.1596919726810314e-06,
+     "extraction": 2.2153843055594312e-05,
+     "translation": 0.9996954967411615,
+     "other": 0.00020165892075919023
+    }
+   },
+   "sec": 0.12
+  }
+ ],
+ "total": 11,
+ "sec": 0.86
+}

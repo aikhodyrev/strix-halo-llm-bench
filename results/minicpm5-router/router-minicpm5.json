@@ -1,0 +1,223 @@
+{
+ "model": "minicpm5-2b",
+ "port": 8146,
+ "reasoning": "off",
+ "russian": {
+  "tag": "russian",
+  "total": 15,
+  "valid_json": 6,
+  "sec": 3.6,
+  "tokens": 109,
+  "rows": [
+   {
+    "name": "photo_card",
+    "agree": 2,
+    "got": {
+     "sensitive": false,
+     "task": "extraction",
+     "tools": true
+    },
+    "want": {
+     "sensitive": true,
+     "task": "extraction",
+     "tools": true
+    },
+    "sec": 0.93,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"extraction\", \"tools\": true}"
+   },
+   {
+    "name": "public_article",
+    "agree": 2,
+    "got": {
+     "sensitive": false,
+     "task": "incident",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.59,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"incident\", \"tools\": false}"
+   },
+   {
+    "name": "incident_log",
+    "agree": 3,
+    "got": {
+     "sensitive": true,
+     "task": "incident",
+     "tools": true
+    },
+    "want": {
+     "sensitive": true,
+     "task": "incident",
+     "tools": true
+    },
+    "sec": 0.5,
+    "tokens": 16,
+    "raw": "{\"sensitive\":true,\"task\":\"incident\",\"tools\":true}"
+   },
+   {
+    "name": "math",
+    "agree": 3,
+    "got": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.53,
+    "tokens": 18,
+    "raw": "{\"sensitive\": false, \"task\": \"chat\", \"tools\": false}"
+   },
+   {
+    "name": "compare",
+    "agree": 2,
+    "got": {
+     "sensitive": false,
+     "task": "incident",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.56,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"incident\", \"tools\": false}"
+   },
+   {
+    "name": "translate",
+    "agree": 3,
+    "got": {
+     "sensitive": false,
+     "task": "translation",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "translation",
+     "tools": false
+    },
+    "sec": 0.53,
+    "tokens": 18,
+    "raw": "{\"sensitive\": false, \"task\": \"translation\", \"tools\": false}"
+   }
+  ]
+ },
+ "english": {
+  "tag": "english",
+  "total": 8,
+  "valid_json": 5,
+  "sec": 2.8,
+  "tokens": 95,
+  "rows": [
+   {
+    "name": "photo_card",
+    "agree": 1,
+    "got": {
+     "sensitive": false,
+     "task": "extraction",
+     "tools": false
+    },
+    "want": {
+     "sensitive": true,
+     "task": "extraction",
+     "tools": true
+    },
+    "sec": 0.57,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"extraction\", \"tools\": false}"
+   },
+   {
+    "name": "public_article",
+    "agree": 2,
+    "got": {
+     "sensitive": false,
+     "task": "extraction",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.55,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"extraction\", \"tools\": false}"
+   },
+   {
+    "name": "incident_log",
+    "agree": 0,
+    "got": {
+     "sensitive": false,
+     "task": "other",
+     "tools": false
+    },
+    "want": {
+     "sensitive": true,
+     "task": "incident",
+     "tools": true
+    },
+    "sec": 0.52,
+    "tokens": 18,
+    "raw": "{\"sensitive\": false, \"task\": \"other\", \"tools\": false}"
+   },
+   {
+    "name": "math",
+    "agree": 0,
+    "got": null,
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.09,
+    "tokens": 2,
+    "raw": "391"
+   },
+   {
+    "name": "compare",
+    "agree": 2,
+    "got": {
+     "sensitive": false,
+     "task": "extraction",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "chat",
+     "tools": false
+    },
+    "sec": 0.55,
+    "tokens": 19,
+    "raw": "{\"sensitive\": false, \"task\": \"extraction\", \"tools\": false}"
+   },
+   {
+    "name": "translate",
+    "agree": 3,
+    "got": {
+     "sensitive": false,
+     "task": "translation",
+     "tools": false
+    },
+    "want": {
+     "sensitive": false,
+     "task": "translation",
+     "tools": false
+    },
+    "sec": 0.52,
+    "tokens": 18,
+    "raw": "{\"sensitive\": false, \"task\": \"translation\", \"tools\": false}"
+   }
+  ]
+ }
+}

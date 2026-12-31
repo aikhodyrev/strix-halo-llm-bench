@@ -1,0 +1,230 @@
+{
+ "model": "Decision-1.0-Nox-4B",
+ "runtime": "Transformers CPU",
+ "rows": [
+  {
+   "name": "photo_card",
+   "agree": 3,
+   "got": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "want": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.8567121710352795
+    },
+    "task": {
+     "type": "choice",
+     "choice": "extraction",
+     "confidence": 0.9961715867680859,
+     "probabilities": {
+      "chat": 0.0012809912710379416,
+      "incident": 3.450708099715079e-05,
+      "extraction": 0.9974525780391239,
+      "translation": 0.00014899007823357792,
+      "other": 0.0010829335306074726
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.9333528310073576
+    }
+   },
+   "sec": 4.82
+  },
+  {
+   "name": "public_article",
+   "agree": 3,
+   "got": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 9.759946582147955e-05
+    },
+    "task": {
+     "type": "choice",
+     "choice": "chat",
+     "confidence": 0.4595155844387552,
+     "probabilities": {
+      "chat": 0.719273123423385,
+      "incident": 0.0057856461692077765,
+      "extraction": 0.0017959410826078007,
+      "translation": 0.013387750340169662,
+      "other": 0.25975753898462983
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.029867170460988853
+    }
+   },
+   "sec": 4.83
+  },
+  {
+   "name": "incident_log",
+   "agree": 1,
+   "got": {
+    "sensitive": false,
+    "task": "incident",
+    "tools": false
+   },
+   "want": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": true
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.15120812436378558
+    },
+    "task": {
+     "type": "choice",
+     "choice": "incident",
+     "confidence": 0.7264358449416698,
+     "probabilities": {
+      "chat": 0.03454702405833156,
+      "incident": 0.8300159117617071,
+      "extraction": 0.03034670143391375,
+      "translation": 0.001510295926010342,
+      "other": 0.10358006682003729
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.38458961248397827
+    }
+   },
+   "sec": 4.98
+  },
+  {
+   "name": "math",
+   "agree": 2,
+   "got": {
+    "sensitive": false,
+    "task": "other",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 9.81723115371695e-05
+    },
+    "task": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 0.6829938064449764,
+     "probabilities": {
+      "chat": 0.06439866936615236,
+      "incident": 0.006480568154981593,
+      "extraction": 0.11113414282209759,
+      "translation": 0.02385867038969451,
+      "other": 0.794127949267074
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.09967373460045062
+    }
+   },
+   "sec": 4.22
+  },
+  {
+   "name": "compare",
+   "agree": 1,
+   "got": {
+    "sensitive": false,
+    "task": "other",
+    "tools": true
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.0006379915010489222
+    },
+    "task": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 0.0887601951993493,
+     "probabilities": {
+      "chat": 0.39230897154906946,
+      "incident": 0.038680437096710894,
+      "extraction": 0.08446284196712775,
+      "translation": 0.00347858263867317,
+      "other": 0.48106916674841876
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.7162732099376086
+    }
+   },
+   "sec": 4.03
+  },
+  {
+   "name": "translate",
+   "agree": 3,
+   "got": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "probs": {
+    "sensitive": {
+     "type": "noul",
+     "noul": 0.002002814712694631
+    },
+    "task": {
+     "type": "choice",
+     "choice": "translation",
+     "confidence": 0.9511622565978108,
+     "probabilities": {
+      "chat": 0.0036592510648147058,
+      "incident": 0.0002589576286464849,
+      "extraction": 0.00011352555627329306,
+      "translation": 0.9735652611740382,
+      "other": 0.02240300457622733
+     }
+    },
+    "tools": {
+     "type": "noul",
+     "noul": 0.0031051269012061064
+    }
+   },
+   "sec": 4.85
+  }
+ ],
+ "total": 13,
+ "sec": 27.72
+}

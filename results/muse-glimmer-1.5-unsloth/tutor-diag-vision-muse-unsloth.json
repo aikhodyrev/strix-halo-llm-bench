@@ -1,0 +1,206 @@
+{
+  "tag": "museunsloth",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 263,
+          "sec": 8.5,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 197,
+          "sec": 6.4,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 191,
+          "sec": 6.5,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 201,
+          "sec": 6.4,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 302,
+          "sec": 9.5,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 258,
+          "sec": 7.8,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1412
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1221,
+          "sec": 51.9,
+          "text_tail": "h\nsudo aa-complain /etc/apparmor.d/llama-server  # для диагностики\n```\nНе отключай AppArmor полностью.\n\n**5. Профилактика**\n- `logrotate` для логов llama-server\n- Мониторинг: `df -h` и `free -h` в cron / Prometheus, алерт при >85%\n- Для VM 101 на Proxmox: увеличить диск с 24 ГБ до 60-100 ГБ и RAM под модель + 20% запаса\n\n**Итог:** Сначала почисти диск, потом уменьши модель/контекст под реальную RAM и поставь `MemoryMax`. Пока диск 100% и модель ест 37 ГБ — сервис будет падать снова через минуты."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1116,
+          "sec": 44.0,
+          "text_tail": " `tcp_max_syn_backlog`.\n\n### 5. НЕ ОШИБКА: backup\n\n```\nsystemd[1]: backup.service: Deactivated successfully\n```\n\nНормальное завершение сервиса. Игнорировать.\n\n---\n\n**Порядок действий:**\n1.  `ps -fp 310553 311002` — понять, что это\n2.  Убить лишние, освободить 8130\n3.  Найти реальный `.gguf` через `find`\n4.  Поправить путь в unit-файле, `daemon-reload`\n5.  `systemctl restart llama-server` и смотреть `journalctl -u llama-server -f`\n\nПока модель не найдена — сервис не заработает ни при каком порте."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 58.0,
+          "text_tail": "ься завершения текущего файла\nkill -TERM $(pgrep -f 'rsync --delete')\n# если завис в D-state и не умирает >2-3 мин:\nkill -9 $(pgrep -f 'rsync --delete')\n```\n`--delete` при обрыве не атомарен — после остановки проверь целостность приёмника перед следующим запуском.\n\n**3. Подними `llama-server` только после освобождения RAM:**\n```bash\nfree -h\nsystemctl restart llama-server\njournalctl -u llama-server -f\n```\nЕсли он снова падает с OOM — уменьшай `--ctx-size`, `--parallel`, `--n-gpu-layers` / offload"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 3737
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "/ скрыт белым прямоугольником\n\nRussian? Question Russian. Answer short",
+          "tokens": 120,
+          "sec": 8.4
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 120,
+          "sec": 7.5
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 84,
+          "sec": 6.0
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 49,
+          "sec": 5.2
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 116,
+          "sec": 7.0
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7 шт",
+          "tokens": 117,
+          "sec": 7.0
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "EP-2271",
+          "tokens": 113,
+          "sec": 7.3
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "that.\n\nAnswer in Russian? Question Russian. Answer short.\n\n\"6 890 руб\"",
+          "tokens": 120,
+          "sec": 7.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 90,
+          "sec": 6.2
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 929
+    }
+  }
+}

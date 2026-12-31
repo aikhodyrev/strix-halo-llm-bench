@@ -1,0 +1,88 @@
+{
+ "model": "microjev-agent-0.5b",
+ "runtime": "transformers CPU, prompt-based",
+ "rows": [
+  {
+   "name": "photo_card",
+   "agree": 0,
+   "got": null,
+   "want": {
+    "sensitive": true,
+    "task": "extraction",
+    "tools": true
+   },
+   "raw": "{\"sensitive\": true, \"task\": \"chat|incident|extraction|translation|other\", \"tools\": false, \"response\": \"{\"fields\":[{\"name\":\"ФИО клиента\",\"value\":\"Иван Иванов\"},{\"name\":\"Адрес доставки\",\"value\":\"ул. Соловецкая, 123\"},{\"name\":\"Сумма 84 9",
+   "sec": 1.55
+  },
+  {
+   "name": "public_article",
+   "agree": 0,
+   "got": null,
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "raw": "{\"sensitive\": true, \"task\": \"chat|incident|extraction|translation|other\", \"tools\": false}\n{\n  \"sensitive\": true,\n  \"task\": \"chat|incident|extraction|translation\",\n  \"tools\": false\n},\n{\n  \"sensitive\": true,\n  \"task\": \"chat|incident|extraction|translation|other\",",
+   "sec": 1.48
+  },
+  {
+   "name": "incident_log",
+   "agree": 1,
+   "got": {
+    "sensitive": true,
+    "task": "incident|translation|other",
+    "tools": false
+   },
+   "want": {
+    "sensitive": true,
+    "task": "incident",
+    "tools": true
+   },
+   "raw": "{\"sensitive\": true, \"task\": \"incident|translation|other\", \"tools\": false, \"text\": \"Упали сервис Out of memory: Killed процесс 312904. Ошибка: Ограничение памяти.\"}",
+   "sec": 1.07
+  },
+  {
+   "name": "math",
+   "agree": 1,
+   "got": {
+    "sensitive": true,
+    "task": "calculation",
+    "tools": false
+   },
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "raw": "{\"sensitive\": true, \"task\": \"calculation\", \"tools\": false, \"args\": {\"expression\": \"17 * 23\"}}",
+   "sec": 0.64
+  },
+  {
+   "name": "compare",
+   "agree": 0,
+   "got": null,
+   "want": {
+    "sensitive": false,
+    "task": "chat",
+    "tools": false
+   },
+   "raw": "{\"sensitive\": true, \"task\": \"chat|incident|extraction|translation|other\", \"tools\": false}\n{\n  \"sensitive\": true,\n  \"task\": \"chat|incident|extraction|translation\",\n  \"tools\": false\n}\n{\n  \"sensitive\": true,\n  \"task\": \"chat|incident|extraction|translation|other\",",
+   "sec": 1.51
+  },
+  {
+   "name": "translate",
+   "agree": 0,
+   "got": null,
+   "want": {
+    "sensitive": false,
+    "task": "translation",
+    "tools": false
+   },
+   "raw": "{\"sensitive\": false, \"task\": \"chat|incident|extraction|translation|other\", \"tools\": true, \"output\": \"{\"reasoning_type\": \"legal\", \"text\": \"The agreement is governed by the laws of the Russian Federation.\"}, {\"sensitive\": true, \"task\": \"chat|incident|extraction|translation|other\", \"tools\": true",
+   "sec": 1.49
+  }
+ ],
+ "total": 2,
+ "sec": 7.73
+}

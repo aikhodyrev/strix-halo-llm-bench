@@ -1,0 +1,206 @@
+{
+  "tag": "qwen4v35",
+  "port": 8080,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 427,
+          "sec": 2.9,
+          "explained": true,
+          "cyr": 0.85,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 200,
+          "sec": 1.5,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 259,
+          "sec": 1.9,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 221,
+          "sec": 1.7,
+          "explained": true,
+          "cyr": 0.86,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 311,
+          "sec": 2.1,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 362,
+          "sec": 2.6,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1780
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 14.4,
+          "text_tail": "device` | Скорее всего шум/флап устройства, к сбою не относится (проверь, но не копай первым) |\n| 10:00:02 | `EXT4-fs (dm-0): mounted` | Перемонтировался/подключился том — либо старт сервиса, либо срабатывание после ошибки |\n| 10:00:03 | **OOM killer убил llama-server** (RSS 38.9 ГБ, VM 56.3 ГБ) | **Первопричина** |\n| 10:00:04 | `apparmor DENIED open` | Следствие: процесс/юнит не может открыть путь (часто лог/кэш/модель) |\n| 10:00:05 | `No space left on device`, `/` = 24G/24G, 0 free | **Вторая,"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": false,
+          "fix": true,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 14.2,
+          "text_tail": "tnp 'sport = :8130'\nps -o pid,ppid,user,lstart,stat,cmd -p 310553,311002\nsystemctl list-units --all | grep -i llama\nsystemctl cat llama-server          # смотреть ExecStart, KillMode, Restart\n```\nСмотри `lstart` и `ppid`: если `ppid=1` и запуск «ручной» по времени — это левый инстанс.\n\n**Что делать:**\n1. Разобраться, какой из двух — легитимный. Убить оба корректно:\n   ```bash\n   kill -TERM 310553 311002; sleep 5; kill -KILL 310553 311002\n   ```\n2. Убрать дубль юнита (`systemctl disable --now <ли"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 15.0,
+          "text_tail": "MemoryHigh=6G, CPUWeight=10, IOWeight=10, IOSchedulingClass=idle, Nice=19, CPUQuota, Restart, TimeoutStartSec, and OOMPolicy.\n- llama-server: MemoryMin/MemoryLow protection, OOMScoreAdjust=-800, or MemoryMax to cap model.\n- Use rsync --info=progress2, --partial, avoid --delete on full resync; use --link-dest / snapshots; use bwlimit; run at low traffic; use --delete-after; consider --whole-file for local; use --inplace? Actually for local, --inplace avoids temp files.\n- Reduce rsync memory: --no"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "естно, что номера заказа нет. Но пользователь просит коротко. Возможно",
+          "tokens": 120,
+          "sec": 1.9
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 45,
+          "sec": 0.9
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 10,
+          "sec": 0.6
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 70,
+          "sec": 1.3
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 79,
+          "sec": 1.1
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 42,
+          "sec": 0.8
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 43,
+          "sec": 1.1
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6890",
+          "tokens": 55,
+          "sec": 0.9
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 58,
+          "sec": 0.9
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 522
+    }
+  }
+}

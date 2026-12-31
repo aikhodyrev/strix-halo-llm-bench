@@ -1,0 +1,144 @@
+{
+ "tag": "qwen4-prod-20261225",
+ "port": 8080,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 6,
+ "cjk_chars": 0,
+ "latin_words": 21,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 553,
+   "sec": 6.6
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "loose",
+    "leaf"
+   ],
+   "tokens": 555,
+   "sec": 6.2
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 9.7
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "flation",
+    "pies"
+   ],
+   "tokens": 700,
+   "sec": 8.4
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 9.2
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "direct",
+    "current",
+    "AC",
+    "alternating",
+    "current"
+   ],
+   "tokens": 700,
+   "sec": 8.3
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "NK",
+    "billions"
+   ],
+   "tokens": 700,
+   "sec": 7.9
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.0
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.3
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 8,
+   "content_empty": false,
+   "latin_sample": [
+    "brake",
+    "BMX",
+    "Tektro",
+    "Shimano",
+    "MT",
+    "MTB"
+   ],
+   "tokens": 700,
+   "sec": 8.2
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "CO"
+   ],
+   "tokens": 572,
+   "sec": 6.1
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 9.1
+  }
+ ]
+}
