@@ -44,16 +44,16 @@ into one comparable ranking. See `history/README.md`.
 
 ## Results
 
-| Model | Engine / quant | light | hard | tutor | diag | vision | leak |
-|---|---|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (production baseline) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
-| Qwen4-35B-A3B Dynamic v3.5 | Unsloth UD-Q4_K_XL new shard, Gufo | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 Latin, **4 CJK** |
-| Qwen3.8-Flash-Next 125B (base) | UD-Q4_K_XL, llama.cpp | 19/20 (eff. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 Latin, 0 CJK |
-| Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 Latin, 0 CJK |
-| Agent-Venus-35BA3B | Q4_K_M, llama.cpp | 17/20 (eff. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 Latin, 7 CJK |
-| Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | 14/20 (no-think 8/20) | 16/20 (eff. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 Latin |
-| Dory2.0-4B | BF16, llama.cpp fork, loop 2 | 17/20 | 13/20 (eff. 14/20) | 6/6 | 3/3 | N/A | 11/12, 79 Latin, 20 CJK |
-| Muse Glimmer 1.5 30B | Unsloth UD-Q4_K_XL + DFlash2, llama.cpp | **20/20** | **20/20** | 6/6 | 3/3 | 7/9 | 4/12, 32 Latin, 0 CJK |
+| Model | Engine / quant | decode tok/s | light | hard | tutor | diag | vision | leak |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B (production baseline) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
+| Qwen4-35B-A3B Dynamic v3.5 | Unsloth UD-Q4_K_XL new shard, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 Latin, **4 CJK** |
+| Qwen3.8-Flash-Next 125B (base) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (eff. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 Latin, 0 CJK |
+| Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | ~27 (smoke) | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 Latin, 0 CJK |
+| Agent-Venus-35BA3B | Q4_K_M, llama.cpp | ~41 (smoke) | 17/20 (eff. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 Latin, 7 CJK |
+| Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | ~44 (smoke) | 14/20 (no-think 8/20) | 16/20 (eff. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 Latin |
+| Dory2.0-4B | BF16, llama.cpp fork, loop 2 | ~15 (smoke) | 17/20 | 13/20 (eff. 14/20) | 6/6 | 3/3 | N/A | 11/12, 79 Latin, 20 CJK |
+| Muse Glimmer 1.5 30B | Unsloth UD-Q4_K_XL + DFlash2, llama.cpp | ~20 (smoke) | **20/20** | **20/20** | 6/6 | 3/3 | 7/9 | 4/12, 32 Latin, 0 CJK |
 
 Notes:
 - `eff.` marks a result where the failure was a harness false-negative.
@@ -63,6 +63,9 @@ Notes:
   Muse Unsloth 115.3 / 209.5 s. These are from the same harness but different
   dates/engines; see the reports.
 - N/A vision means the model has no projector/vision path.
+- `decode tok/s` is a short-prompt smoke or bench figure, not measured over
+  the full suite; see [`SPEED.md`](SPEED.md) for public Strix Halo and Mac
+  Studio 512 GB reference numbers and the measurement caveats.
 
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 

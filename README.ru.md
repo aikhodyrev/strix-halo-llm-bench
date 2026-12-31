@@ -44,16 +44,16 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 
 ## Результаты
 
-| Модель | Движок / квант | light | hard | tutor | diag | vision | leak |
-|---|---|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (база) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 лат., 0 CJK |
-| Qwen4-35B-A3B Dynamic v3.5 | новый шард UD-Q4_K_XL, Gufo | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 лат., **4 CJK** |
-| Qwen3.8-Flash-Next 125B (база) | UD-Q4_K_XL, llama.cpp | 19/20 (эфф. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 лат., 0 CJK |
-| Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | 18/20 (эфф. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 лат., 0 CJK |
-| Agent-Venus-35BA3B | Q4_K_M, llama.cpp | 17/20 (эфф. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 лат., 7 CJK |
-| Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | 14/20 (no-think 8/20) | 16/20 (эфф. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 лат. |
-| Dory2.0-4B | BF16, форк llama.cpp, loop 2 | 17/20 | 13/20 (эфф. 14/20) | 6/6 | 3/3 | N/A | 11/12, 79 лат., 20 CJK |
-| Muse Glimmer 1.5 30B | Unsloth UD-Q4_K_XL + DFlash2, llama.cpp | **20/20** | **20/20** | 6/6 | 3/3 | 7/9 | 4/12, 32 лат., 0 CJK |
+| Модель | Движок / квант | decode ток/с | light | hard | tutor | diag | vision | leak |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B (база) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 лат., 0 CJK |
+| Qwen4-35B-A3B Dynamic v3.5 | новый шард UD-Q4_K_XL, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 лат., **4 CJK** |
+| Qwen3.8-Flash-Next 125B (база) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (эфф. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 лат., 0 CJK |
+| Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | ~27 (smoke) | 18/20 (эфф. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 лат., 0 CJK |
+| Agent-Venus-35BA3B | Q4_K_M, llama.cpp | ~41 (smoke) | 17/20 (эфф. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 лат., 7 CJK |
+| Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | ~44 (smoke) | 14/20 (no-think 8/20) | 16/20 (эфф. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 лат. |
+| Dory2.0-4B | BF16, форк llama.cpp, loop 2 | ~15 (smoke) | 17/20 | 13/20 (эфф. 14/20) | 6/6 | 3/3 | N/A | 11/12, 79 лат., 20 CJK |
+| Muse Glimmer 1.5 30B | Unsloth UD-Q4_K_XL + DFlash2, llama.cpp | ~20 (smoke) | **20/20** | **20/20** | 6/6 | 3/3 | 7/9 | 4/12, 32 лат., 0 CJK |
 
 Примечания:
 - `эфф.` — провал был false-negative самого harness.
@@ -63,6 +63,9 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
   145,8 / 379,8 с; Muse Unsloth: 115,3 / 209,5 с. Это один harness, но
   разные даты/движки; подробности — в отчётах.
 - N/A в vision — у модели нет проектора/vision-пути.
+- `decode ток/с` — короткий smoke/bench, а не среднее по всему набору;
+  публичные ориентиры для Strix Halo и Mac Studio 512 ГБ и оговорки — в
+  [`SPEED.md`](SPEED.md).
 
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
