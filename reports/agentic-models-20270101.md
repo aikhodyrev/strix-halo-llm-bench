@@ -108,3 +108,16 @@ Production не менялся.
 Сырьё: `light-*.json`, `hard-*.json`, `tutor-diag-vision-*.json` (или
 `tutor-diag-hybrid14b.json`), `leak-*.json`, `*/smoke.txt`, `*/server.log`,
 `SUMMARY.txt`.
+
+## Swift на Gufo 0.45.0 (повторная проверка)
+
+- bartowski Swift Q4_K_M: `unsupported format Q5_0` в `per_layer_token_embd.weight`;
+- официальный `ukisai/Swift-Qwen4-35B-A3B-GGUF` UD-Q4_K_XL (2 шарда и
+  `llama-gguf-split --merge`, `split.count=0`): `missing token_embd.weight` —
+  в этом GGUF все тензоры 4-мерные (`token_embd.weight` Q8_0 [2048,248320,1,1]
+  против 2D [2048,248320] у базового Qwen4); Gufo 0.45 их не находит;
+- доступные образы Gufo (`latest`, `test-new`, `prod-0.45.0`) — все 0.45.0
+  (`3b440f2`).
+
+Итог: **Swift на Gufo 0.45.0 не запускается**; рабочий путь — llama.cpp
+(результаты выше), либо совместимый квант/обновление Gufo.

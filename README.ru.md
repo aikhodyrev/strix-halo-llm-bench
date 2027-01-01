@@ -100,7 +100,8 @@ Vulkan, без LoRA и без спекулятивного декодирова�
 | HybridAgent-14B-Agentic | 6/20 | 1/20 | 4/6 | 1/3 | N/A | 6/12 (85 лат., 0 CJK) | 23/24 |
 | Muse-Glimmer-30B-Hermes-Agentic | 19/20 | 18/20 | 6/6 | 3/3 | 0/9 | 5/12 (15 лат., 0 CJK) | 12/13 |
 
-Примечания: Gufo 0.45 не грузит Swift Q4_K_M (`unsupported Q5_0` в PLE-тензоре)
+Примечания: Gufo 0.45 не грузит Swift Q4_K_M (`unsupported Q5_0` в PLE-тензоре),
+официальный ukisai Swift UD-Q4_K_XL (4-мерные тензоры → `missing token_embd.weight`)
 и не распознаёт arch Agentic387; в GGUF Fable-5 нет `per_layer_token_embd.weight`;
 Sage тратит 1,3–5 тыс. токенов на рассуждения — бюджетные провалы (light 15/20,
 vision 3/9); HybridAgent выводит tool-calls текстом JSON, а не `tool_calls`;

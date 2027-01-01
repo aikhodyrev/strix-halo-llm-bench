@@ -99,7 +99,8 @@ Vulkan, no LoRA, no drafting; production Qwen4 row for reference):
 | Muse-Glimmer-30B-Hermes-Agentic | 19/20 | 18/20 | 6/6 | 3/3 | 0/9 | 5/12 (15 L, 0 CJK) | 12/13 |
 
 Notes: Gufo 0.45 does not load the Swift Q4_K_M GGUF (`unsupported Q5_0` in the
-PLE tensor) or Agentic387 (`no text provider for the architecture`); the Fable-5
+PLE tensor), the official ukisai Swift UD-Q4_K_XL (4-D tensor shapes -> `missing
+token_embd.weight`), or Agentic387 (`no text provider for the architecture`); the Fable-5
 GGUF has no `per_layer_token_embd.weight`; Sage spends 1.3–5k reasoning tokens
 per simple task and fails our 700–1600 token budgets (15/20 light, 3/9 vision);
 HybridAgent emits tool calls as JSON text, not `tool_calls`; Muse-Hermes is
