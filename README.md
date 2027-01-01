@@ -122,6 +122,13 @@ vs 19/20 (40.6 s), tutor 6/6 both, diag 2/3 both, vision 8/9 both, leak 5/12
 both (Swift 17 L, prod 8 L, 0 CJK both). v5b is compatible with Swift and
 removes the CJK leak it had without LoRA (`reports/gufo046-swift-vs-prod.md`).
 
+**Update 3: production Gufo updated to 0.46.0 (pinned `gufo-runtime:0.46.0`)** and
+real-task DSH A/B done (10 tasks from DSH history/backlog via the headless
+profile, auto-graders): Qwen4+v5b 10/10 in 239.7 s vs Swift+v5b 10/10 in 495.4 s
+(temp 1.0 variance; first B run 197.6 s). No quality difference on this set;
+Swift is compatible with DSH headless, LoRA v5b and the 196608 context
+(`reports/dsh-eval-20270101.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |
