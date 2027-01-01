@@ -1,0 +1,206 @@
+{
+  "tag": "mimo9b",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 432,
+          "sec": 11.8,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 109,
+          "sec": 3.0,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 129,
+          "sec": 3.5,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 272,
+          "sec": 7.3,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 341,
+          "sec": 9.2,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 160,
+          "sec": 4.3,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1443
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 37.7,
+          "text_tail": "апущен. |\n\n---\n\n## Что делать — по шагам\n\n### 1. Найти, что съело диск (самое важное)\n\n```bash\ndf -h\ndu -sh /var/lib/llama* /opt/llama* /root/.cache 2>/dev/null\ndu -sh --max-depth=2 / 2>/dev/null | sort -rh | head -20\n```\n\nСкорее всего виноваты:\n- **KV-кэш** llama-server (`~/.cache/llama-server` или `--cache-dir`) — растёт с каждым запросом\n- **логи** (`/var/log/llama-server/`) — если нет ротации, растут без ограничений\n- **веса модели** — если вы загрузили несколько моделей на один диск\n\n### 2."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1378,
+          "sec": 36.9,
+          "text_tail": "жен — проверьте, что сервер не «пригорел» от нагрузки.\n\n## 4. `backup.service: Deactivated` — не критично\n\nЭто просто отключение резервного копирования. Если бэкапы нужны — включите обратно; если нет — можно игнорировать.\n\n## Порядок действий\n\n1. Сначала уберите конфликт порта — иначе остальные шаги бессмысленны.\n2. Затем найдите модель.\n3. Параллельно включите SYN-куки и посмотрите на 443.\n\nПосле шага 1 проверьте `systemctl status llama-server` — если станет `active (running)`, проблема решена."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 37.6,
+          "text_tail": "pawns many threads.\n\nActually, the key issue with rsync --delete is that it needs to enumerate the destination. If the destination has millions of files, this is extremely slow.\n\nLet me also consider: **rsync --delete with a large number of files can cause the \"rsync: sent 914 GB, total size 1.4 TB\"** — it sent 914 GB out of 1.4 TB. So it's making progress but slowly.\n\nWait, actually, I think the real issue might be different. Let me reconsider.\n\n**rsync --delete** — when rsync is in delete mode"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4178
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "На изображении номера заказа нет",
+          "tokens": 120,
+          "sec": 5.6
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 32,
+          "sec": 3.0
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 22,
+          "sec": 2.8
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 63,
+          "sec": 3.9
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 42,
+          "sec": 3.3
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 66,
+          "sec": 4.0
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "EP-22/1",
+          "tokens": 115,
+          "sec": 5.3
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "ки, Город), right column has values. So Товар = Клавиатура, Цена = 6 8",
+          "tokens": 120,
+          "sec": 5.4
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 50,
+          "sec": 3.5
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 630
+    }
+  }
+}

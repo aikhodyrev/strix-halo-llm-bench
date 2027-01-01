@@ -1,0 +1,146 @@
+{
+ "tag": "agentic387",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 7,
+ "cjk_chars": 2,
+ "latin_words": 20,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "transmit"
+   ],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 2,
+   "cjk": 2,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "loose",
+    "leaf",
+    "help"
+   ],
+   "tokens": 699,
+   "sec": 11.3
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 5,
+   "content_empty": false,
+   "latin_sample": [
+    "Wikiloc",
+    "AllTrails",
+    "Maps",
+    "me",
+    "stairs"
+   ],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "responders"
+   ],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "sunlight"
+   ],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "brake",
+    "BMX",
+    "brake",
+    "DOT",
+    "roller",
+    "brake"
+   ],
+   "tokens": 700,
+   "sec": 11.4
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "CO",
+    "special",
+    "CO"
+   ],
+   "tokens": 471,
+   "sec": 7.7
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 11.4
+  }
+ ]
+}

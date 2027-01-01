@@ -1,0 +1,206 @@
+{
+  "tag": "musehermes",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 155,
+          "sec": 12.7,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 138,
+          "sec": 11.1,
+          "explained": true,
+          "cyr": 0.85,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 144,
+          "sec": 11.5,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 155,
+          "sec": 12.4,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 189,
+          "sec": 15.0,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 146,
+          "sec": 11.6,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 927
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 813,
+          "sec": 64.3,
+          "text_tail": "ониторинг:\n```bash\n# Диск\n%_used / > 85 -> alert\n# RAM\n```\n* Вынеси логи llama-server в отдельный раздел /var/log и ротируй через logrotate.\n* Для Proxmox VM /dev/mapper/pve--vm--101--disk--0 увеличь размер диска до 64-100G, иначе модель + ОС не помещаются.\n\nПосле очистки диска и перезапуска сервиса с лимитами проверь:\n```bash\nsystemctl status llama-server\ndmesg -T | tail -n 50\ndf -h /\n```\n\nХочешь, дам готовый минимальный unit для llama-server с лимитами памяти и отдельным каталогом для моделей."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 721,
+          "sec": 56.7,
+          "text_tail": " Проверь, не из-за нехватки места / прав.\n\n```bash\nsystemctl status backup.service\njournalctl -u backup.service -n 100\n```\n\n**Приоритет действий:**\n1. Освободить 8130 и убедиться что один экземпляр llama-server.\n2. Починить путь к модели `/models/qwen4/model.gguf`.\n3. Перезапустить сервис и проверить `systemctl status llama-server`.\n4. Параллельно посмотреть SYN flood на 443 и бэкап.\n\nХочешь, скинь `cat /etc/systemd/system/llama-server.service` и `ls -l /models/qwen4/` — дам точный фикс конфига."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 896,
+          "sec": 70.4,
+          "text_tail": "M.\n\n5. **Сделай бэкап менее агрессивным на будущее**\nЗапускай с ограничением IO/CPU, чтобы не убивать прод:\n```bash\nionice -c2 -n7 nice -n 19 rsync -a --delete /src/ /mnt/backup/\n```\nИли через systemd с `MemoryMax`, `CPUQuota`, `IOWeight`.\n\n6. **Мониторинг**\n```bash\nvmstat 1\niostat -x 1\n```\nЕсли `available` постоянно ~0 при больших копированиях — добавь swap или увеличь RAM, либо настрой `vm.vfs_cache_pressure`.\n\nХочешь, дам готовый `backup.service` с лимитами, чтобы такое больше не повторялось."
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 2430
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "Номер заказа на изображении не читается.",
+          "tokens": 88,
+          "sec": 11.4
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": false,
+          "got": "Цена на изображении нечитаема / не указана.",
+          "tokens": 85,
+          "sec": 10.6
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": false,
+          "got": "Не",
+          "tokens": 120,
+          "sec": 13.4
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": false,
+          "got": "Номер заказа на изображении нечитаем.",
+          "tokens": 86,
+          "sec": 10.8
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": false,
+          "got": "Цены на изображении не разобрать.",
+          "tokens": 75,
+          "sec": 9.9
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": false,
+          "got": "Нечитаемо.",
+          "tokens": 72,
+          "sec": 9.6
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "Номер заказа на изображении не читается.",
+          "tokens": 81,
+          "sec": 10.3
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": false,
+          "got": "Цены на изображении не разобрать.",
+          "tokens": 73,
+          "sec": 9.7
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": false,
+          "got": "Даты отгрузки на изображении не разобрать / данных нет.",
+          "tokens": 83,
+          "sec": 10.4
+        }
+      ],
+      "acc": 0,
+      "n": 9,
+      "tokens": 763
+    }
+  }
+}

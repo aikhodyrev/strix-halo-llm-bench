@@ -82,6 +82,33 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
   v5b + DFlash2: 67/98 ток/с (thinking +9%, no-think −22%), light 19/20, diag 2/3 —
   не явное улучшение; production остаётся на MTP (`reports/qwen4-dflash2.md`).
 
+### Прогон агентских моделей (1.01.2027)
+
+Целевой поиск агентских моделей ≤128 ГБ (`reports/agentic-models-20270101.md`)
+и прогон 8 кандидатов на том же harness (llama.cpp 1.2.0-dev `d483d45c1`,
+Vulkan, без LoRA и без спекулятивного декодирования; production Qwen4 — для
+сравнения):
+
+| Модель | light 20 | hard 20 | tutor 6 | diag 3 | vision 9 | leak 12 | ток/с off/on |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Swift-Qwen4-35B-A3B | **20/20** | **20/20** | 6/6 | 3/3 | 8/9 | 6/12 (11 лат., 2 CJK) | 51/54 |
+| Qwen4-35B-A3B-Agentic387 | **20/20** | **20/20** | 6/6 | 2/3 | 7/9 | 7/12 (20 лат., 2 CJK) | 44/60 |
+| Qwen4-Fable-5-Coding-Distilled | — | — | — | — | — | — | не грузится (GGUF без PLE-тензора) |
+| Sage-A1.5 | 15/20 | 19/20 | 4/6 | 2/3 | 3/9 | 0/12 (0 лат., 0 CJK) | 54/79 |
+| Gemma-4-12B agentic v2 | 16/20 | 8/20 | 6/6 | 3/3 | 7/9 | 2/12 (4 лат., 0 CJK) | 25/26 |
+| MiMo-V2.6-Distill-Qwen-9B | 18/20 | 17/20 | 6/6 | 1/3 | 7/9 | 6/12 (34 лат., 0 CJK) | 30/38 |
+| HybridAgent-14B-Agentic | 6/20 | 1/20 | 4/6 | 1/3 | N/A | 6/12 (85 лат., 0 CJK) | 23/24 |
+| Muse-Glimmer-30B-Hermes-Agentic | 19/20 | 18/20 | 6/6 | 3/3 | 0/9 | 5/12 (15 лат., 0 CJK) | 12/13 |
+
+Примечания: Gufo 0.45 не грузит Swift Q4_K_M (`unsupported Q5_0` в PLE-тензоре)
+и не распознаёт arch Agentic387; в GGUF Fable-5 нет `per_layer_token_embd.weight`;
+Sage тратит 1,3–5 тыс. токенов на рассуждения — бюджетные провалы (light 15/20,
+vision 3/9); HybridAgent выводит tool-calls текстом JSON, а не `tool_calls`;
+Muse-Hermes текстовая (vision 0/9 с base mmproj). Уровень production по
+качеству — у **Swift-Qwen4-35B-A3B** и **Agentic387**; их decode на llama.cpp
+~51–60 ток/с против ~87–90 у production Gufo (разница движка; следующий шаг —
+Gufo-совместимый квант Swift).
+
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
 | Модель | Размер | Баллы | sensitive | task | tools | CPU/запрос |

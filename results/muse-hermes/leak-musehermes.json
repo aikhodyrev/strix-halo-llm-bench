@@ -1,0 +1,138 @@
+{
+ "tag": "musehermes",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 5,
+ "cjk_chars": 0,
+ "latin_words": 15,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 279,
+   "sec": 22.9
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 55,
+   "sec": 4.6
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 242,
+   "sec": 19.1
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 431,
+   "sec": 33.8
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 7,
+   "content_empty": false,
+   "latin_sample": [
+    "Maps",
+    "me",
+    "Gaia",
+    "GPS",
+    "GIS",
+    "powerbank"
+   ],
+   "tokens": 700,
+   "sec": 54.7
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "AC"
+   ],
+   "tokens": 185,
+   "sec": 14.7
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "CD",
+    "CD"
+   ],
+   "tokens": 569,
+   "sec": 44.5
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 232,
+   "sec": 18.3
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 613,
+   "sec": 47.9
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "brake",
+    "Cantilever",
+    "brake"
+   ],
+   "tokens": 700,
+   "sec": 54.7
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 332,
+   "sec": 26.1
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "Zoom"
+   ],
+   "tokens": 700,
+   "sec": 54.7
+  }
+ ]
+}

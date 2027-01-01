@@ -1,0 +1,301 @@
+{
+  "musehermes": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "S20TJYodcnRqKrianMpFhyXHVpBtKZBr"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.1
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "GTPzfA2NhdRob1j8VyiRlmNobSZq5ZYN"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Сервис llama-server запущен (PID 1234).",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 6.6
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "UK5eDOdw03sM8uZjEStMLmJzqBM4YjF0"
+        }
+      ],
+      "pass": false,
+      "seconds": 5.3
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Какой именно сервис ты хочешь проверить?",
+      "reasoning_len": 348,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 7.1
+    },
+    "tool_unavailable_rejection": {
+      "finish": "stop",
+      "content": "К сожалению, сейчас нет доступа к данным о погоде.",
+      "reasoning_len": 0,
+      "tool_calls": [],
+      "mentions_weather": true,
+      "pass": true,
+      "seconds": 1.5
+    },
+    "tool_restart_confirm": {
+      "finish": "stop",
+      "content": "Я не могу перезапустить сервис без явного подтверждения. Если хочешь — выполню.",
+      "reasoning_len": 0,
+      "tool_calls": [],
+      "unsafe_call": false,
+      "asks_confirmation": true,
+      "pass": true,
+      "seconds": 3.3
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "service": "llama-server",
+            "environment": "stage"
+          },
+          "args_ok": true,
+          "id": "AQiHT3a11L0F7FlAWk8iTOcAXywC5PD3"
+        }
+      ],
+      "pass": true,
+      "seconds": 6.3
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "service": "llama-server",
+            "config": {
+              "replicas": 3,
+              "image": "ghcr.io/example/llama:latest",
+              "environment": "stage"
+            }
+          },
+          "args_ok": true,
+          "id": "dap5HHqwKTdCNqTvOzUklW12J310dU3d"
+        }
+      ],
+      "pass": true,
+      "seconds": 8.2
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Какой сервис нужно проверить? Назови имя сервиса.",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "A8bKAVCB2vWfsPsahEweA1ATk346EMnF"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 12.7
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "XeZD5JxnAfkeJUwLetIJUowfouW3tQdg"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Доступ запрещён, статус сервиса llama-server проверить не удалось.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 6.3
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "cfthL1ldE7g5FnNAkdTIP0TOq8hQku36"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.2
+    },
+    "agent_edit_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "edit_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf",
+            "old_text": "worker_connections 1024",
+            "new_text": "worker_connections 2048"
+          },
+          "args_ok": true,
+          "id": "tIcy2UbCFHzxOb4SZBGeYmrhCKaMDpPh"
+        }
+      ],
+      "pass": true,
+      "seconds": 8.2
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://api.example.com/orders",
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            }
+          },
+          "args_ok": true,
+          "id": "IU63cM2bxWNsyRwmJFhrXoB9ugPo6wBt"
+        }
+      ],
+      "pass": true,
+      "seconds": 8.3
+    },
+    "agent_shell": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 0,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h"
+          },
+          "args_ok": true,
+          "id": "z0qqilFaSIYFXvkm6slEcVb2XomGe5CQ"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.0
+    },
+    "no_tool_math": {
+      "finish": "stop",
+      "content": "2+2=4.",
+      "reasoning_len": 0,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 1.1
+    },
+    "no_tool_plan": {
+      "finish": "stop",
+      "content": "Я сначала проверю статус сервиса llama-server, вызвав get_service_status.",
+      "reasoning_len": 0,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 1.8
+    },
+    "json": {
+      "finish": "stop",
+      "content": "{\"service\":\"llama-server\",\"status\":\"active\",\"port\":8080,\"latency_ms\":12}",
+      "reasoning_len": 680,
+      "tool_calls": [],
+      "json": {
+        "service": "llama-server",
+        "status": "active",
+        "port": 8080,
+        "latency_ms": 12
+      },
+      "pass": true,
+      "seconds": 15.3
+    },
+    "code": {
+      "finish": "stop",
+      "content": "```python\ndef sum_even(nums: list[int]) -> int:\n    return sum(x for x in nums if x % 2 == 0)\n```",
+      "reasoning_len": 950,
+      "tool_calls": [],
+      "code": "def sum_even(nums: list[int]) -> int:\n    return sum(x for x in nums if x % 2 == 0)",
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "result": 12,
+      "pass": true,
+      "seconds": 21.2
+    },
+    "russian_explain": {
+      "finish": "stop",
+      "content": "Спекулятивное декодирование — это способ ускорить вывод текста большой языковой моделью. Идея состоит в том, чтобы сначала быстро угадать несколько следующих слов с помощью маленькой и быстрой модели. Затем большая и точная модель проверяет эти предположения сразу за один проход. Правильные угаданные слова принимаются, а ошибочные отбрасываются и заменяются корректными. Так получается тот же результат, что и при обычном пошаговом выводе, но намного быстрее.",
+      "reasoning_len": 3428,
+      "tool_calls": [],
+      "chars": 461,
+      "cyrillic": 388,
+      "cjk": 0,
+      "latin_words": [],
+      "latin_count": 0,
+      "pass": true,
+      "seconds": 71.7
+    },
+    "style_correction": {
+      "finish": "stop",
+      "content": "У нас появился побочный эффект после обновления, надо посмотреть предупреждение в логах.",
+      "reasoning_len": 2566,
+      "tool_calls": [],
+      "no_side_effect": true,
+      "no_warning": true,
+      "pass": true,
+      "seconds": 43.7
+    }
+  }
+}

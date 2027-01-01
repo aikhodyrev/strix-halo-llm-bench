@@ -1,0 +1,118 @@
+{
+  "tag": "hybrid14b",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": false,
+          "got": "159694",
+          "want": "155403",
+          "tokens": 1600,
+          "sec": 68.2,
+          "explained": true,
+          "cyr": 0.85,
+          "trunc": true
+        },
+        {
+          "i": 2,
+          "ok": false,
+          "got": "4",
+          "want": "15",
+          "tokens": 1600,
+          "sec": 68.2,
+          "explained": true,
+          "cyr": 0.49,
+          "trunc": true
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 303,
+          "sec": 12.9,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 253,
+          "sec": 10.8,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42.0",
+          "want": "42",
+          "tokens": 417,
+          "sec": 17.7,
+          "explained": true,
+          "cyr": 0.77,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 502,
+          "sec": 21.3,
+          "explained": true,
+          "cyr": 0.87,
+          "trunc": false
+        }
+      ],
+      "acc": 4,
+      "n": 6,
+      "explained": 6,
+      "tokens": 4675
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 60.2,
+          "text_tail": "lar issues in the future.The system encountered two critical issues: **out of memory (OOM)** and **full root filesystem**. Here’s the breakdown of the problem and the steps to resolve it:### **Root Cause Analysis**\n1. **Out of Memory (OOM)**:\n   - The `llama-server` process consumed excessive memory, triggering the OOM killer, which terminated the process.\n   - **Solution**: Monitor and optimize the process's memory usage. Check its configuration for resource-intensive settings (e.g., batch size"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 59.9,
+          "text_tail": "user needs to check:1. Is the path correct? There might be a typo.\n2. Does the model file actually exist in that directory?\n3. If not, they need to download the model to the specified location.Once the model is in place, the user can attempt to restart the llama-server service. Since the service was in an auto-restart loop, a proper restart should resolve the issue:```bash\nsystemctl restart llama-server\n```By following these steps—terminating the conflicting processes, ensuring the model file is"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 59.9,
+          "text_tail": "ity.The system experienced a critical failure due to **CPU saturation and memory exhaustion**. The primary causes were:\n\n1. **High CPU Usage by rsync**: The `rsync --delete` process consumed 99.3% of CPU resources, leading to a load average exceeding 60, indicating severe contention.\n\n2. **Out of Memory (OOM)**: The system ran out of memory (0 GB free/available), triggering the OOM killer to terminate the `llama-server` process (PID 410022).\n\n### Solutions:\n\n1. **Optimize rsync**:\n   - Use `--bw"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4200
+    }
+  }
+}

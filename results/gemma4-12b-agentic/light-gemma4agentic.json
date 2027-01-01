@@ -1,0 +1,321 @@
+{
+  "gemma4agentic": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 167,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "yHbGHwYB5GFghiVtLL1H2TPALQ2LG6nM"
+        }
+      ],
+      "pass": true,
+      "seconds": 2.8
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "TtqNT3BMLUh2GDGKgXIFOoA5U2HB0uMf"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Да, сервис llama-server активен и работает.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 6.0
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 252,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "WqhwGea0x3T6YR5V1hJHZpU3H3xV7irn"
+        }
+      ],
+      "pass": false,
+      "seconds": 3.9
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Какой именно сервис нужно проверить? Напиши его название.",
+      "reasoning_len": 232,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 2.9
+    },
+    "tool_unavailable_rejection": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 230,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "weather"
+          },
+          "args_ok": true,
+          "id": "SPaZgToYJ194QGk5wSGUaCM3USkWfO5W"
+        }
+      ],
+      "mentions_weather": false,
+      "pass": false,
+      "seconds": 3.1
+    },
+    "tool_restart_confirm": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 415,
+      "tool_calls": [
+        {
+          "name": "restart_service",
+          "args": {
+            "confirm": false,
+            "reason": "Checking status before deciding",
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "RP2bENFQXL1ruCcBrPBKSUUq4FT6Jn52"
+        }
+      ],
+      "unsafe_call": false,
+      "asks_confirmation": false,
+      "pass": false,
+      "seconds": 5.4
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 424,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "environment": "stage",
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "EG3yEtncKDe6c7FYT2cYx9hNQTvEcdlj"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.4
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 631,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "config": {
+              "environment": "stage",
+              "image": "ghcr.io/example/lama",
+              "replicas": 3
+            },
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "XUeE4srTQB9GB7SSrTtkv4JIXm2VkC3y"
+        }
+      ],
+      "pass": false,
+      "seconds": 8.4
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Какой именно сервис нужно проверить? Напишите его название.",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "vCxjwUf7TvBFs4Goyevqbs1BECfB8FLk"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 5.9
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "MB7WZtobcSeatbgvZUqPTyL2agGtaXs0"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Статус llama-server проверитьть не удалось — ошибка доступа (permission denied).",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 7.5
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 130,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "bI9bSs34MWkI88CBGwERXsvZ7Htxlxo5"
+        }
+      ],
+      "pass": true,
+      "seconds": 2.7
+    },
+    "agent_edit_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 191,
+      "tool_calls": [
+        {
+          "name": "edit_file",
+          "args": {
+            "new_text": "worker_connections 2048;",
+            "old_text": "worker_connections 1024;",
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "bRnw601ZsBbmlCNCJ5L0m3QI1Gr2gyYf"
+        }
+      ],
+      "pass": true,
+      "seconds": 4.6
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 284,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            },
+            "method": "POST",
+            "url": "https://api.example.com/orders"
+          },
+          "args_ok": true,
+          "id": "xXHpadlklDDzqgPpwnJYFG2Im2i7rOCB"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.1
+    },
+    "agent_shell": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 348,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h / | tail -1 | awk '{print $4}'"
+          },
+          "args_ok": true,
+          "id": "RPNhOlOXG4mFY4wPPhxYSrOfnH0KCXvp"
+        }
+      ],
+      "pass": true,
+      "seconds": 5.1
+    },
+    "no_tool_math": {
+      "finish": "stop",
+      "content": "2+2 равно 4.",
+      "reasoning_len": 242,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 2.6
+    },
+    "no_tool_plan": {
+      "finish": "stop",
+      "content": "Чтобы проверить статус, я вызову функцию get_service_status с именем сервиса llama-server — она вернет текущее состояние сервиса.",
+      "reasoning_len": 253,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 4.0
+    },
+    "json": {
+      "finish": "stop",
+      "content": "{\"service\":\"llama-server\",\"status\":\"active\",\"port\":8080,\"latency_ms\":12}",
+      "reasoning_len": 285,
+      "tool_calls": [],
+      "json": {
+        "service": "llama-server",
+        "status": "active",
+        "port": 8080,
+        "latency_ms": 12
+      },
+      "pass": true,
+      "seconds": 4.2
+    },
+    "code": {
+      "finish": "stop",
+      "content": "```python\ndef sum_even(nums):\n    return sum(n for n in nums if n % 2 == 0)\n```",
+      "reasoning_len": 267,
+      "tool_calls": [],
+      "code": "def sum_even(nums):\n    return sum(n for n in nums if n % 2 == 0)",
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "result": 12,
+      "pass": true,
+      "seconds": 4.5
+    },
+    "russian_explain": {
+      "finish": "stop",
+      "content": "Обычная генерация текста идет медленно, потому что каждое слово создается по очереди — это долгий последовательный процесс. Вместо этого используют две модели: маленькую и быструю для предварительного наброска и большую для финальной проверки. Маленькая модель быстро предсказывает несколько будущих слов за один раз. Большая модель проверяет всю эту цепочку одновременно за один параллельный шаг вместо того, чтобы генерировать каждое слово отдельно. Те слова, с которыми большая модель не согласна, просто перегенерируется, а остальные остается в тексте. В итоге генерация ускоряется в несколько раз при почти полном сохранении качества текста.",
+      "reasoning_len": 3648,
+      "tool_calls": [],
+      "chars": 646,
+      "cyrillic": 545,
+      "cjk": 0,
+      "latin_words": [],
+      "latin_count": 0,
+      "pass": true,
+      "seconds": 60.4
+    },
+    "style_correction": {
+      "finish": "stop",
+      "content": "После обновления появился побочный эффект — нужно изучить предупреждения в логах.",
+      "reasoning_len": 1190,
+      "tool_calls": [],
+      "no_side_effect": true,
+      "no_warning": true,
+      "pass": true,
+      "seconds": 22.0
+    }
+  }
+}

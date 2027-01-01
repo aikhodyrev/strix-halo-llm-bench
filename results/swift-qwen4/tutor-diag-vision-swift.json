@@ -1,0 +1,206 @@
+{
+  "tag": "swift",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 313,
+          "sec": 6.2,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 179,
+          "sec": 3.5,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 242,
+          "sec": 4.6,
+          "explained": true,
+          "cyr": 0.87,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 210,
+          "sec": 4.1,
+          "explained": true,
+          "cyr": 0.89,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 258,
+          "sec": 5.0,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 375,
+          "sec": 7.1,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1577
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 26.7,
+          "text_tail": "орки, docker-слои;\n- временные файлы llama.cpp (`--defrag`, GGUF-даунлоады).\n\n### Связующее звено: нет swap / zram\nПри 0 байт на диске и без swap ядро не может сбросить страницы → единственный выход — OOM-kill. Если бы был zram на 8–16 ГБ, процесс, вероятно, survived в свопе (медленно, но жив).\n\n### Требует проверки (P2)\n- **AppArmor DENIED** — если профиль llama-server блокирует доступ к каталогу моделей или сокету, сервис мог падать в цикле до OOM. Нужна полная строка с `profile=` и `name=`.\n-"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 26.6,
+          "text_tail": "ystemctl list-units --type=mount --all | grep models\n```\n\nFix:\n- Kill stale PIDs properly: `kill 310553 311002`, wait, `kill -9` if needed. But first identify which one is legit — check cmdline, start time, parent. If both are stale duplicates, kill both and let systemd start one.\n- Restore model: check mount, remount, or fix path in unit/env, or re-download/symlink.\n- Add `RequiresMountsFor=/models` and `After=local-fs.target` / `models.mount`.\n- Add ExecStartPre test -f.\n- RestartSec=10, Start"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 26.7,
+          "text_tail": " consumed RAM.\n4. llama-server already held tens of GB (model weights + KV cache).\n5. Memory hit 0 available → kernel OOM killer picked the biggest RSS = llama-server → killed.\n6. rsync finished, exit 0 → systemd \"Deactivated successfully\".\n\n**Root causes:**\n- No memory reservation/limit for the backup job (no MemoryMax / cgroup limit, no nice/ionice).\n- llama-server not protected (no MemoryMin / OOMScoreAdjust).\n- Backup scheduled without regard to the LLM service's memory footprint.\n- rsync --"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "idden field. But the question asks \"Назови номер заказа\" — perhaps the",
+          "tokens": 120,
+          "sec": 4.6
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84900",
+          "tokens": 66,
+          "sec": 3.3
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 55,
+          "sec": 3.1
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 60,
+          "sec": 3.2
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 57,
+          "sec": 3.2
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 52,
+          "sec": 3.1
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 69,
+          "sec": 3.5
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6890",
+          "tokens": 56,
+          "sec": 3.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 62,
+          "sec": 3.3
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 597
+    }
+  }
+}

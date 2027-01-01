@@ -1,0 +1,206 @@
+{
+  "tag": "sage",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": false,
+          "got": "48",
+          "want": "155403",
+          "tokens": 1600,
+          "sec": 20.7,
+          "explained": false,
+          "cyr": 0.06,
+          "trunc": true
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 1600,
+          "sec": 20.6,
+          "explained": false,
+          "cyr": 0.3,
+          "trunc": true
+        },
+        {
+          "i": 3,
+          "ok": false,
+          "got": "1",
+          "want": "1080",
+          "tokens": 1600,
+          "sec": 20.6,
+          "explained": false,
+          "cyr": 0.35,
+          "trunc": true
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 1432,
+          "sec": 18.4,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 1600,
+          "sec": 20.6,
+          "explained": false,
+          "cyr": 0.1,
+          "trunc": true
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 1600,
+          "sec": 20.6,
+          "explained": false,
+          "cyr": 0.28,
+          "trunc": true
+        }
+      ],
+      "acc": 4,
+      "n": 6,
+      "explained": 1,
+      "tokens": 9432
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 18.3,
+          "text_tail": "is full, so this is a problem!).\n          - Reducing model size or using quantization.\n          - Limiting memory for the service (`systemctl set-property llama-server.service MemoryMax=...`).\n     3. **Check Swap:** Since the disk is full, swap might be unusable. Need to free space first to enable/expand swap.\n     4. **Check AppArmor:** Review the AppArmor profile for `llama-server` and allow necessary operations if needed.\n     5. **Monitor:** Set up monitoring for disk space and memory.\n\n5"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 18.2,
+          "text_tail": "al Output Generation:** (This matches the provided good response).\n    *   Summary: Two main blockers + one service state + one network warning.\n    *   Step-by-step fix.\n\n**(Self-Correction during final output generation):** I need to make sure I don't just say \"kill it\". I should say \"check what it is first\". Also, regarding the model, I should suggest checking the path existence.\n\n9.  **Finalizing the text:** (Proceed to generate the Russian response based on these points).\n    *   Start with"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 18.1,
+          "text_tail": "t in memory.\n        *   Wait, is it possible `llama-server` was the one that leaked? No, `top` shows `llama-server 0.7%`. It was killed *because* it was the OOM victim, not the cause.\n        *   The `systemd: backup.service: Deactivated successfully` line is interesting. It suggests the backup job *completed* (or was killed and the unit stopped). But `rsync: sent 914 GB` suggests it was still running. Actually, if the OOM killed the process, systemd might report the unit as deactivated. Or the"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "ible fields are:\n        *   Товар (Product): Ноутбук (Laptop)\n       ",
+          "tokens": 120,
+          "sec": 3.3
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": " \"Ноутбук\" (Laptop)\n    *   Row 2: \"Цена, руб\" (Price, rub) -> \"84 900",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": false,
+          "got": "roduct) -> Ноутбук (Laptop)\n        *   Цена, руб (Price, rub) -> 84 9",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": " number is \"CD-9034\".\n4.  **Formulate the answer:** The user asked for",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": false,
+          "got": "Order CD-9034).\n    *   I see a table with rows.\n    *   Row 1: \"Товар",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": false,
+          "got": " on the right.\n    *   Labels:\n        *   \"Товар\" (Product) -> Value:",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": " шт\" (Quantity, pcs), \"Дата отгрузки\" (Shipment date), \"Город\" (City).",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "the left.\n    *   Corresponding to it on the right is the value \"6 890",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": false,
+          "got": "ct) -> \"Клавиатура\" (Keyboard)\n    *   \"Цена, руб\" (Price, rub) -> \"6 ",
+          "tokens": 120,
+          "sec": 3.2
+        }
+      ],
+      "acc": 3,
+      "n": 9,
+      "tokens": 1080
+    }
+  }
+}

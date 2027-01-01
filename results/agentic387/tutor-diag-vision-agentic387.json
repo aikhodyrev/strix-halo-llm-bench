@@ -1,0 +1,206 @@
+{
+  "tag": "agentic387",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 424,
+          "sec": 7.1,
+          "explained": true,
+          "cyr": 0.85,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 170,
+          "sec": 2.9,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 225,
+          "sec": 3.7,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 214,
+          "sec": 3.6,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 381,
+          "sec": 6.2,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 371,
+          "sec": 6.1,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1785
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 23.0,
+          "text_tail": "iting a large log or a state/checkpoint file, filling the disk, and then... Actually the sequence in dmesg is OOM at 10:00:03 then ENOSPC at 10:00:05. But dmesg ordering isn't necessarily causal.\n\nLet me structure the answer:\n\n1. TL;DR: two independent real problems + noise.\n   - Real failure: llama-server OOM-killed (37GB RSS).\n   - Real critical: root FS 100% full (24G, 0 free) — this is a separate, more dangerous problem, and possibly the trigger (swap can't work, logs, mmap).\n   - Noise: USB"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 22.9,
+          "text_tail": "TimeoutStopSec`.** llama-server при остановке грузит выгрузку VRAM/диск, может висеть десятки секунд; systemd добивает по таймауту, но старый процесс остаётся с сокетом в `TIME_WAIT`/открытым.\n- **Наследование сокета**: старый процесс породил дочерний (wrapper-скрипт, `--spawn`), и сокет открыт у обоих.\n\nДиагностика:\n\n```bash\nss -tulpnH 'sport = :8130'\nps -o pid,ppid,etime,stat,cmd -p 310553,311002\nsudo ls -l /proc/310553/exe /proc/311002/exe   # тот ли это бинарник\nsudo tr '\\0' ' ' < /proc/3105"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 22.9,
+          "text_tail": "n't get OOM-killed again.\n4. Add memory protection: systemd-MemoryMax/MemoryHigh on backup.service, or run backup with `systemd-run --scope -p MemoryMax=8G -p CPUQuota=200% -p IOSchedPriority=6 -p Nice=19`.\n5. Use ionice -c3, nice -n19, --bwlimit for rsync.\n6. Exclude the model directory / llama-server's memory-backed files from the backup, or use snapshots (LVM/btrfs/ZFS snapshot) instead of live rsync of a running service.\n7. Add swap or zram as a safety valve; set vm.panic_on_oom=0, oom_score"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "le. The instruction says answer briefly. Since there's no order number",
+          "tokens": 120,
+          "sec": 4.3
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84900",
+          "tokens": 65,
+          "sec": 3.2
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 53,
+          "sec": 3.0
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 76,
+          "sec": 3.4
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 56,
+          "sec": 3.1
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 40,
+          "sec": 2.8
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "LF-2271",
+          "tokens": 103,
+          "sec": 3.8
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6890",
+          "tokens": 53,
+          "sec": 3.0
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 60,
+          "sec": 3.1
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 626
+    }
+  }
+}

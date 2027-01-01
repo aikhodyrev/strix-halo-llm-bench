@@ -1,0 +1,146 @@
+{
+ "tag": "mimo9b",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 6,
+ "cjk_chars": 0,
+ "latin_words": 34,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 320,
+   "sec": 8.6
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 471,
+   "sec": 12.6
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 18.6
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 18.6
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "OSM",
+    "Garmin",
+    "GPS",
+    "Beacon"
+   ],
+   "tokens": 700,
+   "sec": 18.7
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 19,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "direct",
+    "current",
+    "AC",
+    "alternating",
+    "current"
+   ],
+   "tokens": 693,
+   "sec": 18.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "NK"
+   ],
+   "tokens": 496,
+   "sec": 13.2
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 5,
+   "content_empty": false,
+   "latin_sample": [
+    "II",
+    "frac",
+    "frac",
+    "frac",
+    "frac"
+   ],
+   "tokens": 700,
+   "sec": 18.6
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "propto",
+    "frac",
+    "lambda"
+   ],
+   "tokens": 700,
+   "sec": 18.6
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "BMX",
+    "caliper"
+   ],
+   "tokens": 700,
+   "sec": 18.7
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 237,
+   "sec": 6.4
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 18.7
+  }
+ ]
+}

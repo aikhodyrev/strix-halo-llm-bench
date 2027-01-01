@@ -81,6 +81,33 @@ Notes:
   67/98 tok/s (thinking +9%, no-think −22%), light 19/20, diag 2/3 — not a clear improvement;
   production stays on MTP (`reports/qwen4-dflash2.md`).
 
+### Agentic models sweep (1 Jan 2027)
+
+Targeted search for agentic models <=128 GB (`reports/agentic-models-20270101.md`)
+and a run of 8 candidates on the same harness (llama.cpp 1.2.0-dev `d483d45c1`,
+Vulkan, no LoRA, no drafting; production Qwen4 row for reference):
+
+| Model | light 20 | hard 20 | tutor 6 | diag 3 | vision 9 | leak 12 | tok/s off/on |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Swift-Qwen4-35B-A3B | **20/20** | **20/20** | 6/6 | 3/3 | 8/9 | 6/12 (11 L, 2 CJK) | 51/54 |
+| Qwen4-35B-A3B-Agentic387 | **20/20** | **20/20** | 6/6 | 2/3 | 7/9 | 7/12 (20 L, 2 CJK) | 44/60 |
+| Qwen4-Fable-5-Coding-Distilled | — | — | — | — | — | — | does not load (GGUF without PLE tensor) |
+| Sage-A1.5 | 15/20 | 19/20 | 4/6 | 2/3 | 3/9 | 0/12 (0 L, 0 CJK) | 54/79 |
+| Gemma-4-12B agentic v2 | 16/20 | 8/20 | 6/6 | 3/3 | 7/9 | 2/12 (4 L, 0 CJK) | 25/26 |
+| MiMo-V2.6-Distill-Qwen-9B | 18/20 | 17/20 | 6/6 | 1/3 | 7/9 | 6/12 (34 L, 0 CJK) | 30/38 |
+| HybridAgent-14B-Agentic | 6/20 | 1/20 | 4/6 | 1/3 | N/A | 6/12 (85 L, 0 CJK) | 23/24 |
+| Muse-Glimmer-30B-Hermes-Agentic | 19/20 | 18/20 | 6/6 | 3/3 | 0/9 | 5/12 (15 L, 0 CJK) | 12/13 |
+
+Notes: Gufo 0.45 does not load the Swift Q4_K_M GGUF (`unsupported Q5_0` in the
+PLE tensor) or Agentic387 (`no text provider for the architecture`); the Fable-5
+GGUF has no `per_layer_token_embd.weight`; Sage spends 1.3–5k reasoning tokens
+per simple task and fails our 700–1600 token budgets (15/20 light, 3/9 vision);
+HybridAgent emits tool calls as JSON text, not `tool_calls`; Muse-Hermes is
+text-only (vision 0/9 with base mmproj). **Swift-Qwen4-35B-A3B** and
+**Agentic387** are the two that match the production Qwen4 baseline on quality;
+their decode on llama.cpp is ~51–60 tok/s vs ~87–90 for production Gufo
+(engine difference; a Gufo-compatible Swift quant is the next check).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |

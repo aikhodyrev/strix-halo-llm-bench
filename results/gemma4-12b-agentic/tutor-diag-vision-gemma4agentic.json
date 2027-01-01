@@ -1,0 +1,206 @@
+{
+  "tag": "gemma4agentic",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 361,
+          "sec": 14.1,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 835,
+          "sec": 32.1,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 320,
+          "sec": 12.3,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 346,
+          "sec": 13.2,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 382,
+          "sec": 14.6,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 353,
+          "sec": 14.1,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 2597
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1043,
+          "sec": 41.3,
+          "text_tail": " пытался аллоцировать 40+ ГБ сразу.\n\n**Исправить AppArmor:**\n*   Посмотри подробности в `dmesg` или `journalctl -k` — там будет путь к файлу, который AppArmor запретил открыть.\n*   Если это легитимный файлом, добавь разрешение в профиль AppArmor для этого сервиса.\n\n**На будущее:**\n*   Настрой мониторинг использования памяти и места на диске с алертами при достижении 80-90%.\n*   Установи `needrestart` или аналогичный инструмент, который покажет, какие процессы потребляют аномально много ресурсов."
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 673,
+          "sec": 26.3,
+          "text_tail": "e port and model path, restart the service:\n```bash\nsystemctl restart llama-server\n```\n\n**4. SYN flood warning is likely unrelated**\n`Possible SYN flooding on port 443` is a kernel warning on port 443, not 8130. It's probably a separate network event and not the cause of the llama-server failure.\n\n**5. Backup service stopped normally**\n`backup.service: Deactivated successfully` is a normal stop message, not an error.\n\n**Summary: kill the stale PIDs, fix the model path, and restart the service.**"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 677,
+          "sec": 26.3,
+          "text_tail": " бэкап без `--delete` в памяти.** Замени `--delete` на `--delete-hard` (создает временные файлы вместо построения огромного списка в памяти) или на `--delete-afterhours`.\n3. **Добавь `--inplace` и `--no-compress`** — уменьшит нагрузку на CPU и память при передаче больших файлов.\n4. **Добей недокачанный бэкап.** Он остановился на 914 ГБ из 1400 — после фикса запусти заново, rsync докачает остаток.\n\n**Коротко:** `--delete` на больших деревьях — убийца памяти. Используй `--delete-hard` вместо него."
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 2393
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "> \"3\"\n- The fourth row is \"Дата отгрузки\" (Ship date) -> \"12.03.2026\"\n",
+          "tokens": 120,
+          "sec": 5.7
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 114,
+          "sec": 5.2
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 97,
+          "sec": 4.5
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 86,
+          "sec": 4.1
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": " \"Дата отгрузки\" (Ship date).\n- The fifth row says \"Пермь\" next to \"Го",
+          "tokens": 120,
+          "sec": 5.4
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 116,
+          "sec": 5.2
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "2271",
+          "tokens": 90,
+          "sec": 4.2
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "Keyboard), 6 890, 12, 28.09.2026, Тула.\n\nThe price field is \"Цена, руб",
+          "tokens": 120,
+          "sec": 5.4
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "ull date. The \"12\" might be the day of the month, and the full date is",
+          "tokens": 120,
+          "sec": 5.4
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 983
+    }
+  }
+}
