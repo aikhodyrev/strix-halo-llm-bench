@@ -129,6 +129,12 @@ profile, auto-graders): Qwen4+v5b 10/10 in 239.7 s vs Swift+v5b 10/10 in 495.4 s
 Swift is compatible with DSH headless, LoRA v5b and the 196608 context
 (`reports/dsh-eval-20270101.md`).
 
+**Update 4: expanded DSH A/B (20 tasks × 2 repeats, same Gufo 0.46.0 and
+prod flags)**: Qwen4+v5b **40/40** in 802.5 s vs Swift+v5b **39/40** in 815.9 s
+(both 20/20 in rep 1; Swift missed t01 in rep 2) — equal within noise, average
+time per repeat 401 vs 408 s, Swift ~11% fewer output tokens. No regressions
+found; `reports/dsh-eval-round2-20270101.md`.
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |

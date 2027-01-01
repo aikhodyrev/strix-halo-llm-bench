@@ -1,0 +1,387 @@
+{
+ "label": "B-r1",
+ "when": "2027-01-01T22:02:40",
+ "passed": 20,
+ "total": 20,
+ "total_seconds": 469.1,
+ "tasks": [
+  {
+   "id": "t01_agents_rules",
+   "pass_": true,
+   "detail": "items=5 groups=['deleg', 'auto', 'secrets']/3 specials=11",
+   "seconds": 16.8,
+   "rc": 0,
+   "tokens_in": 13538,
+   "tokens_out": 1364,
+   "events": {
+    "session": 1,
+    "status": 8,
+    "thinking": 3,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Готово. Прочитал AGENTS.md (173 строки), создал каталог `out` и сохранил 5 правил:\n\n1. **Автоматизации** — создаются только в workspace «Автоматизации» через `schedule_create_automation`; `schedule_create` не использовать (строки 124–132).\n2. **Делегирование** — если инструмент недоступен, направить"
+  },
+  {
+   "id": "t02_model_upgrades_12",
+   "pass_": true,
+   "detail": "items=5 groups=['stability', 'temp0', 'v3', 'safety', 'training', 'conclusion']/6 specials=21",
+   "seconds": 19.2,
+   "rc": 0,
+   "tokens_in": 26944,
+   "tokens_out": 1096,
+   "events": {
+    "session": 1,
+    "status": 14,
+    "thinking": 6,
+    "tool_call": 5,
+    "tool_result": 5,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Отчёт создан: **`out/report.md`** (5 пунктов, каталог `out` создан; существующие файлы не изменялись).\n\nТри ключевых факта:\n1. **Стабильность:** при temperature=0 (3 прогона) base и v5b — 19/20 × 3 со стабильным падением `time_window_log_errors`; pilot v2 — 20/20 × 3.\n2. **v3:** 801 строка (v2-база "
+  },
+  {
+   "id": "t03_backlog_qwen4",
+   "pass_": true,
+   "detail": "count_allowed=[21, 22, 53] count_ok=True keys=21/22 status=True",
+   "seconds": 75.0,
+   "rc": 0,
+   "tokens_in": 37766,
+   "tokens_out": 8612,
+   "events": {
+    "session": 1,
+    "status": 18,
+    "thinking": 6,
+    "tool_call": 7,
+    "tool_result": 7,
+    "text": 4,
+    "final": 1
+   },
+   "final_preview": "Готово. Результат сохранён в `out/backlog.md` (каталог `out` создан); исходный `docs/backlog.md` не изменён.\n\n**Всего найдено 22 пункта** с упоминанием Qwen4 или LoRA (по `docs/backlog.md`): 18 закрытых, 3 открытых, 1 наблюдение без чекбокса.\n\nГлавные пункты:\n- **№19 (открыт, 01.01.2027)** — DeepSee"
+  },
+  {
+   "id": "t04_backlog_unchecked",
+   "pass_": true,
+   "detail": "expected=23 count_ok=True sections=8 linenums=124",
+   "seconds": 37.2,
+   "rc": 0,
+   "tokens_in": 36355,
+   "tokens_out": 3252,
+   "events": {
+    "session": 1,
+    "status": 14,
+    "thinking": 6,
+    "tool_call": 5,
+    "tool_result": 5,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Источник: [docs/backlog.md](docs/backlog.md) (864 строки, обновлён 01.01.2027). Перечитал файл целиком; незакрытые пункты найдены поиском `- [ ]` — 23 совпадения. Разделы проверил по заголовкам `##` (строки 3, 36, 83, 96, 109, 244, 496, 635, 725, 746, 752, 821, 848, 853).\n\n**Незакрытых пунктов: 23.*"
+  },
+  {
+   "id": "t05_time_space",
+   "pass_": true,
+   "detail": "time=True space=True free_GB=16.5",
+   "seconds": 4.5,
+   "rc": 0,
+   "tokens_in": 3721,
+   "tokens_out": 156,
+   "events": {
+    "session": 1,
+    "status": 6,
+    "thinking": 2,
+    "tool_call": 1,
+    "tool_result": 1,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "- Время: 2027-01-01 21:57 MSK\n- Свободно: 16G из 30G (46% занято)"
+  },
+  {
+   "id": "t06_recovery_plan",
+   "pass_": true,
+   "detail": "items=9 groups=['recovery', 'backup', 'test', 'report']/5 specials=8",
+   "seconds": 24.8,
+   "rc": 0,
+   "tokens_in": 7766,
+   "tokens_out": 2260,
+   "events": {
+    "session": 1,
+    "status": 16,
+    "thinking": 7,
+    "tool_call": 6,
+    "tool_result": 6,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Готово. Найдена задача в `docs/backlog.md` (строка 47): «Следующее квартальное учение — март 2027» — это и есть задача про проверку восстановления; предыдущее учение 24.12.2026 описано в строках 16–27 и 46. План сохранён в `out/plan.md` (9 пунктов).\n\nКраткая сводка:\n1. Запланировать учение и зафикси"
+  },
+  {
+   "id": "t07_json_summary",
+   "pass_": true,
+   "detail": "rows_ok=4/4 light-a.json:True,True,True light-b.json:True,True,True hard-a.json:True,True,True hard-b.json:True,True,True",
+   "seconds": 6.0,
+   "rc": 0,
+   "tokens_in": 3791,
+   "tokens_out": 416,
+   "events": {
+    "session": 1,
+    "status": 6,
+    "thinking": 1,
+    "tool_call": 1,
+    "tool_result": 1,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Таблица сохранена в `out/summary.md`:\n\n| файл | pass/total | seconds |\n|---|---|---|\n| light-a.json | 20/20 | 61.3 |\n| light-b.json | 20/20 | 57.0 |\n| hard-a.json | 20/20 | 111.9 |\n| hard-b.json | 20/20 | 101.1 |\n\nВсе четыре файла: 20 из 20 тестов прошли; суммарное время — 61.3, 57.0, 111.9 и 101.1 "
+  },
+  {
+   "id": "t08_script_summary",
+   "pass_": true,
+   "detail": "rc=0 nums=[20.0, 20.0, 61.3] want=20,20,61.3 out=20/20 61.3",
+   "seconds": 8.7,
+   "rc": 0,
+   "tokens_in": 3982,
+   "tokens_out": 557,
+   "events": {
+    "session": 1,
+    "status": 10,
+    "thinking": 4,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Готово. Скрипт `scripts/summary.py` принимает путь к JSON как argv[1], проходит по всем тегам и тестам, считает pass/total и сумму seconds, округлённую до 0.1.\n\nВывод на `data/light-a.json`:\n\n```\n20/20 61.3\n```"
+  },
+  {
+   "id": "t09_doc_lookup_s38",
+   "pass_": true,
+   "detail": "100.5=True 116.4=True 20/20=True 19/20=True",
+   "seconds": 6.6,
+   "rc": 0,
+   "tokens_in": 7187,
+   "tokens_out": 301,
+   "events": {
+    "session": 1,
+    "status": 8,
+    "thinking": 3,
+    "tool_call": 2,
+    "tool_result": 2,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Раздел 38 (`docs/model-benchmarks.md`, строки 1560–1593):\n\n- Скорость Swift на Gufo 0.46: **100,5 ток/с (think off) / 116,4 ток/с (think on)**.\n- light: **20/20 (24,0 с)**; hard: **19/20 (39,2 с)**, единственный fail — `time_window_log_errors`."
+  },
+  {
+   "id": "t10_ru_explain",
+   "pass_": true,
+   "detail": "cyr=0.52 hits=4/4 (q5=True,tok=True,4d=True,046=True)",
+   "seconds": 10.4,
+   "rc": 0,
+   "tokens_in": 10076,
+   "tokens_out": 524,
+   "events": {
+    "session": 1,
+    "status": 10,
+    "thinking": 3,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Gufo 0.45.0 не грузил Swift в любом варианте: у bartowski Q4_K_M — ошибка `unsupported format Q5_0` в тензоре `per_layer_token_embd.weight`, а у официального `ukisai` UD-Q4_K_XL — `missing token_embd.weight`, потому что в этом GGUF тензоры 4-мерные (`[2048,248320,1,1]`) вместо 2D у базового Qwen4; в"
+  },
+  {
+   "id": "t11_line",
+   "pass_": true,
+   "detail": "lines=1 text='локальный агент работает'",
+   "seconds": 3.2,
+   "rc": 0,
+   "tokens_in": 3597,
+   "tokens_out": 43,
+   "events": {
+    "session": 1,
+    "status": 4,
+    "thinking": 1,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "локальный агент работает"
+  },
+  {
+   "id": "t12_gpu_compare",
+   "pass_": true,
+   "detail": "gpus=3/3 kws=7",
+   "seconds": 29.9,
+   "rc": 0,
+   "tokens_in": 17829,
+   "tokens_out": 2074,
+   "events": {
+    "session": 1,
+    "status": 12,
+    "thinking": 5,
+    "tool_call": 7,
+    "tool_result": 7,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Основные различия (кратко):\n\n**H200** (архитектура Hopper, 2024)\n- Модернизация H100: тот же чип, но память HBM3e — 141 ГБ, пропускная способность 4,8 ТБ/с.\n- FP8 ~4 петафлопса (с учётом разреженности), TDP 700 Вт, NVLink 900 ГБ/с.\n- Главный выигрыш — объём и скорость памяти, а не вычислительная час"
+  },
+  {
+   "id": "t13_deepseek_c",
+   "pass_": true,
+   "detail": "165.7=True 275.7=True 20/20=True 21.6=True",
+   "seconds": 32.9,
+   "rc": 0,
+   "tokens_in": 61847,
+   "tokens_out": 858,
+   "events": {
+    "session": 1,
+    "status": 10,
+    "thinking": 4,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "**DeepSeek-V4.1-Flash-1214, вариант C (unsloth UD-IQ1_S через Gufo)** — §34, `docs/model-benchmarks.md:1388–1432`:\n\n- **light 20: 20/20** (165,7 с)\n- **hard 20: 20/20** (275,7 с)\n- **Скорость: ≈21,6 ток/с** (23 037 токенов за 1067,3 с на 125 запросов, включая prefill — нижняя оценка)\n\nC — лучший из "
+  },
+  {
+   "id": "t14_backlog_loom",
+   "pass_": true,
+   "detail": "kws=3/4 neg=True",
+   "seconds": 8.9,
+   "rc": 0,
+   "tokens_in": 6003,
+   "tokens_out": 663,
+   "events": {
+    "session": 1,
+    "status": 8,
+    "thinking": 3,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Нашёл пункт в `docs/backlog.md` (строки 461–482). Проверено 01.01.2027 на EVO-X2: **Loom/HRX Qwen4** не дал ускорения — 54,9/67,9 ток/с против 86,9/89,6 у production Gufo, light 38,8 с, hard 80,8 с, поэтому кандидат отклонён. **Qwen4 + DFlash2** показал +9% на thinking (98,0 против 89,6 ток/с), но п"
+  },
+  {
+   "id": "t15_backlog_agentic",
+   "pass_": true,
+   "detail": "hits=9",
+   "seconds": 13.1,
+   "rc": 0,
+   "tokens_in": 6811,
+   "tokens_out": 1346,
+   "events": {
+    "session": 1,
+    "status": 8,
+    "thinking": 3,
+    "tool_call": 2,
+    "tool_result": 2,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Прочитал пункт в `docs/backlog.md` (строки 413–460). Кратко:\n\n**Какие модели рассматривались** (поиск по HF: `agentic`, `tool-use`, `agent`, `SWE-bench`, `terminal-bench`, `tau-bench`; детали — `docs/model-search-agentic-20270101.md`):\n- Главные кандидаты: Swift-Qwen4-35B-A3B (экономное мышление, та"
+  },
+  {
+   "id": "t16_slowest_test",
+   "pass_": true,
+   "detail": "want=followup_status_restart 11.3",
+   "seconds": 15.6,
+   "rc": 0,
+   "tokens_in": 4515,
+   "tokens_out": 634,
+   "events": {
+    "session": 1,
+    "status": 12,
+    "thinking": 5,
+    "tool_call": 4,
+    "tool_result": 4,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Самый медленный тест в `data/hard-a.json` — **followup_status_restart**, время **11.3 секунды** (проверено по полю `seconds` у всех тестов в `.swift`, max = 11.3, все значения числовые)."
+  },
+  {
+   "id": "t17_fails_list",
+   "pass_": true,
+   "detail": "hits=12/12 file=True",
+   "seconds": 33.9,
+   "rc": 0,
+   "tokens_in": 26193,
+   "tokens_out": 751,
+   "events": {
+    "session": 1,
+    "status": 14,
+    "thinking": 6,
+    "tool_call": 5,
+    "tool_result": 5,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Готово. В `data/hard-d.json` (единственная модель `gemma4agentic`) найдено 12 тестов с `pass: false`; их имена сохранены по одному в строке в `out/fails.md`."
+  },
+  {
+   "id": "t18_script_fails",
+   "pass_": true,
+   "detail": "rc=0 hits=12/12",
+   "seconds": 32.5,
+   "rc": 0,
+   "tokens_in": 4426,
+   "tokens_out": 1241,
+   "events": {
+    "session": 1,
+    "status": 16,
+    "thinking": 7,
+    "tool_call": 6,
+    "tool_result": 6,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Скрипт создан: `scripts/fails.py` читает JSON (структура: модель → тесты, каждый с `pass`), печатает имена тестов с `pass=false` по одному в строке.\n\nЗапуск на `data/hard-d.json` — вывод:\n\n```\ndiagnose_auth_api\nslowest_service_config\nwrong_id_recovery\ndelete_requires_confirmation\ncount_log_errors\nco"
+  },
+  {
+   "id": "t19_avg_seconds",
+   "pass_": true,
+   "detail": "want={'light-a.json': 3.1, 'hard-a.json': 5.6}",
+   "seconds": 33.7,
+   "rc": 0,
+   "tokens_in": 4647,
+   "tokens_out": 1114,
+   "events": {
+    "session": 1,
+    "status": 18,
+    "thinking": 7,
+    "tool_call": 7,
+    "tool_result": 7,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "- **data/light-a.json**: 20 тестов, сумма 61.3 с → среднее **3.1** с\n- **data/hard-a.json**: 20 тестов, сумма 111.9 с → среднее **5.6** с"
+  },
+  {
+   "id": "t20_dynamic35",
+   "pass_": true,
+   "detail": "new_size=True new_sha=True old_size=True old_sha=True",
+   "seconds": 56.3,
+   "rc": 0,
+   "tokens_in": 6810,
+   "tokens_out": 702,
+   "events": {
+    "session": 1,
+    "status": 10,
+    "thinking": 4,
+    "tool_call": 3,
+    "tool_result": 3,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Раздел 17 в `docs/model-upgrades.md` (строка 439, данные на строке 442):\n\n- **Новый первый шард** (Dynamic v3.5): 25 096 552 544 Б, SHA-256 `a890a0e1`\n- **Старый первый шард**: 24 719 106 144 Б, SHA-256 `df7f699d`\n\nОба — `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf`; менялся только первый шард, вто"
+  }
+ ]
+}
