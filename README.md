@@ -142,6 +142,13 @@ diag 3/3, vision 8/9, **leak 4/12 (11 L, 0 CJK)** vs 6/12 (21 L, 0 CJK) for
 production+v5b. Candidate second LoRA; needs DSH A/B and code/English checks
 (`reports/lora-multilingual-fix-gufo046.md`).
 
+**Update 6: DSH A/B of dual LoRA (Qwen4 + v5b + Multilingual-Fix, Gufo 0.46.0)**
+— 20 tasks × 2 repeats: **40/40** (same as production), average time equal
+(758.8 s without one outlier vs 802.5 s; outlier t12-r2 = 832.8 s / 38.9k
+tokens from a web-research tangent, still PASS); leak **4/12 (11 L, 0 CJK)**
+vs 6/12 (21 L, 0 CJK) for v5b only; no regressions on code/scripts
+(`reports/dsh-eval-dual-lora-20270102.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |
