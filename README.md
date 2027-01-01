@@ -149,6 +149,14 @@ tokens from a web-research tangent, still PASS); leak **4/12 (11 L, 0 CJK)**
 vs 6/12 (21 L, 0 CJK) for v5b only; no regressions on code/scripts
 (`reports/dsh-eval-dual-lora-20270102.md`).
 
+**Update 7: Agnes 3.1 Flash (IQ4_XS) on EVO-X2** — llama.cpp `qwen4exp`,
+20B n-gram table in host RAM (`-ot per_layer_token_embd.weight=CPU`), 1M
+context model, Apache-2.0. Harness: light **20/20** (90.7 s), hard **19/20**
+(176.8 s; `followup_clarify_restart`), tutor 6/6, diag 2/3, vision 7/9,
+leak 5/12 (9 L, **3 CJK**); decode 29.1/39.5 tok/s. Strong code/agent
+candidate, but not Gufo-compatible and factuality is weak
+(`reports/agnes-3.1-flash-20270102.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |

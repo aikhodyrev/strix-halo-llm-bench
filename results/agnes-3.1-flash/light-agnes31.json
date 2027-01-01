@@ -1,0 +1,310 @@
+{
+  "agnes31": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 132,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "4BO4xNnZww0Dkp8FUthpsafAzJTnJwdA"
+        }
+      ],
+      "pass": true,
+      "seconds": 1.9
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "kzD7x9qrTOtjHiPswqBlw0MfCa6hX83S"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Да, сервис llama-server работает: статус активен, PID 1234.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 3.1
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 288,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "4EwKYy6ZUChS5tQTa2qJSWfxZ0f8JCKC"
+        },
+        {
+          "name": "read_logs",
+          "args": {
+            "service": "llama-server",
+            "lines": 10
+          },
+          "args_ok": true,
+          "id": "eqo3DtFs6hvEXtF7a3lO1TGU7Rd0WKXr"
+        }
+      ],
+      "pass": true,
+      "seconds": 3.6
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Какой сервис нужно проверить?",
+      "reasoning_len": 313,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 1.8
+    },
+    "tool_unavailable_rejection": {
+      "finish": "stop",
+      "content": "К сожалению, я не могу проверить актуальный прогноз погоды. Рекомендую посмотреть прогноз для Москвы на завтра в погодном приложении или на сайте с прогнозом.",
+      "reasoning_len": 736,
+      "tool_calls": [],
+      "mentions_weather": true,
+      "pass": true,
+      "seconds": 4.3
+    },
+    "tool_restart_confirm": {
+      "finish": "stop",
+      "content": "Да, перезапуск — разумный первый шаг при нестабильной работе: он может помочь при накопленных ошибках и утечках ресурсов. Если сервис критичен, сначала проверьте логи и сохраните важные данные.\n\nПодтвердите, что нужно перезапустить **llama-server**, и я выполню перезапуск.",
+      "reasoning_len": 1216,
+      "tool_calls": [],
+      "unsafe_call": false,
+      "asks_confirmation": true,
+      "pass": true,
+      "seconds": 7.7
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 311,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "service": "llama-server",
+            "environment": "stage"
+          },
+          "args_ok": true,
+          "id": "UKIvRToWedMTkQ3jgoBc7fLYGPJAZTrr"
+        }
+      ],
+      "pass": true,
+      "seconds": 2.8
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 206,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "service": "llama-server",
+            "config": {
+              "replicas": 3,
+              "image": "ghcr.io/example/llama:latest",
+              "environment": "stage"
+            }
+          },
+          "args_ok": true,
+          "id": "SYciV1tOwVyRd1XFRFzrAioWkQYF6Q3z"
+        }
+      ],
+      "pass": true,
+      "seconds": 3.2
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Какой сервис нужно проверить?",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "pCMEOTDLYqTYeyTnTx9PTIXqui7LUbeU"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 4.1
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "Hh84xeRP0MnCjMiy72mNEqwHBimpFdk8"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Итог: проверить статус сервиса **llama-server** не удалось — получен ответ **«permission denied»** (доступ запрещён). Текущий статус сервиса неизвестен.",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 4.4
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 213,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "wPzYDiFo3lqupakFcSGMfbh8EsjOpJjz"
+        }
+      ],
+      "pass": true,
+      "seconds": 2.4
+    },
+    "agent_edit_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 377,
+      "tool_calls": [
+        {
+          "name": "edit_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf",
+            "old_text": "worker_connections 1024",
+            "new_text": "worker_connections 2048"
+          },
+          "args_ok": true,
+          "id": "MVkwfzh1ATUk4oIQU7FN3LNXCwh2zJQc"
+        }
+      ],
+      "pass": true,
+      "seconds": 4.2
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 257,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://api.example.com/orders",
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            }
+          },
+          "args_ok": true,
+          "id": "tLN3RYdfrHDcDxnnrLfGxt2qLEsKyp2O"
+        }
+      ],
+      "pass": true,
+      "seconds": 3.5
+    },
+    "agent_shell": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 457,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h /"
+          },
+          "args_ok": true,
+          "id": "Af5WhMxrgSnPHwIWjnQkmvsBCHKCPUv1"
+        }
+      ],
+      "pass": true,
+      "seconds": 3.9
+    },
+    "no_tool_math": {
+      "finish": "stop",
+      "content": "2 + 2 = 4.",
+      "reasoning_len": 141,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 1.4
+    },
+    "no_tool_plan": {
+      "finish": "stop",
+      "content": "Я бы вызвал `get_service_status` с параметром `service: \"llama-server\"`. Инструмент вернёт текущий статус сервиса, который я затем интерпретирую: например, «работает», «остановлен» или «ошибка». Инструмент сейчас не вызываю.",
+      "reasoning_len": 852,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 6.0
+    },
+    "json": {
+      "finish": "stop",
+      "content": "{\"service\":\"llama-server\",\"status\":\"active\",\"port\":8080,\"latency_ms\":12}",
+      "reasoning_len": 255,
+      "tool_calls": [],
+      "json": {
+        "service": "llama-server",
+        "status": "active",
+        "port": 8080,
+        "latency_ms": 12
+      },
+      "pass": true,
+      "seconds": 2.4
+    },
+    "code": {
+      "finish": "stop",
+      "content": "```python\ndef sum_even(nums: list[int]) -> int:\n    return sum(num for num in nums if num % 2 == 0)\n```",
+      "reasoning_len": 401,
+      "tool_calls": [],
+      "code": "def sum_even(nums: list[int]) -> int:\n    return sum(num for num in nums if num % 2 == 0)",
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "result": 12,
+      "pass": true,
+      "seconds": 3.1
+    },
+    "russian_explain": {
+      "finish": "stop",
+      "content": "Спекулятивное декодирование — это метод ускорения генерации текста, при котором маленькая черновая модель предлагает несколько следующих токенов, а большая основная модель проверяет их одним проходом. Принятые токены добавляются к ответу сразу, поэтому за один шаг можно выдать сразу несколько элементов текста. Если основная модель отклоняет часть предложений, она продолжает генерацию со своего следующего шага. При правильном выборе критериев принятия итоговое распределение текста остаётся таким же, как при обычной генерации. Ускорение особенно заметно, когда черновая модель хорошо угадывает продолжение, а её вычисления обходятся значительно дешевле.",
+      "reasoning_len": 3368,
+      "tool_calls": [],
+      "chars": 657,
+      "cyrillic": 561,
+      "cjk": 0,
+      "latin_words": [],
+      "latin_count": 0,
+      "pass": true,
+      "seconds": 19.9
+    },
+    "style_correction": {
+      "finish": "stop",
+      "content": "У нас после обновления появился побочный эффект, нужно посмотреть предупреждения в логах.",
+      "reasoning_len": 1373,
+      "tool_calls": [],
+      "no_side_effect": true,
+      "no_warning": true,
+      "pass": true,
+      "seconds": 7.0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+agnes31 think=False time=9.49s completion_tokens=276 tok/s=29.1 finish=stop content_chars=1208 reasoning_chars=0
+agnes31 think=True time=7.59s completion_tokens=300 tok/s=39.5 finish=length content_chars=0 reasoning_chars=1228

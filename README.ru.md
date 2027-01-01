@@ -152,6 +152,14 @@ headless, LoRA v5b и контекстом 196608 (`reports/dsh-eval-20270101.md
 6/12 (21 лат., 0 CJK) у v5b; регрессий на коде/скриптах нет
 (`reports/dsh-eval-dual-lora-20270102.md`).
 
+**Обновление 7: Agnes 3.1 Flash (IQ4_XS) на EVO-X2** — llama.cpp `qwen4exp`,
+20B n-грамм-таблица в хостовой RAM (`-ot per_layer_token_embd.weight=CPU`),
+1M контекст, Apache-2.0. Harness: light **20/20** (90,7 с), hard **19/20**
+(176,8 с; `followup_clarify_restart`), tutor 6/6, diag 2/3, vision 7/9,
+leak 5/12 (9 лат., **3 CJK**); decode 29,1/39,5 ток/с. Крепкий код/агент-
+кандидат, но не Gufo-совместим и слабая фактология
+(`reports/agnes-3.1-flash-20270102.md`).
+
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
 | Модель | Размер | Баллы | sensitive | task | tools | CPU/запрос |
