@@ -1,0 +1,141 @@
+{
+ "tag": "swift-v5b-gufo046",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 5,
+ "cjk_chars": 0,
+ "latin_words": 17,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 436,
+   "sec": 4.8
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 481,
+   "sec": 4.9
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 9.0
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.8
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.5
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "direct",
+    "current",
+    "AC",
+    "alternating",
+    "current"
+   ],
+   "tokens": 700,
+   "sec": 7.1
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "NK",
+    "auto"
+   ],
+   "tokens": 602,
+   "sec": 6.6
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.1
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 7.8
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "side",
+    "pull",
+    "center",
+    "pull"
+   ],
+   "tokens": 700,
+   "sec": 8.8
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "CO",
+    "CO"
+   ],
+   "tokens": 598,
+   "sec": 6.2
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "SSD",
+    "CAD",
+    "CPU"
+   ],
+   "tokens": 700,
+   "sec": 7.1
+  }
+ ]
+}

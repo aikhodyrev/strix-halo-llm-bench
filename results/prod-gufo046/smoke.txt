@@ -1,0 +1,2 @@
+prod-gufo046 think=False time=3.57s completion_tokens=229 tok/s=64.2 finish=stop content_chars=963 reasoning_chars=0
+prod-gufo046 think=True time=3.04s completion_tokens=300 tok/s=98.6 finish=length content_chars=0 reasoning_chars=1195

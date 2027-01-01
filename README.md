@@ -116,6 +116,12 @@ tutor 6/6, diag 3/3, vision 8/9, leak 5/12 (13 L, 3 CJK); **100.5/116.4 tok/s**
 (think off/on) vs 86.9/89.6 for production — faster at comparable quality
 (`reports/swift-qwen4-gufo046.md`).
 
+**Update 2: with v5b LoRA on the same Gufo 0.46.0** Swift+v5b beats production
+Qwen4+v5b: light **20/20** (19.3 s) vs 19/20 (23.7 s), hard **20/20** (36.3 s)
+vs 19/20 (40.6 s), tutor 6/6 both, diag 2/3 both, vision 8/9 both, leak 5/12
+both (Swift 17 L, prod 8 L, 0 CJK both). v5b is compatible with Swift and
+removes the CJK leak it had without LoRA (`reports/gufo046-swift-vs-prod.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |

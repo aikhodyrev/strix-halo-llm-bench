@@ -117,6 +117,13 @@ tutor 6/6, diag 3/3, vision 8/9, leak 5/12 (13 лат., 3 CJK); **100,5/116,4
 ток/с** (think off/on) против 86,9/89,6 у production — быстрее при сопоставимом
 качестве (`reports/swift-qwen4-gufo046.md`).
 
+**Обновление 2: с LoRA v5b на том же Gufo 0.46.0** Swift+v5b быстрее и не хуже
+production Qwen4+v5b: light **20/20** (19,3 с) против 19/20 (23,7 с), hard
+**20/20** (36,3 с) против 19/20 (40,6 с), tutor 6/6 у обеих, diag 2/3 у обеих,
+vision 8/9 у обеих, leak 5/12 у обеих (Swift 17 лат., prod 8 лат., 0 CJK).
+v5b со Swift совместима и убирает CJK-утечку без LoRA
+(`reports/gufo046-swift-vs-prod.md`).
+
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
 | Модель | Размер | Баллы | sensitive | task | tools | CPU/запрос |

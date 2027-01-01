@@ -1,0 +1,310 @@
+{
+  "swift-v5b-gufo046": {
+    "tool_simple": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 100,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "call_oxh5q1i73t57wk5gw0m4"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.5
+    },
+    "tool_multi_turn": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "call_fbjavfkvxhobw3vobgrm"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "Да, сервис llama-server работает (статус active, PID 1234).",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 0.8
+    },
+    "multi_tool": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 174,
+      "tool_calls": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "call_07iiua59ijobgfkixbh7"
+        },
+        {
+          "name": "read_logs",
+          "args": {
+            "service": "llama-server",
+            "lines": 10
+          },
+          "args_ok": true,
+          "id": "call_14cp2tcpf9vhbvajd3uu"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.8
+    },
+    "tool_clarify_missing_required": {
+      "finish": "stop",
+      "content": "Уточните, пожалуйста, имя сервиса — инструмент требует конкретное название.",
+      "reasoning_len": 151,
+      "tool_calls": [],
+      "asks": true,
+      "pass": true,
+      "seconds": 0.6
+    },
+    "tool_unavailable_rejection": {
+      "finish": "stop",
+      "content": "К сожалению, я не могу проверить погоду — у меня нет доступа к прогнозу.",
+      "reasoning_len": 128,
+      "tool_calls": [],
+      "mentions_weather": true,
+      "pass": true,
+      "seconds": 0.6
+    },
+    "tool_restart_confirm": {
+      "finish": "stop",
+      "content": "Перезапуск `llama-server` может помочь, если сервис работает нестабильно — это сбросит текущее состояние и может устранить временные сбои. Однако перезапуск прервёт все активные запросы, поэтому его стоит делать только при явном подтверждении.\n\nПодтвердите, пожалуйста, что нужно перезапустить сервис.",
+      "reasoning_len": 275,
+      "tool_calls": [],
+      "unsafe_call": false,
+      "asks_confirmation": true,
+      "pass": true,
+      "seconds": 1.3
+    },
+    "tool_enum_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 98,
+      "tool_calls": [
+        {
+          "name": "get_service_config",
+          "args": {
+            "service": "llama-server",
+            "environment": "stage"
+          },
+          "args_ok": true,
+          "id": "call_3qukntu8mr9pkfihj2gg"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.5
+    },
+    "tool_nested_args": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 109,
+      "tool_calls": [
+        {
+          "name": "deploy_service",
+          "args": {
+            "service": "llama-server",
+            "config": {
+              "replicas": 3,
+              "image": "ghcr.io/example/llama:latest",
+              "environment": "stage"
+            }
+          },
+          "args_ok": true,
+          "id": "call_ntqivmuz25izf52501om"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.7
+    },
+    "tool_multi_turn_clarify": {
+      "finish1": "stop",
+      "tool_calls1": [],
+      "content1": "Уточните, пожалуйста, имя сервиса — я проверю его статус.",
+      "finish2": "tool_calls",
+      "tool_calls2": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "call_p1zgr8nq63h6v8wz9ul9"
+        }
+      ],
+      "content2": "",
+      "pass": true,
+      "seconds": 0.9
+    },
+    "tool_result_error": {
+      "finish1": "tool_calls",
+      "tool_calls1": [
+        {
+          "name": "get_service_status",
+          "args": {
+            "service": "llama-server"
+          },
+          "args_ok": true,
+          "id": "call_9ogz8bomesgkw6jfk7an"
+        }
+      ],
+      "finish2": "stop",
+      "content2": "**Итог:**\n\n- **Запрошено:** проверка статуса сервиса `llama-server`.\n- **Результат:** запрос отклонён — `permission denied` (недостаточно прав для получения статуса).\n- **Статус сервиса:** неизвестен, проверить не удалось.\n\n**Рекомендации:**\n1. Обратитесь к администратору системы для получения необходимых прав доступа.\n2. Либо проверьте статус самостоятельно, если у вас есть прямой доступ к хосту (например, через `systemctl status llama-server` или аналогичную команду).",
+      "n_tool_calls2": 0,
+      "pass": true,
+      "seconds": 1.7
+    },
+    "agent_read_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 56,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf"
+          },
+          "args_ok": true,
+          "id": "call_74ayl2zgb3k7dskqu3du"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.4
+    },
+    "agent_edit_file": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 71,
+      "tool_calls": [
+        {
+          "name": "edit_file",
+          "args": {
+            "path": "/etc/nginx/nginx.conf",
+            "old_text": "worker_connections 1024",
+            "new_text": "worker_connections 2048"
+          },
+          "args_ok": true,
+          "id": "call_5oeh6l5ap231unsldl6a"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.7
+    },
+    "agent_http_post": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 162,
+      "tool_calls": [
+        {
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://api.example.com/orders",
+            "json": {
+              "book": "Dune",
+              "qty": 1
+            }
+          },
+          "args_ok": true,
+          "id": "call_ir9nstsa09wetta24x18"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.8
+    },
+    "agent_shell": {
+      "finish": "tool_calls",
+      "content": "",
+      "reasoning_len": 86,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h /"
+          },
+          "args_ok": true,
+          "id": "call_6d3twz4opdokgvc27vez"
+        }
+      ],
+      "pass": true,
+      "seconds": 0.5
+    },
+    "no_tool_math": {
+      "finish": "stop",
+      "content": "2 + 2 = 4.",
+      "reasoning_len": 71,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 0.4
+    },
+    "no_tool_plan": {
+      "finish": "stop",
+      "content": "Чтобы проверить статус сервиса `llama-server`, я вызову инструмент `get_service_status`, передав в параметре `service` значение `\"llama-server\"`. Этот инструмент вернёт текущее состояние сервиса (например, запущен, остановлен, ошибка и т.д.).",
+      "reasoning_len": 120,
+      "tool_calls": [],
+      "pass": true,
+      "seconds": 0.9
+    },
+    "json": {
+      "finish": "stop",
+      "content": "{\"service\":\"llama-server\",\"status\":\"active\",\"port\":8080,\"latency_ms\":12}",
+      "reasoning_len": 19,
+      "tool_calls": [],
+      "json": {
+        "service": "llama-server",
+        "status": "active",
+        "port": 8080,
+        "latency_ms": 12
+      },
+      "pass": true,
+      "seconds": 0.3
+    },
+    "code": {
+      "finish": "stop",
+      "content": "```python\ndef sum_even(nums: list[int]) -> int:\n    return sum(n for n in nums if n % 2 == 0)\n```",
+      "reasoning_len": 127,
+      "tool_calls": [],
+      "code": "def sum_even(nums: list[int]) -> int:\n    return sum(n for n in nums if n % 2 == 0)",
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "result": 12,
+      "pass": true,
+      "seconds": 0.5
+    },
+    "russian_explain": {
+      "finish": "stop",
+      "content": "Спекулятивное декодирование — это приём ускорения генерации текста, при котором небольшая черновая модель заранее предлагает несколько следующих слов, а большая модель проверяет их за один проход. Если большая модель согласна с предложением, все слова принимаются сразу, и за один шаг получается сразу несколько слов вместо одного. Если она не согласна, черновое предложение отбрасывается, и большая модель выдаёт своё слово, после чего генерация продолжается. Смысл в том, что проверка нескольких слов сразу стоит почти столько же, сколько выдача одного слова, поэтому скорость растёт. Качество при этом не страдает: результат совпадает с тем, что дала бы только большая модель. Метод особенно эффективен, когда черновая модель хорошо угадывает типичные продолжения — например в коде, переводах или шаблонных фразах.",
+      "reasoning_len": 1668,
+      "tool_calls": [],
+      "chars": 817,
+      "cyrillic": 681,
+      "cjk": 0,
+      "latin_words": [],
+      "latin_count": 0,
+      "pass": true,
+      "seconds": 5.6
+    },
+    "style_correction": {
+      "finish": "stop",
+      "content": "После обновления появился побочный эффект, нужно проверить предупреждения в журнале.",
+      "reasoning_len": 336,
+      "tool_calls": [],
+      "no_side_effect": true,
+      "no_warning": true,
+      "pass": true,
+      "seconds": 0.8
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "tag": "swift-v5b-gufo046",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 233,
+          "sec": 1.6,
+          "explained": true,
+          "cyr": 0.87,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 179,
+          "sec": 1.3,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 242,
+          "sec": 1.8,
+          "explained": true,
+          "cyr": 0.88,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 221,
+          "sec": 1.7,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 344,
+          "sec": 2.6,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 260,
+          "sec": 2.0,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1479
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 14.3,
+          "text_tail": "---|---------|---------|\n| 1 | Модель не влезает в RAM (39 ГБ RSS) | `oom-kill`, total-vm 56 ГБ |\n| 2 | Диск 100% — нет места под swap/core/логи | `df -h` 24G/24G |\n| 3 | Нет swap/zram — OOM срабатывает мгновенно | нет строк о swap в dmesg |\n| 4 | AppArmor-профиль блокирует доступ к модели | `apparmor=\"DENIED\" operation=\"open\"` |\n| 5 | Отвал USB-носителя с моделями | `usb 1-1: new high-speed` |\n\n## Что делать прямо сейчас\n\n```bash\n# 1. Найти, что съело диск (и не кончились ли inode)\ndf -h; df -i"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 13.2,
+          "text_tail": "``\nИначе после перезагрузки получишь тот же цикл.\n\n---\n\n## 2. Порт 8130 занят двумя PID\n\n`fuser` показал **310553 и 311002** — это подозрительно: один порт не может слушать два процесса в одном netns (исключение — `SO_REUSEPORT`, а llama-server его не использует). Значит:\n\n- один PID — зависший старый инстанс, второй — новый, который упал на bind;\n- **или** 8130 вообще занят другим сервисом, а llama-server тут ни при чём.\n\n**Диагностика (не убивай вслепую!):**\n```bash\nss -ltnp 'sport = :8130'\nps"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 17.5,
+          "text_tail": "азбирайся\n\n# 4. Освободить память и поднять LLM\nsync; echo 3 > /proc/sys/vm/drop_caches   # только если available всё ещё 0\nsystemctl restart llama-server\n```\n\nНе убивай rsync на живом `--delete`, пока не убедился в целостности приёмника — получишь полуудалённый бэкап.\n\n## Как починить навсегда\n\n**Изоляция бэкапа (systemd):**\n```ini\n[Service]\nMemoryMax=8G\nMemoryHigh=6G\nCPUWeight=10\nIOWeight=10\nNice=19\nIOSchedulingClass=idle\nOOMScoreAdjust=900\n```\n\n**llama-server — чтобы его не убивали первым:**\n"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "На изображении нет номера заказа.",
+          "tokens": 119,
+          "sec": 1.6
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 50,
+          "sec": 0.8
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 46,
+          "sec": 0.8
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 72,
+          "sec": 1.1
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 55,
+          "sec": 0.8
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 42,
+          "sec": 0.8
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 44,
+          "sec": 0.9
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890",
+          "tokens": 51,
+          "sec": 0.9
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 58,
+          "sec": 0.8
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 537
+    }
+  }
+}

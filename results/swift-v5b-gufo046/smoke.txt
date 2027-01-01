@@ -1,0 +1,2 @@
+swift-v5b-gufo046 think=False time=2.35s completion_tokens=177 tok/s=75.3 finish=stop content_chars=709 reasoning_chars=0
+swift-v5b-gufo046 think=True time=3.09s completion_tokens=300 tok/s=97.1 finish=length content_chars=0 reasoning_chars=1117
