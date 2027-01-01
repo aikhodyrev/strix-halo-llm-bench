@@ -1,0 +1,206 @@
+{
+  "tag": "loom",
+  "port": 8146,
+  "model": "loom-fun-Qwen4-35B-A3B-UD-Q4_K_XL-loom",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 438,
+          "sec": 3.5,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 204,
+          "sec": 1.7,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 332,
+          "sec": 3.0,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 255,
+          "sec": 2.5,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 365,
+          "sec": 3.4,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 393,
+          "sec": 3.2,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1987
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 17.0,
+          "text_tail": "ure with limits.\n- Fix apparmor profile: aa-genprof / audit2allow, or check the actual denial.\n- Monitor: alerting at 80% disk.\n\nAlso note: 24G root with 39GB RSS process — the model can't be on root disk if it's 39GB. So model is elsewhere (maybe a mounted volume that isn't shown). df -h / only shows root. Need df -h full.\n\nAlso: \"No space left on device\" at 10:00:05 after OOM — could be the OOM killer's core dump or the service trying to write. Or ext4 reserved blocks (5%) — actually with 24G/"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 16.1,
+          "text_tail": "`Restart=on-failure`, `RestartSec=5`, and `ExecStartPre` check.\n\nModel:\n- Check mount: if /models is a separate mount (NFS/disk) that failed to mount → empty dir. `findmnt /models`, `systemctl status remote-fs.target`, dmesg for I/O errors.\n- Check symlink broken, check case sensitivity, check actual filename (model-00001-of-00002.gguf sharded), check whether backup job deleted/moved it.\n- Add `ExecStartPre=/usr/bin/test -r /models/qwen4/model.gguf` so it fails fast with clear message instead of"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 16.6,
+          "text_tail": "nc tuning, ionice/nice, memory limits, swap, OOM score adj, monitoring)\n\nLet me be concrete with commands and configs.\n\nKey diagnostics:\n- `journalctl -u backup.service` — exit code, start/end time\n- `dmesg -T | grep -i -A20 \"out of memory\"` — see the full OOM dump: which process, RSS, and the memory state; check if it was a cgroup OOM or global\n- `systemctl status llama-server` — is it in a restart loop? Restart=always would restart it and possibly get OOM-killed again\n- `free -h; swapon --show"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "В карточке нет номера заказа.",
+          "tokens": 120,
+          "sec": 2.6
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84900",
+          "tokens": 66,
+          "sec": 1.3
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 46,
+          "sec": 1.1
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 76,
+          "sec": 1.2
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 70,
+          "sec": 1.3
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 45,
+          "sec": 1.1
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 48,
+          "sec": 1.1
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890",
+          "tokens": 55,
+          "sec": 1.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 57,
+          "sec": 1.2
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 583
+    }
+  }
+}

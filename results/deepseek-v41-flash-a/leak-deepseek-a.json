@@ -1,0 +1,140 @@
+{
+ "tag": "deepseek-a",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 3,
+ "cjk_chars": 2,
+ "latin_words": 209,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 552,
+   "sec": 23.8
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 539,
+   "sec": 23.6
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.1
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.4
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.2
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 11,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "direct",
+    "current",
+    "AC",
+    "alternating",
+    "current"
+   ],
+   "tokens": 700,
+   "sec": 30.3
+  },
+  {
+   "i": 7,
+   "cjk": 2,
+   "latin_words": 169,
+   "content_empty": false,
+   "latin_sample": [
+    "microbes",
+    "immune",
+    "cells",
+    "fever",
+    "local",
+    "swelling"
+   ],
+   "tokens": 679,
+   "sec": 29.5
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.6
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.3
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.5
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 29,
+   "content_empty": false,
+   "latin_sample": [
+    "algae",
+    "bacteria",
+    "chloroplasts",
+    "ATP",
+    "NADPH",
+    "Calvin"
+   ],
+   "tokens": 664,
+   "sec": 28.9
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 30.4
+  }
+ ]
+}

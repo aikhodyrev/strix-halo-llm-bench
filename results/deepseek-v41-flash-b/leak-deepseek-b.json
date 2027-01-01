@@ -1,0 +1,148 @@
+{
+ "tag": "deepseek-b",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 5,
+ "cjk_chars": 0,
+ "latin_words": 121,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "pumped",
+    "storage"
+   ],
+   "tokens": 441,
+   "sec": 21.0
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 466,
+   "sec": 22.3
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 11,
+   "content_empty": false,
+   "latin_sample": [
+    "dynastic",
+    "marriages",
+    "consolidation",
+    "of",
+    "Kievan",
+    "Rus"
+   ],
+   "tokens": 567,
+   "sec": 27.2
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.6
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.4
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 22,
+   "content_empty": false,
+   "latin_sample": [
+    "DC",
+    "DC",
+    "DC",
+    "HVDC",
+    "AC",
+    "AC"
+   ],
+   "tokens": 700,
+   "sec": 33.5
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 82,
+   "content_empty": false,
+   "latin_sample": [
+    "microbes",
+    "molecules",
+    "complement",
+    "antigens",
+    "antibodies",
+    "neutralization"
+   ],
+   "tokens": 448,
+   "sec": 21.4
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.6
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.6
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.7
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "CO",
+    "text",
+    "rightarrow",
+    "text"
+   ],
+   "tokens": 315,
+   "sec": 15.1
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 33.6
+  }
+ ]
+}

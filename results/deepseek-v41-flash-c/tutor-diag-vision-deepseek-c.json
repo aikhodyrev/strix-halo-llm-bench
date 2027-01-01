@@ -1,0 +1,206 @@
+{
+  "tag": "deepseek-c",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 309,
+          "sec": 13.9,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 129,
+          "sec": 6.0,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 149,
+          "sec": 6.9,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 222,
+          "sec": 10.2,
+          "explained": true,
+          "cyr": 0.89,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 241,
+          "sec": 10.9,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 243,
+          "sec": 10.8,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1293
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 60.8,
+          "text_tail": " увеличить RAM/swap или переселить на другой узел.\n\n### 4. AppArmor\n```bash\njournalctl -k | grep -i apparmor | tail -20\n# посмотреть, какой профиль и какой путь\ndmesg | grep -A2 DENIED\n```\nЕсли путь легитимный — добавить правило в профиль (`/etc/apparmor.d/...`) и `apparmor_parser -r`. Если путь на заполненной ФС — сначала освободить место.\n\n### 5. Проверить LVM-раздел VM 101\n```bash\nlvs -a -o +devices\nlvdisplay /dev/pve/vm-101-disk-0\n```\nЕсли это диск виртуалки — либо чистить внутри гостя, либо"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 59.0,
+          "text_tail": "слушает 443.\n\n**Что делать:**\n```bash\nss -ltnp | grep :443\n# посмотреть, растёт ли очередь\nss -tan state syn-recv | wc -l\n```\n- Если это reverse-proxy перед llama-server — проверьте его конфиг и таймауты.\n- Включите/настройте `SYN cookies` и rate-limit:\n```bash\nsysctl net.ipv4.tcp_syncookies=1\n# и/или ограничить через iptables/nftables hashlimit\n```\n- Проверьте, не health-check ли это (часто мониторинг шлёт SYN-шторм при недоступности бэкенда — снова возврат к пунктам 1–2).\n\n---\n\n## 5. `systemd["
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 60.4,
+          "text_tail": "ps aux --sort=-%mem`, `smem`, `cat /proc/meminfo`.\n\nAlso note: load average 62 with rsync 99% CPU — rsync single-threaded? Actually rsync is single process, so 99% of one core. Load 62 means many processes in D state (IO wait) — maybe many rsync child processes? Or other services. Check `ps -eo stat | grep D | wc -l`.\n\nActually load average includes uninterruptible sleep (D). High load with one CPU-bound process suggests IO wait from many processes. Could be NFS or disk saturation.\n\nLet me write"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "ty): Казань\n- Оплата по счёту, самовывоз со склада на Ленина 14\n\nThere",
+          "tokens": 120,
+          "sec": 7.0
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "should just say \"84 900\" or \"84 900 рублей\". Let's provide \"84 900 руб",
+          "tokens": 120,
+          "sec": 6.4
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 89,
+          "sec": 5.1
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 75,
+          "sec": 4.5
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "alues:\n  - \"Монитор\"\n  - \"27 450\"\n  - \"7\"\n  - \"05.11.2025\"\n  - \"Пермь\"",
+          "tokens": 120,
+          "sec": 6.4
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "0 (Цена, руб)\n- 7 (Количество, шт)\n- 05.11.2025 (Дата отгрузки)\n- Перм",
+          "tokens": 120,
+          "sec": 6.3
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "\" (looks like \"Заказ EP-2271\" or \"№ EP-2271\").\nThe order number is EP-",
+          "tokens": 120,
+          "sec": 6.5
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "ротко\").\nSo I should just say \"6 890\" or \"6 890 руб.\" Let's provide \"6",
+          "tokens": 120,
+          "sec": 6.3
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": false,
+          "got": "  Цена, руб (Price, rub) -> 6 890\n        *   Количество, шт (Quantity",
+          "tokens": 120,
+          "sec": 6.4
+        }
+      ],
+      "acc": 6,
+      "n": 9,
+      "tokens": 1004
+    }
+  }
+}

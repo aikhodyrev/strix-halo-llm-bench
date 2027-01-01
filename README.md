@@ -22,8 +22,9 @@ into one comparable ranking. See `history/README.md`.
 ## Hardware and software
 
 - 128 GB unified memory (121 GiB usable), Ryzen AI Max+ 395, Radeon 8060S.
-- `llama.cpp` 1.2.0-dev (December 2026, Vulkan), Gufo 0.45.0 (for the
-  Qwen4 production baseline), CPU PyTorch/ONNX for small router candidates.
+- `llama.cpp` 1.2.0-dev (December 2026, Vulkan), Gufo 0.45.0 (Qwen4 production
+  baseline and DeepSeek C), ROCmFPX fork (DeepSeek A), hrx-loom 0.3.0 (Loom/HRX),
+  CPU PyTorch/ONNX for small router candidates.
 - Models are **not** redistributed here. Links point to the public model
   repositories used at the time; licenses remain with their authors.
 - Tests are synthetic; no private chat, customer data, or credentials are
@@ -49,6 +50,11 @@ into one comparable ranking. See `history/README.md`.
 | Qwen4-35B-A3B (production baseline) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
 | Qwen4-35B-A3B Dynamic v3.5 | Unsloth UD-Q4_K_XL new shard, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 Latin, **4 CJK** |
 | Qwen3.8-Flash-Next 125B (base) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (eff. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 Latin, 0 CJK |
+| DeepSeek-V4.1-Flash-1214 A (Harsha ROCmFPX StrixHalo) | Q4 mix, ROCmFPX fork, low | ~23 (mean decode) | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 3/12, 209 Latin, 2 CJK |
+| DeepSeek-V4.1-Flash-1214 B (ISTA GSQ-RCO IQ1_S) | IQ1_S 1.5 bpw, llama.cpp --ple, effort 50 | ~20 (mean decode) | 19/20 | **20/20** | 6/6 | 2/3 | 7/9 | 5/12, 121 Latin, 0 CJK |
+| DeepSeek-V4.1-Flash-1214 C (unsloth UD-IQ1_S via Gufo) | UD-IQ1_S, Gufo 0.45, stream-experts, low | ~22 (gen/wall) | **20/20** | **20/20** | 6/6 | 3/3 | 6/9 | 2/12, 2 Latin, 0 CJK |
+| Qwen4-35B-A3B + Loom/HRX | UD-Q4_K_XL, hrx-loom 0.3.0, no LoRA | 55 / 68 (off/on) | **20/20** | 19/20 | 6/6 | 2/3 | 8/9 | 6/12, 19 Latin, 2 CJK |
+| Qwen4-35B-A3B + v5b + DFlash2 | UD-Q4_K_XL + LoRA, Gufo 0.45, DFlash2 | 67 / 98 (off/on) | 19/20 | 19/20 | 6/6 | 2/3 | 8/9 | 5/12, 8 Latin, 0 CJK |
 | Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | ~27 (smoke) | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 Latin, 0 CJK |
 | Agent-Venus-35BA3B | Q4_K_M, llama.cpp | ~41 (smoke) | 17/20 (eff. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 Latin, 7 CJK |
 | Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | ~44 (smoke) | 14/20 (no-think 8/20) | 16/20 (eff. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 Latin |
@@ -66,6 +72,14 @@ Notes:
 - `decode tok/s` is a short-prompt smoke or bench figure, not measured over
   the full suite; see [`SPEED.md`](SPEED.md) for public Strix Halo and Mac
   Studio 512 GB reference numbers and the measurement caveats.
+- DeepSeek-V4.1-Flash-1214 A/B/C (1 Jan 2027) need ~100 GiB and stopping Gufo+aux; all are 6–11×
+  slower than Qwen4 production (light 166–236 s vs 27.7 s; hard 276–459 s vs 42.5 s) and are not a
+  production replacement. Best is C (unsloth UD-IQ1_S via Gufo): light 20/20, hard 20/20, diag 3/3,
+  leak 2/12 (2 Latin, 0 CJK), ~22 tok/s; see `reports/deepseek-v41-flash-{a,b,c}.md`.
+- Qwen4 + Loom/HRX (hrx-loom 0.3.0) measured 55/68 tok/s (think off/on) vs 87/90 for production Gufo
+  on the same prompt — no speedup on this machine (`reports/qwen4-loom.md`). Qwen4 + v5b + DFlash2:
+  67/98 tok/s (thinking +9%, no-think −22%), light 19/20, diag 2/3 — not a clear improvement;
+  production stays on MTP (`reports/qwen4-dflash2.md`).
 
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
@@ -82,9 +96,16 @@ Notes:
 
 All router candidates were text-only. Migom 4B was the best text-only
 result but missed two `tools` calls; none was adopted as a production router.
-The 128 GB **DeepSeek-V4.1-Flash-1214** test was still pending at snapshot
-time; the earlier Magnitude IQ2_XXS run on 128 GB was 6–9 tok/s and is not
-included as a representative result.
+**DeepSeek-V4.1-Flash-1214** was tested on 128 GB on 1 Jan 2027 in three builds
+(A: Harsha ROCmFPX StrixHalo, B: ISTA GSQ-RCO IQ1_S, C: unsloth UD-IQ1_S via Gufo).
+Best is C: light 20/20, hard 20/20, diag 3/3, vision 6/9, leak 2/12 (2 Latin,
+0 CJK), ~22 tok/s — but it needs ~100 GiB and stopping Gufo+aux, and is
+6–6.5× slower than Qwen4 production. Compared with Qwen3.8-Flash-Next 125B in
+the heavy-model category, C is faster on hard (276 s vs 380 s) and cleaner on
+leak (2 vs 9 Latin), but worse on vision (6/9 vs 7/9) and effectively equal on
+light; both require stopping production. The earlier Magnitude IQ2_XXS run on
+128 GB was 6–9 tok/s and is not included as a representative result. Raw JSON:
+`results/deepseek-v41-flash-{a,b,c}/`, reports: `reports/deepseek-v41-flash-{a,b,c}.md`.
 
 ## Repository layout
 

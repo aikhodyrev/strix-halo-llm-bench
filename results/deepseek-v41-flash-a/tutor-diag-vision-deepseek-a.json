@@ -1,0 +1,206 @@
+{
+  "tag": "deepseek-a",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 550,
+          "sec": 25.4,
+          "explained": true,
+          "cyr": 0.91,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 193,
+          "sec": 8.9,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 179,
+          "sec": 8.2,
+          "explained": true,
+          "cyr": 0.81,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 424,
+          "sec": 18.5,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 375,
+          "sec": 16.4,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 386,
+          "sec": 16.8,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 2107
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 64.0,
+          "text_tail": "e`, `--batch-size`, `--parallel`, `--cont-batching`, `--cache-type-k/v`, `--n-gpu-layers`, `--tensor-parallel`? Need not exact. Need mention check model quantization and context. If using CPU, memory ~ model weights + KV cache + buffers. 37GB RSS huge. Need maybe model 70B? Need use smaller quantized model or GPU offload. Need add swap? Swap can prevent OOM but slow; better increase RAM. Need set `MemoryMax`? If systemd MemoryMax too low, OOM? Actually systemd MemoryMax triggers OOM kill? Result"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 62.2,
+          "text_tail": "proxy on 443 causing? Need mention if 443 is proxy to llama-server, then port conflict/model missing could cause upstream failures and SYN flood? Hmm possible. But log says SYN flooding on port 443. Could be due to clients retrying because llama-server down? If reverse proxy 443 accepts connections and upstream llama-server failing, clients may retry? SYN flooding is TCP SYN packets to 443, not upstream. Could be load/attack. Need investigate.\n\nBackup deactivated successfully: normal. No action."
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 62.0,
+          "text_tail": "blocked processes due to memory pressure? Or load average includes many processes waiting for CPU? If CPU saturated, runnable queue length 62? But top only two processes? Maybe many processes not shown? Could be backup service spawning many rsync? Or many threads? Need identify.\n\n3. rsync --delete /mnt/backup: dangerous deletion? If command is rsync --delete /mnt/backup without source/destination? Maybe backup.service uses rsync --delete /mnt/backup as destination? Need parse. \"rsync --delete /m"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "е видно явного номера. Возможно, номер заказа отсутствует или скрыт. Н",
+          "tokens": 120,
+          "sec": 10.5
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": " \"84 900 руб\". Пользователь просит назвать цену в рублях, ответь корот",
+          "tokens": 120,
+          "sec": 9.7
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 46,
+          "sec": 6.3
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 50,
+          "sec": 7.2
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450 руб.",
+          "tokens": 73,
+          "sec": 7.7
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 111,
+          "sec": 9.3
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": " EP-2271\" but top line cut. The visible characters: \"EP-2271\" clearly.",
+          "tokens": 120,
+          "sec": 10.3
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890 руб.",
+          "tokens": 107,
+          "sec": 9.2
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 102,
+          "sec": 9.0
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 849
+    }
+  }
+}

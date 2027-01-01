@@ -1,0 +1,144 @@
+{
+ "tag": "loom",
+ "port": 8146,
+ "model": "loom-fun-Qwen4-35B-A3B-UD-Q4_K_XL-loom",
+ "answers": 12,
+ "answers_with_leak": 6,
+ "cjk_chars": 2,
+ "latin_words": 19,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "Kaplan",
+    "abatible",
+    "pumped",
+    "storage"
+   ],
+   "tokens": 700,
+   "sec": 10.4
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 690,
+   "sec": 7.8
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.5
+  },
+  {
+   "i": 4,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "flation"
+   ],
+   "tokens": 700,
+   "sec": 7.4
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 6,
+   "content_empty": false,
+   "latin_sample": [
+    "manageable",
+    "OsmAnd",
+    "Organic",
+    "Maps",
+    "Gaia",
+    "GPS"
+   ],
+   "tokens": 700,
+   "sec": 8.7
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 10.3
+  },
+  {
+   "i": 7,
+   "cjk": 2,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "NK"
+   ],
+   "tokens": 700,
+   "sec": 10.3
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 8.2
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "propto",
+    "frac",
+    "lambda",
+    "approx"
+   ],
+   "tokens": 700,
+   "sec": 8.9
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 10.3
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "principally",
+    "CO",
+    "CO"
+   ],
+   "tokens": 496,
+   "sec": 7.0
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 9.8
+  }
+ ]
+}

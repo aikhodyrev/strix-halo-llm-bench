@@ -23,7 +23,8 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 - 128 ГБ объединённой памяти (121 GiB доступно), Ryzen AI Max+ 395,
   Radeon 8060S.
 - `llama.cpp` 1.2.0-dev (декабрь 2026, Vulkan), Gufo 0.45.0 (для базового
-  Qwen4), CPU PyTorch/ONNX для небольших router-кандидатов.
+  Qwen4 и DeepSeek C), ROCmFPX-форк llama.cpp (DeepSeek A), hrx-loom 0.3.0
+  (Loom/HRX), CPU PyTorch/ONNX для небольших router-кандидатов.
 - Веса моделей **не перепубликуются**. Ссылки ведут на публичные
   репозитории, использованные на момент теста; лицензии остаются у авторов.
 - Тесты синтетические; приватных переписок, клиентских данных и секретов
@@ -49,6 +50,11 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 | Qwen4-35B-A3B (база) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 лат., 0 CJK |
 | Qwen4-35B-A3B Dynamic v3.5 | новый шард UD-Q4_K_XL, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 лат., **4 CJK** |
 | Qwen3.8-Flash-Next 125B (база) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (эфф. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 лат., 0 CJK |
+| DeepSeek-V4.1-Flash-1214 A (Harsha ROCmFPX StrixHalo) | Q4-микс, ROCmFPX-форк, low | ~23 (средний decode) | 18/20 (эфф. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 3/12, 209 лат., 2 CJK |
+| DeepSeek-V4.1-Flash-1214 B (ISTA GSQ-RCO IQ1_S) | IQ1_S 1,5 bpw, llama.cpp --ple, effort 50 | ~20 (средний decode) | 19/20 | **20/20** | 6/6 | 2/3 | 7/9 | 5/12, 121 лат., 0 CJK |
+| DeepSeek-V4.1-Flash-1214 C (unsloth UD-IQ1_S, Gufo) | UD-IQ1_S, Gufo 0.45, stream-experts, low | ~22 (ген/стена) | **20/20** | **20/20** | 6/6 | 3/3 | 6/9 | 2/12, 2 лат., 0 CJK |
+| Qwen4-35B-A3B + Loom/HRX | UD-Q4_K_XL, hrx-loom 0.3.0, без LoRA | 55 / 68 (off/on) | **20/20** | 19/20 | 6/6 | 2/3 | 8/9 | 6/12, 19 лат., 2 CJK |
+| Qwen4-35B-A3B + v5b + DFlash2 | UD-Q4_K_XL + LoRA, Gufo 0.45, DFlash2 | 67 / 98 (off/on) | 19/20 | 19/20 | 6/6 | 2/3 | 8/9 | 5/12, 8 лат., 0 CJK |
 | Agent-Venus-125BA6B | Q3_K_M, medium, llama.cpp | ~27 (smoke) | 18/20 (эфф. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 2/12, 4 лат., 0 CJK |
 | Agent-Venus-35BA3B | Q4_K_M, llama.cpp | ~41 (smoke) | 17/20 (эфф. 18/20) | **20/20** | 6/6 | 3/3 | 8/9 | 9/12, 36 лат., 7 CJK |
 | Nemotron-Labs Cascade-3-30B-A3B | Q4_K_M, llama.cpp | ~44 (smoke) | 14/20 (no-think 8/20) | 16/20 (эфф. 17/20) | 6/6 | 2/3 | N/A | 2/12, 2 лат. |
@@ -66,6 +72,15 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 - `decode ток/с` — короткий smoke/bench, а не среднее по всему набору;
   публичные ориентиры для Strix Halo и Mac Studio 512 ГБ и оговорки — в
   [`SPEED.md`](SPEED.md).
+- DeepSeek-V4.1-Flash-1214 A/B/C (1.01.2027) идут на 128 ГБ только с остановленными
+  Gufo+aux (~100 GiB) и в 6–11× медленнее Qwen4 production (light 166–236 с против
+  27,7 с; hard 276–459 с против 42,5 с); не production-замена. Лучший — C (unsloth
+  UD-IQ1_S через Gufo): light 20/20, hard 20/20, diag 3/3, leak 2/12 (2 лат., 0 CJK),
+  ~22 ток/с; см. `reports/deepseek-v41-flash-{a,b,c}.md`.
+- Qwen4 + Loom/HRX: 55/68 ток/с (think off/on) против 87/90 у production Gufo на
+  том же промпте — ускорения на нашем EVO нет (`reports/qwen4-loom.md`). Qwen4 +
+  v5b + DFlash2: 67/98 ток/с (thinking +9%, no-think −22%), light 19/20, diag 2/3 —
+  не явное улучшение; production остаётся на MTP (`reports/qwen4-dflash2.md`).
 
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
@@ -82,9 +97,16 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 
 Все router-кандидаты текстовые. Migom 4B — лучший текстовый результат,
 но промахнулся по двум `tools`; в production-роутер не внедрялся.
-Тест **DeepSeek-V4.1-Flash-1214** на 128 ГБ на момент среза ещё не был
-проведён; предыдущий прогон Magnitude IQ2_XXS на 128 ГБ дал 6–9 ток/с и не
-включён как репрезентативный результат.
+**DeepSeek-V4.1-Flash-1214** проверен на 128 ГБ 1.01.2027 в трёх сборках
+(A: Harsha ROCmFPX StrixHalo; B: ISTA GSQ-RCO IQ1_S; C: unsloth UD-IQ1_S через
+Gufo). Лучший — C: light 20/20, hard 20/20, diag 3/3, vision 6/9, leak 2/12
+(2 лат., 0 CJK), ~22 ток/с; но нужно ~100 GiB и остановка Gufo+aux, и это в
+6–6,5× медленнее Qwen4 production. В категории тяжёлых моделей сравним с
+Qwen3.8-Flash-Next 125B: у C hard быстрее (276 с против 380 с), чище leak
+(2 лат. против 9), но vision хуже (6/9 против 7/9), light эффективно равны
+(20/20); оба требуют остановки production. Предыдущий прогон Magnitude IQ2_XXS
+на 128 ГБ дал 6–9 ток/с и не включён как репрезентативный результат. Сырьё:
+`results/deepseek-v41-flash-{a,b,c}/`, отчёты: `reports/deepseek-v41-flash-{a,b,c}.md`.
 
 ## Структура репозитория
 

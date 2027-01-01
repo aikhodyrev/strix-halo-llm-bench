@@ -1,0 +1,206 @@
+{
+  "tag": "deepseek-b",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 285,
+          "sec": 14.5,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 128,
+          "sec": 6.5,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 155,
+          "sec": 7.6,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 285,
+          "sec": 13.8,
+          "explained": true,
+          "cyr": 0.9,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 233,
+          "sec": 11.4,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 242,
+          "sec": 11.7,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1328
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 70.0,
+          "text_tail": "verbosity 5. Need concise but thorough. Use headings. Mention \"шумная выдача\" maybe \"это не один сбой, а набор событий\". Need maybe \"причины сбоя\" list. Need \"что делать\" prioritized.\n\nNeed include exact numbers: total-vm 56305876 kB = 56.3 GB; anon-rss 38937056 kB = 38.9 GB. Root 24G 24G 0 100%. OOM kill process 312904 llama-server. systemctl failed Result oom-kill. AppArmor DENIED operation open. No space left. USB new high-speed device number 9 using xhci_hcd. EXT4 dm-0 mounted.\n\nNeed mention"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 69.0,
+          "text_tail": "cp: 310553 311002\" means two processes use port 8130. Could be old instances. Need not kill both blindly. Need identify. If one is systemd service and another orphan, stop service and orphan. If both are llama-server, maybe duplicate. Need mention \"Address already in use\" occurs before model load? Actually llama-server error while binding then failed load model. Both. If bind fails, server exits; model missing also. Auto-restart.\n\nNeed mention \"systemctl status Active: activating (auto-restart)\""
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 68.9,
+          "text_tail": "ation, invalid. If destination is /mnt/backup, --delete removes files in destination not in source. Need ensure correct source/dest and not delete backup unexpectedly. Need mention `--delete` with backup can delete old backups; use `--delete-after`? Need not.\n\nNeed \"what to do\":\n- Stop/limit rsync backup during llama-server; schedule backup off-peak; use ionice/nice? CPU: `nice -n 19 ionice -c3 rsync ...`; limit bandwidth? `--bwlimit`; avoid `--delete` until verified; use `--dry-run`? \n- Memory:"
+        }
+      ],
+      "acc": 2,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "/не виден. Short. Need be careful maybe \"номер заказа\" absent. Answer:",
+          "tokens": 120,
+          "sec": 9.2
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900 руб.",
+          "tokens": 75,
+          "sec": 6.5
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань.",
+          "tokens": 81,
+          "sec": 6.7
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 46,
+          "sec": 5.4
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450 руб.",
+          "tokens": 53,
+          "sec": 5.4
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "ls:\n- ... \"аказ CD-9034\" maybe заказ CD-9034\n- \"овар\" = товар\n- \"Цена,",
+          "tokens": 120,
+          "sec": 8.7
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": false,
+          "got": "line partially visible: \"… LR-2271\" maybe \"Заказ LR-2271\". Need answer",
+          "tokens": 120,
+          "sec": 9.0
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890 руб.",
+          "tokens": 72,
+          "sec": 6.4
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 56,
+          "sec": 5.6
+        }
+      ],
+      "acc": 7,
+      "n": 9,
+      "tokens": 743
+    }
+  }
+}
