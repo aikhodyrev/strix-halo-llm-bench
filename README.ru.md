@@ -138,6 +138,13 @@ headless, LoRA v5b и контекстом 196608 (`reports/dsh-eval-20270101.md
 11% экономнее по output-токенам. Регрессий не обнаружено;
 `reports/dsh-eval-round2-20270101.md`.
 
+**Обновление 5: LPFchan Multilingual-Fix v3.2 на Gufo 0.46.0** — 0.46 принимает
+эту LoRA (0.45 отвергал `output.weight`) и две LoRA сразу; dual v5b+Multilingual-Fix
+(staging 16k, без MTP): light 20/20, hard 20/20, tutor 6/6, diag 3/3, vision 8/9,
+**leak 4/12 (11 лат., 0 CJK)** против 6/12 (21 лат., 0 CJK) у production+v5b.
+Кандидат на вторую LoRA; нужны DSH A/B и проверка кода/англ. терминов
+(`reports/lora-multilingual-fix-gufo046.md`).
+
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
 | Модель | Размер | Баллы | sensitive | task | tools | CPU/запрос |

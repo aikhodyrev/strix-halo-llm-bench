@@ -135,6 +135,13 @@ prod flags)**: Qwen4+v5b **40/40** in 802.5 s vs Swift+v5b **39/40** in 815.9 s
 time per repeat 401 vs 408 s, Swift ~11% fewer output tokens. No regressions
 found; `reports/dsh-eval-round2-20270101.md`.
 
+**Update 5: LPFchan Multilingual-Fix v3.2 LoRA on Gufo 0.46.0** — 0.46 accepts
+this LoRA (0.45 rejected `output.weight`) and two LoRAs together; dual
+v5b+Multilingual-Fix (staging 16k, no MTP): light 20/20, hard 20/20, tutor 6/6,
+diag 3/3, vision 8/9, **leak 4/12 (11 L, 0 CJK)** vs 6/12 (21 L, 0 CJK) for
+production+v5b. Candidate second LoRA; needs DSH A/B and code/English checks
+(`reports/lora-multilingual-fix-gufo046.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |
