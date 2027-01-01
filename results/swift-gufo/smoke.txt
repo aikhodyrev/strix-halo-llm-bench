@@ -1,0 +1,2 @@
+swift-gufo think=False time=2.49s completion_tokens=250 tok/s=100.5 finish=stop content_chars=1005 reasoning_chars=0
+swift-gufo think=True time=2.58s completion_tokens=300 tok/s=116.4 finish=length content_chars=0 reasoning_chars=1167

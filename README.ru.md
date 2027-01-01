@@ -110,6 +110,13 @@ Muse-Hermes текстовая (vision 0/9 с base mmproj). Уровень produ
 ~51–60 ток/с против ~87–90 у production Gufo (разница движка; следующий шаг —
 Gufo-совместимый квант Swift).
 
+**Обновление (тот же день): Gufo 0.46.0 (`bfb658d`) грузит официальный ukisai
+Swift UD-Q4_K_XL** (Gufo 0.45 не мог). Swift на Gufo 0.46 (MTP, без v5b LoRA):
+light 20/20 (24,0 с), hard 19/20 (39,2 с, тот же `time_window_log_errors`),
+tutor 6/6, diag 3/3, vision 8/9, leak 5/12 (13 лат., 3 CJK); **100,5/116,4
+ток/с** (think off/on) против 86,9/89,6 у production — быстрее при сопоставимом
+качестве (`reports/swift-qwen4-gufo046.md`).
+
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 
 | Модель | Размер | Баллы | sensitive | task | tools | CPU/запрос |

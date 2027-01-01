@@ -109,6 +109,13 @@ text-only (vision 0/9 with base mmproj). **Swift-Qwen4-35B-A3B** and
 their decode on llama.cpp is ~51–60 tok/s vs ~87–90 for production Gufo
 (engine difference; a Gufo-compatible Swift quant is the next check).
 
+**Update (same day): Gufo 0.46.0 (`bfb658d`) loads the official ukisai Swift
+UD-Q4_K_XL** (Gufo 0.45 could not). Swift on Gufo 0.46 (MTP, no v5b LoRA):
+light 20/20 (24.0 s), hard 19/20 (39.2 s, same `time_window_log_errors`),
+tutor 6/6, diag 3/3, vision 8/9, leak 5/12 (13 L, 3 CJK); **100.5/116.4 tok/s**
+(think off/on) vs 86.9/89.6 for production — faster at comparable quality
+(`reports/swift-qwen4-gufo046.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |

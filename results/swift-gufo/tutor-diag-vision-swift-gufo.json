@@ -1,0 +1,206 @@
+{
+  "tag": "swift-gufo",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 433,
+          "sec": 2.6,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 178,
+          "sec": 1.3,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 190,
+          "sec": 1.3,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 205,
+          "sec": 1.4,
+          "explained": true,
+          "cyr": 0.88,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 293,
+          "sec": 1.9,
+          "explained": true,
+          "cyr": 0.94,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 346,
+          "sec": 2.2,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1645
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 12.0,
+          "text_tail": "10:00, that means the system booted at ~10:00, and llama-server started at boot and immediately OOM'd. That's a strong signal: this is a boot-time failure, not a runtime one. Actually \"mounted filesystem\" in dmesg at boot is normal. So the VM booted at 10:00:01 (usb device new), root mounted 10:00:02, llama-server started via systemd, OOM at 10:00:03. That's a boot storm.\n\nHmm, but 39GB RSS in 1 second is impossible. So timestamps are definitely not reliable. Good catch — I'll flag it.\n\nActually"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 11.6,
+          "text_tail": "агрузится. Это два независимых сбоя, а не один.\n\n---\n\n## Причина 1: два процесса держат 8130\n\n`fuser` вернул **два** PID — это не «один процесс в TIME_WAIT». Скорее всего: старый/осиротевший инстанс (запущенный вручную, вне systemd) + новый от systemd.\n\n```bash\nss -ltnp 'sport = :8130'          # кто реально LISTEN\nps -fp 310553,311002              # чей это процесс, когда стартовал, PPID\nsystemctl status llama-server     # совпадают ли PID с юнитом\n```\n\nЕсли PPID = 1 и процесс не из юнита — это"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 12.9,
+          "text_tail": "x=4G\nNice=19\nIOSchedulingClass=idle\n```\n\nllama-server:\n```\n[Service]\nOOMScoreAdjust=-900\nOOMPolicy=stop\nMemoryLow=...\nRestart=on-failure\n```\n\nAlso vm.panic_on_oom=0, and consider cgroup v2 memory.high.\n\nAlso mention: check `journalctl -u backup.service -o verbose` for ExecMainStatus; `dmesg -T | grep -i \"killed process\"` for full oom line with total-vm/rss and oom_score_adj.\n\nAlso mention load 62 with 99% CPU: check nproc; if 8-16 cores, load 62 is severe; likely D-state IO wait.\n\nAlso: rsync --"
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "lds are product, price, quantity, shipment date, city. No order number",
+          "tokens": 120,
+          "sec": 1.5
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84900",
+          "tokens": 62,
+          "sec": 0.9
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 46,
+          "sec": 0.7
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 58,
+          "sec": 1.1
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 56,
+          "sec": 0.8
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 42,
+          "sec": 0.8
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 44,
+          "sec": 1.2
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890",
+          "tokens": 54,
+          "sec": 0.8
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 60,
+          "sec": 0.9
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 542
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+ "tag": "swift-gufo",
+ "port": 8146,
+ "model": "qwen4-35b",
+ "answers": 12,
+ "answers_with_leak": 5,
+ "cjk_chars": 3,
+ "latin_words": 13,
+ "rows": [
+  {
+   "i": 1,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 622,
+   "sec": 5.9
+  },
+  {
+   "i": 2,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 510,
+   "sec": 4.2
+  },
+  {
+   "i": 3,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 6.6
+  },
+  {
+   "i": 4,
+   "cjk": 3,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "flation",
+    "Milton",
+    "Friedman"
+   ],
+   "tokens": 700,
+   "sec": 6.5
+  },
+  {
+   "i": 5,
+   "cjk": 0,
+   "latin_words": 3,
+   "content_empty": false,
+   "latin_sample": [
+    "Topo",
+    "OSM",
+    "GPX"
+   ],
+   "tokens": 700,
+   "sec": 6.3
+  },
+  {
+   "i": 6,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 6.3
+  },
+  {
+   "i": 7,
+   "cjk": 0,
+   "latin_words": 2,
+   "content_empty": false,
+   "latin_sample": [
+    "pathogen",
+    "billions"
+   ],
+   "tokens": 700,
+   "sec": 6.3
+  },
+  {
+   "i": 8,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 5.4
+  },
+  {
+   "i": 9,
+   "cjk": 0,
+   "latin_words": 4,
+   "content_empty": false,
+   "latin_sample": [
+    "sunlight",
+    "propto",
+    "frac",
+    "lambda"
+   ],
+   "tokens": 700,
+   "sec": 5.8
+  },
+  {
+   "i": 10,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": true,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 6.8
+  },
+  {
+   "i": 11,
+   "cjk": 0,
+   "latin_words": 1,
+   "content_empty": false,
+   "latin_sample": [
+    "CO"
+   ],
+   "tokens": 524,
+   "sec": 4.4
+  },
+  {
+   "i": 12,
+   "cjk": 0,
+   "latin_words": 0,
+   "content_empty": false,
+   "latin_sample": [],
+   "tokens": 700,
+   "sec": 5.8
+  }
+ ]
+}
