@@ -1,0 +1,66 @@
+{
+ "label": "ajax9b",
+ "when": "2027-01-02T11:40:31",
+ "passed": 3,
+ "total": 3,
+ "total_seconds": 454.8,
+ "tasks": [
+  {
+   "id": "t01_agents_rules",
+   "pass_": true,
+   "detail": "items=11 groups=['deleg', 'auto', 'secrets']/3 specials=13",
+   "seconds": 179.8,
+   "rc": 0,
+   "tokens_in": 17816,
+   "tokens_out": 8518,
+   "events": {
+    "session": 1,
+    "status": 58,
+    "thinking": 28,
+    "tool_call": 27,
+    "tool_result": 27,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "**Краткая сводка:** из `AGENTS.md` выделены 3 темы; 5 правил сформулированы как 3 раздела (по одному правилу на пункт).\n\nФайл сохранён в `/workspace/out/agents.md`:\n\n1. **Делегирование local-агенту:** определите возможность выполнения в workspace локального агента; передавайте файлы через общую дире"
+  },
+  {
+   "id": "t07_json_summary",
+   "pass_": true,
+   "detail": "rows_ok=4/4 light-a.json:True,True,True light-b.json:True,True,True hard-a.json:True,True,True hard-b.json:True,True,True",
+   "seconds": 101.9,
+   "rc": 0,
+   "tokens_in": 39315,
+   "tokens_out": 1950,
+   "events": {
+    "session": 1,
+    "status": 20,
+    "thinking": 9,
+    "tool_call": 8,
+    "tool_result": 8,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Создана таблица `out/summary.md`. Результаты:\n\n| Файл | pass/total | seconds |\n|------|------------|---------|\n| light-a | 20/20 | 61.3 |\n| light-b | 20/20 | 57.0 |\n| hard-a | 20/20 | 111.9 |\n| hard-b | 20/20 | 101.1 |"
+  },
+  {
+   "id": "t10_ru_explain",
+   "pass_": true,
+   "detail": "cyr=0.54 hits=4/4 (q5=True,tok=True,4d=True,046=True)",
+   "seconds": 173.1,
+   "rc": 0,
+   "tokens_in": 81021,
+   "tokens_out": 1329,
+   "events": {
+    "session": 1,
+    "status": 22,
+    "thinking": 10,
+    "tool_call": 9,
+    "tool_result": 9,
+    "text": 1,
+    "final": 1
+   },
+   "final_preview": "Раздел 37 описывает прогон 8 агентских моделей на стандартном llama.cpp 1.2.0-dev. Swift не грузился на Gufo 0.45.0 из-за особенностей GGUF: у bartowski Q4_K_M был unsupported format Q5_0 в тензоре `per_layer_token_embd.weight`, а официальный ukisai UD-Q4_K_XL имел 4-мерные тензоры (`token_embd.weig"
+  }
+ ]
+}

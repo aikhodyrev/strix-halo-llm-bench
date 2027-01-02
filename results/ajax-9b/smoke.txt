@@ -1,0 +1,2 @@
+ajax9b think=False time=7.17s completion_tokens=260 tok/s=36.3 finish=stop content_chars=1093 reasoning_chars=0
+ajax9b think=True time=5.78s completion_tokens=300 tok/s=51.9 finish=length content_chars=0 reasoning_chars=1129

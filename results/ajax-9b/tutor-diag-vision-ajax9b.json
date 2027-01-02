@@ -1,0 +1,206 @@
+{
+  "tag": "ajax9b",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": false,
+          "got": "7",
+          "want": "155403",
+          "tokens": 1600,
+          "sec": 26.0,
+          "explained": false,
+          "cyr": 0.16,
+          "trunc": true
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 1041,
+          "sec": 15.0,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 669,
+          "sec": 10.3,
+          "explained": true,
+          "cyr": 0.96,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 382,
+          "sec": 5.9,
+          "explained": true,
+          "cyr": 1.0,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 1600,
+          "sec": 25.6,
+          "explained": false,
+          "cyr": 0.09,
+          "trunc": true
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 1565,
+          "sec": 26.3,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": true
+        }
+      ],
+      "acc": 5,
+      "n": 6,
+      "explained": 4,
+      "tokens": 6857
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 40.8,
+          "text_tail": "орневой раздел\", \"OOM Killer\", \"AppArmor\".\n    *   Structure with Markdown headers.\n    *   Make it actionable.\n\n    *(Self-Correction during drafting)*: I should explicitly mention that `llama-server` usually needs a lot of RAM. If the VM is small (24G total), that's tight for a model. I should suggest checking the model size vs RAM.\n\n8.  **Finalizing the Plan:**\n    1.  **Diagnosis:** OOM + Disk Full.\n    2.  **Solution:** Clean disk, restart, tune memory.\n    3.  **AppArmor:** Check logs.\n   "
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 39.1,
+          "text_tail": "ific `journalctl` commands. For the port, suggest `lsof` or `netstat` as alternatives to `fuser`. For the model, suggest checking file permissions too.\n\n8.  **Final Review:** Does this answer \"What happened and what to do\"? Yes. Is it engineering-level? Yes.\n\n    *Let's build the response.*\n    *   **Headline:** Analysis of the log.\n    *   **Problem 1:** Port 8130. Solution: Kill process or change port.\n    *   **Problem 2:** Model file. Solution: Create file or fix path.\n    *   **Problem 3:**"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": false,
+          "ok": false,
+          "tokens": 1400,
+          "sec": 40.4,
+          "text_tail": "This is a strong indicator of swap being missing or swap being full. If swap exists, `available` usually reflects swap. If `available` is 0, it means physical RAM is fully used and swap is likely not helping or not configured. I should recommend swap regardless.\n    *   Also, `rsync --delete` is dangerous if the destination is full. It might be trying to delete files that don't exist or creating a lock. But the main issue is memory.\n    *   The `llama-server` was killed. It needs to be restarted"
+        }
+      ],
+      "acc": 1,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": " *   Right column headers: \"Ноутбук\" (Laptop), \"84 900\", \"3\", \"12.03.2",
+          "tokens": 120,
+          "sec": 6.2
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "ь просит ответить коротко. Значит, просто нужно написать число.\n\nОтвет",
+          "tokens": 120,
+          "sec": 7.9
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": false,
+          "got": "Каз",
+          "tokens": 120,
+          "sec": 4.8
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "вка ответа:** Пользователь просит ответить коротко.\n4.  **Результат:**",
+          "tokens": 120,
+          "sec": 3.3
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": false,
+          "got": " rub) -> This is the label I need.\n    *   \"Количество, шт\" (Quantity,",
+          "tokens": 120,
+          "sec": 3.1
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "\".\n4.  **Formulate the answer:** The user asked for a short answer. \"7",
+          "tokens": 120,
+          "sec": 3.0
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "looks like a model number or order reference. Wait, let me look closer",
+          "tokens": 120,
+          "sec": 3.2
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "r is \"6 890\".\n5.  **Formulate the answer:** The user asked for a short",
+          "tokens": 120,
+          "sec": 3.0
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": false,
+          "got": " \"Количество, шт\" (Quantity, pcs), \"Дата отгрузки\" (Date of shipment),",
+          "tokens": 120,
+          "sec": 3.0
+        }
+      ],
+      "acc": 5,
+      "n": 9,
+      "tokens": 1080
+    }
+  }
+}
