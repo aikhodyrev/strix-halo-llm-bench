@@ -1,0 +1,2 @@
+merged think=False time=4.92s completion_tokens=270 tok/s=54.9 finish=stop content_chars=1090 reasoning_chars=0
+merged think=True time=5.34s completion_tokens=300 tok/s=56.2 finish=length content_chars=0 reasoning_chars=1239

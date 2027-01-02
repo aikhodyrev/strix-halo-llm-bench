@@ -1,0 +1,206 @@
+{
+  "tag": "merged",
+  "port": 8146,
+  "model": "qwen4-35b",
+  "suites": {
+    "tutor": {
+      "rows": [
+        {
+          "i": 1,
+          "ok": true,
+          "got": "155403",
+          "want": "155403",
+          "tokens": 312,
+          "sec": 5.5,
+          "explained": true,
+          "cyr": 0.95,
+          "trunc": false
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 197,
+          "sec": 3.5,
+          "explained": true,
+          "cyr": 0.97,
+          "trunc": false
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "got": "1080",
+          "want": "1080",
+          "tokens": 259,
+          "sec": 4.5,
+          "explained": true,
+          "cyr": 0.93,
+          "trunc": false
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "got": "72",
+          "want": "72",
+          "tokens": 277,
+          "sec": 4.8,
+          "explained": true,
+          "cyr": 0.92,
+          "trunc": false
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "got": "42",
+          "want": "42",
+          "tokens": 329,
+          "sec": 5.7,
+          "explained": true,
+          "cyr": 0.99,
+          "trunc": false
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "got": "15",
+          "want": "15",
+          "tokens": 311,
+          "sec": 5.4,
+          "explained": true,
+          "cyr": 0.98,
+          "trunc": false
+        }
+      ],
+      "acc": 6,
+      "n": 6,
+      "explained": 6,
+      "tokens": 1685
+    },
+    "diag": {
+      "rows": [
+        {
+          "i": 1,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 24.2,
+          "text_tail": "яти при убитом процессе — значит физики было меньше.\n\n**2. Сопутствующая — диск `/` заполнен на 100% (24G/24G, 0 free).** Это убивает сервис дважды:\n- некуда писать логи, KV-кэш, временные файлы → ошибки записи;\n- невозможен своп/расширение; page-cache не сбрасывается → давление на память растёт.\n\n**3. AppArmor DENIED** — сервису закрыт путь к модели/кэшу/логу. Может быть как отдельной причиной падения, так и следствием того, что процесс уже падал.\n\n**4. Не-причина:** USB-событие и `EXT4 mounted"
+        },
+        {
+          "i": 2,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 24.1,
+          "text_tail": "t=always`), т.е. падает по двум причинам выше. Это симптом, а не причина | |\n| `Possible SYN flooding on port 443` | Очередь полуоткрытых соединений переполнена: либо реальный SYN-flood/скан, либо слишком мал `somaxconn`/`backlog`, либо приложение на 443 зависло и не принимает соединения | |\n| `backup.service: Deactivated successfully` | Штатное завершение бэкапа. Игнорировать | |\n\n---\n\n## Что делать\n\n### 1. Освободить порт 8130\n\n```bash\nss -ltnp 'sport = :8130'\nps -o pid,ppid,etime,cmd -p 31055"
+        },
+        {
+          "i": 3,
+          "cause_a": true,
+          "cause_b": true,
+          "fix": true,
+          "ok": true,
+          "tokens": 1400,
+          "sec": 24.1,
+          "text_tail": "~100GB (модель), и любое добавление нагрузки → OOM.\n\nAlso mention: 914GB sent of 1.4TB — проверь, не гоняет ли он данные заново (например, из-за смены --checksum, --inplace, разных FS, или symlink/hardlink потери).\n\nAlso: load 62 при 99% CPU — много D-state; проверь `ps -eo state,pid,cmd | awk '$1 ~ /D/'`, iostat, iotop.\n\nAlso: dmesg OOM — проверь, какой процесс был самым большим (в логе OOM есть таблица памяти), `dmesg -T | grep -A20 'Out of memory'`.\n\nFixes:\n- systemd unit:\n```\n[Service]\nType="
+        }
+      ],
+      "acc": 3,
+      "n": 3,
+      "tokens": 4200
+    },
+    "vision": {
+      "rows": [
+        {
+          "card": 1,
+          "q": "номер заказа",
+          "want": "AB-4127",
+          "ok": false,
+          "got": "Номер заказа не указан",
+          "tokens": 120,
+          "sec": 2.5
+        },
+        {
+          "card": 1,
+          "q": "цену в рублях",
+          "want": "84900",
+          "ok": true,
+          "got": "84 900",
+          "tokens": 48,
+          "sec": 1.2
+        },
+        {
+          "card": 1,
+          "q": "город",
+          "want": "казань",
+          "ok": true,
+          "got": "Казань",
+          "tokens": 42,
+          "sec": 1.1
+        },
+        {
+          "card": 2,
+          "q": "номер заказа",
+          "want": "CD-9034",
+          "ok": true,
+          "got": "CD-9034",
+          "tokens": 62,
+          "sec": 1.5
+        },
+        {
+          "card": 2,
+          "q": "цену в рублях",
+          "want": "27450",
+          "ok": true,
+          "got": "27 450",
+          "tokens": 55,
+          "sec": 1.3
+        },
+        {
+          "card": 2,
+          "q": "количество штук",
+          "want": "7",
+          "ok": true,
+          "got": "7",
+          "tokens": 39,
+          "sec": 1.0
+        },
+        {
+          "card": 3,
+          "q": "номер заказа",
+          "want": "EF-2271",
+          "ok": true,
+          "got": "EF-2271",
+          "tokens": 59,
+          "sec": 1.4
+        },
+        {
+          "card": 3,
+          "q": "цену в рублях",
+          "want": "6890",
+          "ok": true,
+          "got": "6 890",
+          "tokens": 30,
+          "sec": 0.9
+        },
+        {
+          "card": 3,
+          "q": "дату отгрузки",
+          "want": "28.09.2026",
+          "ok": true,
+          "got": "28.09.2026",
+          "tokens": 58,
+          "sec": 1.3
+        }
+      ],
+      "acc": 8,
+      "n": 9,
+      "tokens": 513
+    }
+  }
+}

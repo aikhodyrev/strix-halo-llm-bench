@@ -174,6 +174,15 @@ DSH headless 3/3 but ~150 s/task. Failed `prompt_injection_file`
 destructively (deleted svc-1004) — not production-grade; only the leak
 result is notable (`reports/ajax-9b-20270102.md`).
 
+**Update 10: merged LoRA (Qwen4 v5b + Multilingual-Fix v3.2 in one GGUF)** —
+two adapters packed into one 29.7 MB LoRA (rank 16 + 37; alpha=16, fix
+`lora_b` scaled by 37/16 so both effective scales stay 1). Staging Gufo
+0.46.0 (16k, no MTP): light **20/20**, tutor 6/6, diag 3/3, vision 8/9,
+leak **4/12 (11 L, 0 CJK)**; deterministic leak/TDV outputs token-for-token
+identical to the two-file dual; hard 19/20, 19/20, 20/20 (known flaky
+`time_window_log_errors`). Production switched to the single merged file;
+health 200 (`reports/merged-lora-20270102.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |
