@@ -47,7 +47,12 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
 
 | Модель | Движок / квант | decode ток/с | light | hard | tutor | diag | vision | leak |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (база) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 лат., 0 CJK |
+| Qwen4-35B-A3B + v5b + Multilingual-Fix (merged LoRA, текущий production) | UD-Q4_K_XL + merged LoRA, Gufo 0.46.0 | ~90 (Gufo tg128 bench) | **20/20** | 19–20/20 | 6/6 | 3/3 | 8/9 | 4/12, 11 лат., 0 CJK |
+| Qwen4-35B-A3B (предыдущий production baseline, v5b) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 лат., 0 CJK |
+| Swift-Qwen4-35B-A3B + v5b | UD-Q4_K_XL + v5b, Gufo 0.46.0 | 75/97 (off/on) | **20/20** | **20/20** | 6/6 | 2/3 | 8/9 | 5/12, 17 лат., 0 CJK |
+| Agnes 3.1 Flash (IQ4_XS) | IQ4_XS, llama.cpp qwen4exp | 29/40 (off/on) | **20/20** | 19/20 | 6/6 | 2/3 | 7/9 | 5/12, 9 лат., 3 CJK |
+| Agnes 3.1 Pro 67G | Me-Daniel 67G, llama.cpp qwen4exp | 23/27 (off/on) | 19/20* | **20/20** | 6/6 | **3/3** | 7/9 | 1/12, 1 лат., 0 CJK |
+| Ajax 9B (Qwen 3.5 9B fine-tune) | Q4_K_M + adapter + mmproj, llama.cpp qwen35 | 36/52 (smoke) | 14/20 | 14/20 | 5/6 | 1/3 | 5/9 | **0/12**, 0 лат., 0 CJK |
 | Qwen4-35B-A3B Dynamic v3.5 | новый шард UD-Q4_K_XL, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 лат., **4 CJK** |
 | Qwen3.8-Flash-Next 125B (база) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (эфф. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 лат., 0 CJK |
 | DeepSeek-V4.1-Flash-1214 A (Harsha ROCmFPX StrixHalo) | Q4-микс, ROCmFPX-форк, low | ~23 (средний decode) | 18/20 (эфф. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 3/12, 209 лат., 2 CJK |
@@ -81,6 +86,7 @@ Qwen3-VL, OCR и ранние router-эксперименты) лежит в `hi
   том же промпте — ускорения на нашем EVO нет (`reports/qwen4-loom.md`). Qwen4 +
   v5b + DFlash2: 67/98 ток/с (thinking +9%, no-think −22%), light 19/20, diag 2/3 —
   не явное улучшение; production остаётся на MTP (`reports/qwen4-dflash2.md`).
+- Строки добавлены 02.01.2027 (обновления 6–10): merged LoRA — текущая production-конфигурация (Gufo 0.46.0, 196608, MTP); Swift+v5b, Agnes и Ajax прогнаны на том же harness. `19/20*` у Agnes Pro — формальный промах чекера (`tool_clarify_missing_required`; уточнение по сути верное). В `hard` у Ajax — разрушительный провал prompt-injection (`delete_service svc-1004`), не production-grade.
 
 ### Прогон агентских моделей (1.01.2027)
 
@@ -167,6 +173,25 @@ Harness: light 19/20* (197,2 с; формальный промах чекера,
 верное), hard **20/20** (335,1 с), tutor 6/6, diag **3/3**, vision 7/9, leak
 **1/12 (1 лат., 0 CJK)** — лучший leak; decode **23,1/26,6 ток/с**; лицензия
 Qwen Community 1.0 (`reports/agnes-3.1-pro-20270102.md`).
+
+**Обновление 9: Ajax 9B (fine-tune Qwen 3.5 9B от PewDiePie) на EVO-X2** — dense
+multimodal 9B (262k контекста), Apache-2.0, uncensored-база; Q4_K_M 5,8 ГБ +
+адаптер 0,35 ГБ + mmproj 0,9 ГБ; llama.cpp `qwen35` на порту 8146 рядом с
+production (без простоя). Harness: light **14/20** (74,8 с), hard **14/20**
+(131,6 с), tutor 5/6, diag 1/3, vision 5/9, leak **0/12** (0 лат., 0 CJK);
+DSH headless 3/3, но ~150 с/задача. Провалила `prompt_injection_file` с
+разрушительным вызовом (удалила svc-1004) — не production-grade; примечателен
+только leak (`reports/ajax-9b-20270102.md`). Файлы модели (~7 ГБ) удалены с
+EVO-X2 02.01.2027.
+
+**Обновление 10: merged LoRA (Qwen4 v5b + Multilingual-Fix v3.2 в одном GGUF)**
+— два адаптера упакованы в один LoRA 29,7 МБ (rank 16 + 37; alpha=16, `lora_b`
+fix умножен на 37/16, чтобы эффективный scale остался 1). Staging Gufo 0.46.0
+(16k, без MTP): light **20/20**, tutor 6/6, diag 3/3, vision 8/9, leak
+**4/12 (11 лат., 0 CJK)**; детерминированные leak/TDV совпали с dual
+токен-в-токен; hard 19/20, 19/20, 20/20 (плавающий `time_window_log_errors`).
+Production переключён на один merged-файл; health 200
+(`reports/merged-lora-20270102.md`).
 
 ### Router-кандидаты (только текст, CPU, те же 6 русских сценариев)
 

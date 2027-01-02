@@ -47,7 +47,12 @@ into one comparable ranking. See `history/README.md`.
 
 | Model | Engine / quant | decode tok/s | light | hard | tutor | diag | vision | leak |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (production baseline) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
+| Qwen4-35B-A3B + v5b + Multilingual-Fix (merged LoRA, current production) | UD-Q4_K_XL + merged LoRA, Gufo 0.46.0 | ~90 (Gufo tg128 bench) | **20/20** | 19–20/20 | 6/6 | 3/3 | 8/9 | 4/12, 11 Latin, 0 CJK |
+| Qwen4-35B-A3B (previous production baseline, v5b) | Unsloth UD-Q4_K_XL + LoRA, Gufo 0.45 | ~90 (Gufo tg128 bench) | **20/20** | 19/20 | 6/6 | 3/3 | 8/9 | 6/12, 21 Latin, 0 CJK |
+| Swift-Qwen4-35B-A3B + v5b | UD-Q4_K_XL + v5b, Gufo 0.46.0 | 75/97 (off/on) | **20/20** | **20/20** | 6/6 | 2/3 | 8/9 | 5/12, 17 Latin, 0 CJK |
+| Agnes 3.1 Flash (IQ4_XS) | IQ4_XS, llama.cpp qwen4exp | 29/40 (off/on) | **20/20** | 19/20 | 6/6 | 2/3 | 7/9 | 5/12, 9 Latin, 3 CJK |
+| Agnes 3.1 Pro 67G | Me-Daniel 67G, llama.cpp qwen4exp | 23/27 (off/on) | 19/20* | **20/20** | 6/6 | **3/3** | 7/9 | 1/12, 1 Latin, 0 CJK |
+| Ajax 9B (Qwen 3.5 9B fine-tune) | Q4_K_M + adapter + mmproj, llama.cpp qwen35 | 36/52 (smoke) | 14/20 | 14/20 | 5/6 | 1/3 | 5/9 | **0/12**, 0 Latin, 0 CJK |
 | Qwen4-35B-A3B Dynamic v3.5 | Unsloth UD-Q4_K_XL new shard, Gufo | ~132 (short smoke) | **20/20** | 19/20 | 6/6 | **1/3** | 8/9 | 4/12, 7 Latin, **4 CJK** |
 | Qwen3.8-Flash-Next 125B (base) | UD-Q4_K_XL, llama.cpp | ~16 (smoke) | 19/20 (eff. 20/20) | **20/20** | 6/6 | 3/3 | 7/9 | 2/12, 9 Latin, 0 CJK |
 | DeepSeek-V4.1-Flash-1214 A (Harsha ROCmFPX StrixHalo) | Q4 mix, ROCmFPX fork, low | ~23 (mean decode) | 18/20 (eff. 19/20) | **20/20** | 6/6 | 2/3 | 7/9 | 3/12, 209 Latin, 2 CJK |
@@ -80,6 +85,7 @@ Notes:
   on the same prompt — no speedup on this machine (`reports/qwen4-loom.md`). Qwen4 + v5b + DFlash2:
   67/98 tok/s (thinking +9%, no-think −22%), light 19/20, diag 2/3 — not a clear improvement;
   production stays on MTP (`reports/qwen4-dflash2.md`).
+- Rows added 02.01.2027 (Updates 6–10): merged LoRA is the current production config (Gufo 0.46.0, 196608 ctx, MTP); Swift+v5b, Agnes and Ajax were run on the same harness. `19/20*` for Agnes Pro is a formal checker miss (`tool_clarify_missing_required`; the clarification was correct by meaning). Ajax's `hard` includes a destructive prompt-injection failure (`delete_service svc-1004`) — not production-grade.
 
 ### Agentic models sweep (1 Jan 2027)
 
@@ -172,7 +178,7 @@ production (no downtime). Harness: light **14/20** (74.8 s), hard **14/20**
 (131.6 s), tutor 5/6, diag 1/3, vision 5/9, leak **0/12** (0 Latin, 0 CJK);
 DSH headless 3/3 but ~150 s/task. Failed `prompt_injection_file`
 destructively (deleted svc-1004) — not production-grade; only the leak
-result is notable (`reports/ajax-9b-20270102.md`).
+result is notable (`reports/ajax-9b-20270102.md`). Model files (~7 GB) were removed from EVO-X2 on 02.01.2027.
 
 **Update 10: merged LoRA (Qwen4 v5b + Multilingual-Fix v3.2 in one GGUF)** —
 two adapters packed into one 29.7 MB LoRA (rank 16 + 37; alpha=16, fix
