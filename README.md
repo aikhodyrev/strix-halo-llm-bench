@@ -157,6 +157,14 @@ leak 5/12 (9 L, **3 CJK**); decode 29.1/39.5 tok/s. Strong code/agent
 candidate, but not Gufo-compatible and factuality is weak
 (`reports/agnes-3.1-flash-20270102.md`).
 
+**Update 8: Agnes 3.1 Pro 67G (Me-Daniel GGUF) on EVO-X2** — 147B/8.3B active
++ 51B n-gram table on SSD, 96.7 GB download; llama.cpp `qwen4exp` (Gufo does
+not load it). Required stopping production+aux (92/121 GB at 16k ctx).
+Harness: light 19/20* (197.2 s; formal checker miss, clarification was correct),
+hard **20/20** (335.1 s), tutor 6/6, diag **3/3**, vision 7/9, leak
+**1/12 (1 L, 0 CJK)** — best leak; decode **23.1/26.6 tok/s**; license Qwen
+Community 1.0 (`reports/agnes-3.1-pro-20270102.md`).
+
 ### Router candidates (text-only, CPU, same 6 Russian scenarios)
 
 | Model | Size | Score | sensitive | task | tools | CPU/request |
